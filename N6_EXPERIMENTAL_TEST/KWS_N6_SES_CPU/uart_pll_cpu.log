@@ -1,0 +1,82 @@
+[LOGGER START 18:19:01]
+
+[KWS_N6_NS] kws_tcresnet_direct_int8 | CPU=600MHz
+[BUILD] May 29 2026 18:18:44
+[FSBL_PORT_TEST] AppliSecure ran FULL FSBL init sequence (PWR_ExtSupply + Clock + ICACHE + GPIO)
+[CPU_BUILD] STAI v1.1.3 CPU SW runtime (no NPU)
+[STAI] network_init rc=0
+[STAI] set_inputs      rc=0 in_ptr=0x2411f430
+[STAI] set_outputs     rc=0 out_ptr=0x2411f420
+[STAI] set_activations rc=0 act_ptr=0x2411d8b0 (size=7024)
+[STAI] n_in=1 n_out=1 flags=0x0
+[STAI] in[0]=0x2411dc08 out[0]=0x2411d8b0
+[KWS_N6_NS] NPU ready
+[SAI-INIT] step1: DMA handle release
+[SAI-INIT] step2: disable+config
+[SAI-INIT] step3: enable
+[SAI-INIT] step4: delay 50ms (INMP441 wake-up)
+[SAI-INIT] step5: DONE  CR1=018120c1 SR=00050009 SLOTR=00030180
+[CLK-TRANS] BCLK(PG1) trans=337569 (target ~2000), WS(PG2) trans=5277 (target ~32)
+[SAI-FIX] Switching clock source PCLK2 (300MHz) -> HSI (64MHz)
+[SAI-FIX] SAI1 source = HSI OK
+[SAI-REINIT] Re-init SAI after HSI clock switch (preserve CubeMX defaults)
+[SAI-REINIT] DONE  CR1=018120c1 SR=00050009 SLOTR=00030180 FRCR=00051f3f
+[SAI-CLK] HAL kernel freq = 200000000 Hz  (HSI=64MHz, PCLK2=300MHz)
+[CLK-AFTER-FIX] BCLK trans=566334 WS trans=8856 loop=136016 us
+[CLK-AFTER-FIX] BCLK ~2081865 Hz, WS ~32554 Hz (target BCLK=2048000, WS=32000)
+[CLK-AFTER-FIX] CR1=018120c1 MCKDIV=24 (kernel/MCKDIV/2 = BCLK)
+[PROBE] PA3 (SD) pu=1 pd=1 (mic driver test - bu pin INPUT, INMP441 OUTPUT)
+[GPIO-SPEED] PG1 PG2 speed -> HIGH (BCLK/WS rise/fall time)
+[SAI-REG] CR1=018120c1  CR2=00000000  FRCR=00051f3f  SLOTR=00030180  SR=00050009
+[SAI-SLOTR] FBOFF=0 SLOTSZ=2 NBSLOT=1 SLOTEN=0003
+[SAI-CR1] MODE=1 PRTCFG=0 DS=6 LSBFIRST=0 CKSTR=0 MCKDIV=24
+[SAI-SR] OVRUDR=1 MUTEDET=0 WCKCFG=0 FREQ=1 CNRDY=0 AFSDET=0 LFSDET=0 FLVL=5
+[SAI-DR] Direct polling 16 raw samples from SAI->DR:
+[SAI-DR] #0 raw=00000000  lsbAlign=0  msbAlign=0
+[SAI-DR] #1 raw=00000000  lsbAlign=0  msbAlign=0
+[SAI-DR] #2 raw=00000000  lsbAlign=0  msbAlign=0
+[SAI-DR] #3 raw=00000000  lsbAlign=0  msbAlign=0
+[SAI-DR] #4 raw=00000000  lsbAlign=0  msbAlign=0
+[SAI-DR] #5 raw=00000000  lsbAlign=0  msbAlign=0
+[SAI-DR] #6 raw=00000000  lsbAlign=0  msbAlign=0
+[SAI-DR] #7 raw=00000000  lsbAlign=0  msbAlign=0
+[SAI-DR] #8 raw=00f8973a  lsbAlign=-485574  msbAlign=63639
+[SAI-DR] #9 raw=00000000  lsbAlign=0  msbAlign=0
+[SAI-DR] #10 raw=00f82db8  lsbAlign=-512584  msbAlign=63533
+[SAI-DR] #11 raw=00000000  lsbAlign=0  msbAlign=0
+[SAI-DR] #12 raw=00f7bbef  lsbAlign=-541713  msbAlign=63419
+[SAI-DR] #13 raw=00000000  lsbAlign=0  msbAlign=0
+[SAI-DR] #14 raw=00f74c30  lsbAlign=-570320  msbAlign=63308
+[SAI-DR] #15 raw=00000000  lsbAlign=0  msbAlign=0
+[KWS_N6_NS_POLLING] capture+inference loop running
+
+=== KWS NPU BENCH START ===
+[BENCH] model=kws_tcresnet_direct_int8 arch=TC-ResNet-CPU board=STM32N657X0 n=20 cpu_hz_dwt=600000000
+[BENCH] warmup cy=12365242
+[BENCH] i=0 cy=12365870
+[BENCH] i=1 cy=12365347
+[BENCH] i=2 cy=12365711
+[BENCH] i=3 cy=12365638
+[BENCH] i=4 cy=12365390
+[BENCH] i=5 cy=12365834
+[BENCH] i=7 cy=12365357
+[BENCH] i=8 cy=12366036
+[BENCH] i=9 cy=12365738
+[BENCH] i=10 cy=12365396
+[BENCH] i=11 cy=12365651
+[BENCH] i=12 cy=12365909
+[BENCH] i=13 cy=12365438
+[BENCH] i=14 cy=12365860
+[BENCH] i=15 cy=12365594
+[BENCH] i=16 cy=12365135
+[BENCH] i=17 cy=12365909
+[BENCH] i=18 cy=12365213
+[BENCH] i=19 cy=12366080
+[BENCH-SUMMARY] model=kws_tcresnet_direct_int8 n=20 mean_cy=12365630 std_cy=274 min_cy=12365135 max_cy=12366080 hz=600000000
+[ACC] T0 exp=0 got=0 cy=12365296 out=[127,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128] PASS
+[ACC] T1 exp=3 got=3 cy=12365510 out=[-128,-128,-128,127,-128,-128,-128,-128,-128,-128,-128,-128] PASS
+[ACC] T3 exp=8 got=8 cy=12365833 out=[-128,-128,-128,-128,-128,-128,-128,-128,127,-128,-128,-128] PASS
+[ACC] T4 exp=9 got=9 cy=12365557 out=[-128,-128,-128,-128,-128,-128,-128,-128,-128,127,-128,-128] PASS
+[ACC] T5 exp=10 got=10 cy=12365681 out=[-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,127,-128] PASS
+[ACC-SUMMARY] model=kws_tcresnet_direct_int8 accuracy=6/6
+[BENCH-DONE]

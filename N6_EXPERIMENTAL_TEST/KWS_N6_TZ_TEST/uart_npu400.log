@@ -1,0 +1,99 @@
+[LOGGER START 21:27:42]
+
+[KWS_N6_NS] kws_tcresnet_direct_int8 | CPU=600MHz
+[BUILD] May 29 2026 21:27:40
+[FSBL_PORT_TEST] AppliSecure ran FULL FSBL init sequence (PWR_ExtSupply + Clock + ICACHE + GPIO)
+[NPU] AXISRAM6 weight blob loaded (35744 bytes) at 0x34350000
+[STAI] runtime_init rc=0
+[STAI] network_init rc=0
+[STAI] n_in=1 n_out=1 flags=0x1c000000
+[STAI] in[0]=0x34356a70 out[0]=0x34356b70
+[QUANT] IN  scale=0x3caf8be8 (f32 bits) zp=-44  fmt=8651840 shape_dims=3
+[QUANT] OUT scale=0x3b800000 (f32 bits) zp=-128  fmt=8651840 shape_dims=2
+[QUANT] REF IN  scale=0x3CAFA32D zp=-44
+[QUANT] REF OUT scale=0x3B800000 zp=-128
+[QUANT] IN  shape: 101 40 1 
+[QUANT] OUT shape: 1 12 
+[KWS_N6_NS] NPU ready
+[SAI-INIT] step1: DMA handle release
+[SAI-INIT] step2: disable+config
+[SAI-INIT] step3: enable
+[SAI-INIT] step4: delay 50ms (INMP441 wake-up)
+[SAI-INIT] step5: DONE  CR1=018120c1 SR=00050009 SLOTR=00030180
+[CLK-TRANS] BCLK(PG1) trans=400018 (target ~2000), WS(PG2) trans=6254 (target ~32)
+[SAI-FIX] Switching clock source PCLK2 (300MHz) -> HSI (64MHz)
+[SAI-FIX] SAI1 source = HSI OK
+[SAI-REINIT] Re-init SAI after HSI clock switch (preserve CubeMX defaults)
+[SAI-REINIT] DONE  CR1=018120c1 SR=00050009 SLOTR=00030180 FRCR=00051f3f
+[SAI-CLK] HAL kernel freq = 200000000 Hz  (HSI=64MHz, PCLK2=300MHz)
+[CLK-AFTER-FIX] BCLK trans=400016 WS trans=6253 loop=96057 us
+[CLK-AFTER-FIX] BCLK ~2082180 Hz, WS ~32548 Hz (target BCLK=2048000, WS=32000)
+[CLK-AFTER-FIX] CR1=018120c1 MCKDIV=24 (kernel/MCKDIV/2 = BCLK)
+[PROBE] PA3 (SD) pu=1 pd=0 (mic driver test - bu pin INPUT, INMP441 OUTPUT)
+[GPIO-SPEED] PG1 PG2 speed -> HIGH (BCLK/WS rise/fall time)
+[SAI-REG] CR1=018120c1  CR2=00000000  FRCR=00051f3f  SLOTR=00030180  SR=00050009
+[SAI-SLOTR] FBOFF=0 SLOTSZ=2 NBSLOT=1 SLOTEN=0003
+[SAI-CR1] MODE=1 PRTCFG=0 DS=6 LSBFIRST=0 CKSTR=0 MCKDIV=24
+[SAI-SR] OVRUDR=1 MUTEDET=0 WCKCFG=0 FREQ=1 CNRDY=0 AFSDET=0 LFSDET=0 FLVL=5
+[SAI-DR] Direct polling 16 raw samples from SAI->DR:
+[SAI-DR] #0 raw=00ffffff  lsbAlign=-1  msbAlign=65535
+[SAI-DR] #1 raw=00ffffff  lsbAlign=-1  msbAlign=65535
+[SAI-DR] #2 raw=00ffffff  lsbAlign=-1  msbAlign=65535
+[SAI-DR] #3 raw=00ffffff  lsbAlign=-1  msbAlign=65535
+[SAI-DR] #4 raw=00ffffff  lsbAlign=-1  msbAlign=65535
+[SAI-DR] #5 raw=00ffffff  lsbAlign=-1  msbAlign=65535
+[SAI-DR] #6 raw=00ffffff  lsbAlign=-1  msbAlign=65535
+[SAI-DR] #7 raw=00ffffff  lsbAlign=-1  msbAlign=65535
+[SAI-DR] #8 raw=00ffffff  lsbAlign=-1  msbAlign=65535
+[SAI-DR] #9 raw=00ffffff  lsbAlign=-1  msbAlign=65535
+[SAI-DR] #10 raw=00ffffff  lsbAlign=-1  msbAlign=65535
+[SAI-DR] #11 raw=00ffffff  lsbAlign=-1  msbAlign=65535
+[SAI-DR] #12 raw=00ffffff  lsbAlign=-1  msbAlign=65535
+[SAI-DR] #13 raw=00ffffff  lsbAlign=-1  msbAlign=65535
+[SAI-DR] #14 raw=00ffffff  lsbAlign=-1  msbAlign=65535
+[SAI-DR] #15 raw=00ffffff  lsbAlign=-1  msbAlign=65535
+[KWS_N6_NS_POLLING] capture+inference loop running
+
+=== KWS NPU BENCH START ===
+[CLK] SystemCoreClock=600000000 HAL_CPU=600000000 HAL_SYS=400000000 HAL_NPU=800000000 HCLK=200000000
+[STOPWATCH] N_NOP=1000000 dcy=6003553 dms=10 cy_per_ms=600355 (=CPU_kHz if 1ms tick)
+[BENCH] model=kws_tcresnet_direct_int8 arch=TC-ResNet board=STM32N657X0 n=20 cpu_hz=600000000
+[BENCH] warmup cy=886214
+[BENCH] i=0 cy=886501
+[BENCH] i=1 cy=886102
+[BENCH] i=2 cy=886395
+[BENCH] i=3 cy=886303
+[BENCH] i=4 cy=886670
+[BENCH] i=5 cy=885994
+[BENCH] i=6 cy=886428
+[BENCH] i=7 cy=886272
+[BENCH] i=8 cy=886379
+[BENCH] i=9 cy=886583
+[BENCH] i=10 cy=886351
+[BENCH] i=11 cy=886490
+[BENCH] i=12 cy=886237
+[BENCH] i=13 cy=886393
+[BENCH] i=14 cy=886194
+[BENCH] i=15 cy=886696
+[BENCH] i=16 cy=886202
+[BENCH] i=17 cy=886640
+[BENCH] i=18 cy=886567
+[BENCH] i=19 cy=886158
+[WALL] n=20 wall_ms=4100 cy_total=17727555 cpu_hz_estimated=4323000
+[BENCH-SUMMARY] model=kws_tcresnet_direct_int8 n=20 mean_cy=886377 std_cy=197 min_cy=885994 max_cy=886696 hz=600000000
+--- LAYOUT DIRECT ---
+[ACC] T0/DIR exp=0 got=0 cy=886329 out=[-43,-128,-128,-128,-128,-128,-43,-128,-128,-128,-43,-128] PASS
+[ACC] T1/DIR exp=3 got=9 cy=886048 out=[-128,-128,-122,-128,-128,-128,-128,-128,-128,122,-128,-128] FAIL
+[ACC] T2/DIR exp=4 got=6 cy=886167 out=[-128,-39,-128,-127,-128,-128,39,-128,-128,-128,-128,-128] FAIL
+[ACC] T3/DIR exp=8 got=5 cy=886301 out=[-95,-128,-127,-95,-104,35,-128,-128,-127,-128,-128,-128] FAIL
+[ACC] T4/DIR exp=9 got=4 cy=886297 out=[-128,-128,-128,-128,127,-128,-128,-128,-128,-128,-128,-128] FAIL
+[ACC] T5/DIR exp=10 got=3 cy=885747 out=[-128,-128,-128,0,-128,-128,-128,-128,-128,-128,-128,0] FAIL
+--- LAYOUT TRANSPOSE ---
+[ACC] T0/TRP exp=0 got=0 cy=886159 out=[127,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128] PASS
+[ACC] T1/TRP exp=3 got=4 cy=886411 out=[-128,-128,-103,-128,39,-128,-128,-128,-128,-64,-128,-128] FAIL
+[ACC] T2/TRP exp=4 got=1 cy=886311 out=[-128,91,-128,-128,-95,-128,-128,-128,-128,-128,-128,-123] FAIL
+[ACC] T3/TRP exp=8 got=9 cy=885946 out=[-128,-128,-128,-128,-128,-128,-128,-128,-128,127,-128,-128] FAIL
+[ACC] T4/TRP exp=9 got=11 cy=886086 out=[-128,-128,-128,-128,-128,-128,-84,-128,-128,-128,-128,84] FAIL
+[ACC] T5/TRP exp=10 got=7 cy=886108 out=[-128,-128,-128,-128,-128,-128,-128,126,-128,-126,-128,-128] FAIL
+[ACC-SUMMARY] model=kws_tcresnet_direct_int8 DIRECT=1/6 TRANSPOSE=1/6
+[BENCH-DONE]

@@ -1,0 +1,270 @@
+[LOGGER START 17:50:52]
+
+[KWS_N6_NS] kws_tcresnet_direct_int8 | CPU=64MHz
+[BUILD] May 29 2026 17:50:37
+[FSBL_PORT_TEST] AppliSecure ran FULL FSBL init sequence (PWR_ExtSupply + Clock + ICACHE + GPIO)
+[NPU] AXISRAM6 weight blob loaded (35744 bytes) at 0x34350000
+[STAI] runtime_init rc=0
+[STAI] network_init rc=0
+[STAI] n_in=1 n_out=1 flags=0x1c000000
+[STAI] in[0]=0x34356a70 out[0]=0x34356b70
+[QUANT] IN  scale=0x3caf8be8 (f32 bits) zp=-44  fmt=8651840 shape_dims=3
+[QUANT] OUT scale=0x3b800000 (f32 bits) zp=-128  fmt=8651840 shape_dims=2
+[QUANT] REF IN  scale=0x3CAFA32D zp=-44
+[QUANT] REF OUT scale=0x3B800000 zp=-128
+[QUANT] IN  shape: 101 40 1 
+[QUANT] OUT shape: 1 12 
+[KWS_N6_NS] NPU ready
+[SAI-INIT] step1: DMA handle release
+[SAI-INIT] step2: disable+config
+[SAI-INIT] step3: enable
+[SAI-INIT] step4: delay 50ms (INMP441 wake-up)
+[SAI-INIT] step5: DONE  CR1=004120c1 SR=00050009 SLOTR=00030180
+[CLK-TRANS] BCLK(PG1) trans=374634 (target ~2000), WS(PG2) trans=43554 (target ~32)
+[SAI-FIX] Switching clock source PCLK2 (300MHz) -> HSI (64MHz)
+[SAI-FIX] SAI1 source = HSI OK
+[SAI-REINIT] Re-init SAI after HSI clock switch (preserve CubeMX defaults)
+[SAI-REINIT] DONE  CR1=004120c1 SR=00050009 SLOTR=00030180 FRCR=00051f3f
+[SAI-CLK] HAL kernel freq = 32000000 Hz  (HSI=64MHz, PCLK2=300MHz)
+[CLK-AFTER-FIX] BCLK trans=456189 WS trans=68170 loop=1090726 us
+[CLK-AFTER-FIX] BCLK ~209121 Hz, WS ~31249 Hz (target BCLK=2048000, WS=32000)
+[CLK-AFTER-FIX] CR1=004120c1 MCKDIV=4 (kernel/MCKDIV/2 = BCLK)
+[PROBE] PA3 (SD) pu=1 pd=0 (mic driver test - bu pin INPUT, INMP441 OUTPUT)
+[GPIO-SPEED] PG1 PG2 speed -> HIGH (BCLK/WS rise/fall time)
+[SAI-REG] CR1=004120c1  CR2=00000000  FRCR=00051f3f  SLOTR=00030180  SR=00050009
+[SAI-SLOTR] FBOFF=0 SLOTSZ=2 NBSLOT=1 SLOTEN=0003
+[SAI-CR1] MODE=1 PRTCFG=0 DS=6 LSBFIRST=0 CKSTR=0 MCKDIV=4
+[SAI-SR] OVRUDR=1 MUTEDET=0 WCKCFG=0 FREQ=1 CNRDY=0 AFSDET=0 LFSDET=0 FLVL=5
+[SAI-DR] Direct polling 16 raw samples from SAI->DR:
+[SAI-DR] #0 raw=00000000  lsbAlign=0  msbAlign=0
+[SAI-DR] #1 raw=00000000  lsbAlign=0  msbAlign=0
+[SAI-DR] #2 raw=00000000  lsbAlign=0  msbAlign=0
+[SAI-DR] #3 raw=00000000  lsbAlign=0  msbAlign=0
+[SAI-DR] #4 raw=00000000  lsbAlign=0  msbAlign=0
+[SAI-DR] #5 raw=00000000  lsbAlign=0  msbAlign=0
+[SAI-DR] #6 raw=00000000  lsbAlign=0  msbAlign=0
+[SAI-DR] #7 raw=00000000  lsbAlign=0  msbAlign=0
+[SAI-DR] #8 raw=00ff0e21  lsbAlign=-61919  msbAlign=65294
+[SAI-DR] #9 raw=00000000  lsbAlign=0  msbAlign=0
+[SAI-DR] #10 raw=00ff04e8  lsbAlign=-64280  msbAlign=65284
+[SAI-DR] #11 raw=00000000  lsbAlign=0  msbAlign=0
+[SAI-DR] #12 raw=00feb8f0  lsbAlign=-83728  msbAlign=65208
+[SAI-DR] #13 raw=00000000  lsbAlign=0  msbAlign=0
+[SAI-DR] #14 raw=00fec9f9  lsbAlign=-79367  msbAlign=65225
+[SAI-DR] #15 raw=00000000  lsbAlign=0  msbAlign=0
+[KWS_N6_NS_POLLING] capture+inference loop running
+
+=== KWS NPU BENCH START ===
+[CLK] SystemCoreClock=64000000 HAL_CPU=64000000 HAL_SYS=64000000 HAL_NPU=64000000 HCLK=32000000
+[BENCH] model=kws_tcresnet_direct_int8 arch=TC-ResNet board=STM32N657X0 n=20 cpu_hz=64000000
+[BENCH] warmup cy=701841
+[BENCH] i=0 cy=701872
+[BENCH] i=1 cy=701740
+[BENCH] i=2 cy=701742
+[BENCH] i=3 cy=701885
+[BENCH] i=4 cy=701805
+[BENCH] i=5 cy=701732
+[BENCH] i=6 cy=701839
+[BENCH] i=7 cy=701884
+[BENCH] i=8 cy=701847
+[BENCH] i=9 cy=701755
+[BENCH] i=10 cy=701861
+[BENCH] i=11 cy=701745
+[BENCH] i=12 cy=701939
+[BENCH] i=13 cy=701835
+[BENCH] i=14 cy=701853
+[BENCH] i=15 cy=701784
+[BENCH] i=16 cy=701886
+[BENCH] i=17 cy=701902
+[BENCH] i=18 cy=701709
+[BENCH] i=19 cy=701834
+[WALL] n=20 wall_ms=4410 cy_total=14036449 cpu_hz_estimated=3182000
+[BENCH-SUMMARY] model=kws_tcresnet_direct_int8 n=20 mean_cy=701822 std_cy=66 min_cy=701709 max_cy=701939 hz=64000000
+[ACC] T0 exp=0 got=7 cy=701827 out=[-128,-128,-128,-128,-128,-118,-128,118,-128,-128,-128,-128] FAIL
+[ACC] T1 exp=3 got=3 cy=701762 out=[-128,-128,-57,57,-128,-128,-128,-128,-128,-128,-128,-128] PASS
+[ACC] T2 exp=4 got=1 cy=701796 out=[-128,127,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128] FAIL
+[ACC] T3 exp=8 got=5 cy=701757 out=[-128,-128,-128,-128,-128,118,-128,-128,-128,-118,-128,-128] FAIL
+[ACC] T4 exp=9 got=9 cy=701939 out=[-128,-127,-128,-128,-128,-128,-128,-128,-128,127,-128,-128] PASS
+[ACC] T5 exp=10 got=8 cy=701579 out=[-128,-128,-128,-128,-128,-72,-128,-128,72,-128,-128,-128] FAIL
+[ACC-SUMMARY] model=kws_tcresnet_direct_int8 accuracy=2/6
+[BENCH-DONE]
+
+[KWS_N6_NS] kws_tcresnet_direct_int8 | CPU=64MHz
+[BUILD] May 29 2026 17:59:15
+[FSBL_PORT_TEST] AppliSecure ran FULL FSBL init sequence (PWR_ExtSupply + Clock + ICACHE + GPIO)
+[NPU] AXISRAM6 weight blob loaded (35744 bytes) at 0x34350000
+[STAI] runtime_init rc=0
+[STAI] network_init rc=0
+[STAI] n_in=1 n_out=1 flags=0x1c000000
+[STAI] in[0]=0x34356a70 out[0]=0x34356b70
+[QUANT] IN  scale=0x3caf8be8 (f32 bits) zp=-44  fmt=8651840 shape_dims=3
+[QUANT] OUT scale=0x3b800000 (f32 bits) zp=-128  fmt=8651840 shape_dims=2
+[QUANT] REF IN  scale=0x3CAFA32D zp=-44
+[QUANT] REF OUT scale=0x3B800000 zp=-128
+[QUANT] IN  shape: 101 40 1 
+[QUANT] OUT shape: 1 12 
+[KWS_N6_NS] NPU ready
+[SAI-INIT] step1: DMA handle release
+[SAI-INIT] step2: disable+config
+[SAI-INIT] step3: enable
+[SAI-INIT] step4: delay 50ms (INMP441 wake-up)
+[SAI-INIT] step5: DONE  CR1=004120c1 SR=00050009 SLOTR=00030180
+[CLK-TRANS] BCLK(PG1) trans=374913 (target ~2000), WS(PG2) trans=43554 (target ~32)
+[SAI-FIX] Switching clock source PCLK2 (300MHz) -> HSI (64MHz)
+[SAI-FIX] SAI1 source = HSI OK
+[SAI-REINIT] Re-init SAI after HSI clock switch (preserve CubeMX defaults)
+[SAI-REINIT] DONE  CR1=004120c1 SR=00050009 SLOTR=00030180 FRCR=00051f3f
+[SAI-CLK] HAL kernel freq = 32000000 Hz  (HSI=64MHz, PCLK2=300MHz)
+[CLK-AFTER-FIX] BCLK trans=447780 WS trans=44701 loop=715209 us
+[CLK-AFTER-FIX] BCLK ~313041 Hz, WS ~31250 Hz (target BCLK=2048000, WS=32000)
+[CLK-AFTER-FIX] CR1=004120c1 MCKDIV=4 (kernel/MCKDIV/2 = BCLK)
+[PROBE] PA3 (SD) pu=1 pd=0 (mic driver test - bu pin INPUT, INMP441 OUTPUT)
+[GPIO-SPEED] PG1 PG2 speed -> HIGH (BCLK/WS rise/fall time)
+[SAI-REG] CR1=004120c1  CR2=00000000  FRCR=00051f3f  SLOTR=00030180  SR=00050009
+[SAI-SLOTR] FBOFF=0 SLOTSZ=2 NBSLOT=1 SLOTEN=0003
+[SAI-CR1] MODE=1 PRTCFG=0 DS=6 LSBFIRST=0 CKSTR=0 MCKDIV=4
+[SAI-SR] OVRUDR=1 MUTEDET=0 WCKCFG=0 FREQ=1 CNRDY=0 AFSDET=0 LFSDET=0 FLVL=5
+[SAI-DR] Direct polling 16 raw samples from SAI->DR:
+[SAI-DR] #0 raw=00000000  lsbAlign=0  msbAlign=0
+[SAI-DR] #1 raw=00000000  lsbAlign=0  msbAlign=0
+[SAI-DR] #2 raw=00000000  lsbAlign=0  msbAlign=0
+[SAI-DR] #3 raw=00000000  lsbAlign=0  msbAlign=0
+[SAI-DR] #4 raw=00000000  lsbAlign=0  msbAlign=0
+[SAI-DR] #5 raw=00000000  lsbAlign=0  msbAlign=0
+[SAI-DR] #6 raw=00000000  lsbAlign=0  msbAlign=0
+[SAI-DR] #7 raw=00000000  lsbAlign=0  msbAlign=0
+[SAI-DR] #8 raw=00feaad2  lsbAlign=-87342  msbAlign=65194
+[SAI-DR] #9 raw=00000000  lsbAlign=0  msbAlign=0
+[SAI-DR] #10 raw=00fe7bca  lsbAlign=-99382  msbAlign=65147
+[SAI-DR] #11 raw=00000000  lsbAlign=0  msbAlign=0
+[SAI-DR] #12 raw=00fe1c1d  lsbAlign=-123875  msbAlign=65052
+[SAI-DR] #13 raw=00000000  lsbAlign=0  msbAlign=0
+[SAI-DR] #14 raw=00fe21d1  lsbAlign=-122415  msbAlign=65057
+[SAI-DR] #15 raw=00000000  lsbAlign=0  msbAlign=0
+[KWS_N6_NS_POLLING] capture+inference loop running
+
+=== KWS NPU BENCH START ===
+[CLK] SystemCoreClock=64000000 HAL_CPU=64000000 HAL_SYS=64000000 HAL_NPU=64000000 HCLK=32000000
+[STOPWATCH] N_NOP=1000000 dcy=5022228 dms=79 cy_per_ms=63572 (=CPU_kHz if 1ms tick)
+[BENCH] model=kws_tcresnet_direct_int8 arch=TC-ResNet board=STM32N657X0 n=20 cpu_hz=64000000
+[BENCH] warmup cy=724671
+[BENCH] i=0 cy=724642
+[BENCH] i=1 cy=724904
+[BENCH] i=2 cy=724648
+[BENCH] i=3 cy=724642
+[BENCH] i=4 cy=724877
+[BENCH] i=5 cy=724853
+[BENCH] i=6 cy=724820
+[BENCH] i=7 cy=724866
+[BENCH] i=8 cy=724750
+[BENCH] i=9 cy=724786
+[BENCH] i=10 cy=724855
+[BENCH] i=11 cy=724850
+[BENCH] i=12 cy=724816
+[BENCH] i=13 cy=724849
+[BENCH] i=14 cy=724928
+[BENCH] i=15 cy=724804
+[BENCH] i=16 cy=724863
+[BENCH] i=17 cy=724812
+[BENCH] i=18 cy=724820
+[BENCH] i=19 cy=724661
+[WALL] n=20 wall_ms=4340 cy_total=14496046 cpu_hz_estimated=3340000
+[BENCH-SUMMARY] model=kws_tcresnet_direct_int8 n=20 mean_cy=724802 std_cy=88 min_cy=724642 max_cy=724928 hz=64000000
+[ACC] T0 exp=0 got=7 cy=724818 out=[-128,-128,-128,-128,-128,-118,-128,118,-128,-128,-128,-128] FAIL
+[ACC] T1 exp=3 got=3 cy=724596 out=[-128,-128,-57,57,-128,-128,-128,-128,-128,-128,-128,-128] PASS
+[ACC] T2 exp=4 got=1 cy=724600 out=[-128,127,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128] FAIL
+[ACC] T3 exp=8 got=5 cy=724872 out=[-128,-128,-128,-128,-128,118,-128,-128,-128,-118,-128,-128] FAIL
+[ACC] T4 exp=9 got=9 cy=725077 out=[-128,-127,-128,-128,-128,-128,-128,-128,-128,127,-128,-128] PASS
+[ACC] T5 exp=10 got=8 cy=724815 out=[-128,-128,-128,-128,-128,-72,-128,-128,72,-128,-128,-128] FAIL
+[ACC-SUMMARY] model=kws_tcresnet_direct_int8 accuracy=2/6
+[BENCH-DONE]
+
+[KWS_N6_NS] kws_tcresnet_direct_int8 | CPU=64MHz
+[BUILD] May 29 2026 17:59:15
+[FSBL_PORT_TEST] AppliSecure ran FULL FSBL init sequence (PWR_ExtSupply + Clock + ICACHE + GPIO)
+[NPU] AXISRAM6 weight blob loaded (35744 bytes) at 0x34350000
+[STAI] runtime_init rc=0
+[STAI] network_init rc=0
+[STAI] n_in=1 n_out=1 flags=0x1c000000
+[STAI] in[0]=0x34356a70 out[0]=0x34356b70
+[QUANT] IN  scale=0x3caf8be8 (f32 bits) zp=-44  fmt=8651840 shape_dims=3
+[QUANT] OUT scale=0x3b800000 (f32 bits) zp=-128  fmt=8651840 shape_dims=2
+[QUANT] REF IN  scale=0x3CAFA32D zp=-44
+[QUANT] REF OUT scale=0x3B800000 zp=-128
+[QUANT] IN  shape: 101 40 1 
+[QUANT] OUT shape: 1 12 
+[KWS_N6_NS] NPU ready
+[SAI-INIT] step1: DMA handle release
+[SAI-INIT] step2: disable+config
+[SAI-INIT] step3: enable
+[SAI-INIT] step4: delay 50ms (INMP441 wake-up)
+[SAI-INIT] step5: DONE  CR1=004120c1 SR=00050009 SLOTR=00030180
+[CLK-TRANS] BCLK(PG1) trans=374912 (target ~2000), WS(PG2) trans=43554 (target ~32)
+[SAI-FIX] Switching clock source PCLK2 (300MHz) -> HSI (64MHz)
+[SAI-FIX] SAI1 source = HSI OK
+[SAI-REINIT] Re-init SAI after HSI clock switch (preserve CubeMX defaults)
+[SAI-REINIT] DONE  CR1=004120c1 SR=00050009 SLOTR=00030180 FRCR=00051f3f
+[SAI-CLK] HAL kernel freq = 32000000 Hz  (HSI=64MHz, PCLK2=300MHz)
+[CLK-AFTER-FIX] BCLK trans=448642 WS trans=44714 loop=715421 us
+[CLK-AFTER-FIX] BCLK ~313551 Hz, WS ~31250 Hz (target BCLK=2048000, WS=32000)
+[CLK-AFTER-FIX] CR1=004120c1 MCKDIV=4 (kernel/MCKDIV/2 = BCLK)
+[PROBE] PA3 (SD) pu=1 pd=0 (mic driver test - bu pin INPUT, INMP441 OUTPUT)
+[GPIO-SPEED] PG1 PG2 speed -> HIGH (BCLK/WS rise/fall time)
+[SAI-REG] CR1=004120c1  CR2=00000000  FRCR=00051f3f  SLOTR=00030180  SR=00050009
+[SAI-SLOTR] FBOFF=0 SLOTSZ=2 NBSLOT=1 SLOTEN=0003
+[SAI-CR1] MODE=1 PRTCFG=0 DS=6 LSBFIRST=0 CKSTR=0 MCKDIV=4
+[SAI-SR] OVRUDR=1 MUTEDET=0 WCKCFG=0 FREQ=1 CNRDY=0 AFSDET=0 LFSDET=0 FLVL=5
+[SAI-DR] Direct polling 16 raw samples from SAI->DR:
+[SAI-DR] #0 raw=00000000  lsbAlign=0  msbAlign=0
+[SAI-DR] #1 raw=00000000  lsbAlign=0  msbAlign=0
+[SAI-DR] #2 raw=00000000  lsbAlign=0  msbAlign=0
+[SAI-DR] #3 raw=00000000  lsbAlign=0  msbAlign=0
+[SAI-DR] #4 raw=00000000  lsbAlign=0  msbAlign=0
+[SAI-DR] #5 raw=00000000  lsbAlign=0  msbAlign=0
+[SAI-DR] #6 raw=00000000  lsbAlign=0  msbAlign=0
+[SAI-DR] #7 raw=00000000  lsbAlign=0  msbAlign=0
+[SAI-DR] #8 raw=00ff6d4f  lsbAlign=-37553  msbAlign=65389
+[SAI-DR] #9 raw=00000000  lsbAlign=0  msbAlign=0
+[SAI-DR] #10 raw=00ffb25f  lsbAlign=-19873  msbAlign=65458
+[SAI-DR] #11 raw=00000000  lsbAlign=0  msbAlign=0
+[SAI-DR] #12 raw=00002695  lsbAlign=9877  msbAlign=38
+[SAI-DR] #13 raw=00000000  lsbAlign=0  msbAlign=0
+[SAI-DR] #14 raw=000040cd  lsbAlign=16589  msbAlign=64
+[SAI-DR] #15 raw=00000000  lsbAlign=0  msbAlign=0
+[KWS_N6_NS_POLLING] capture+inference loop running
+
+=== KWS NPU BENCH START ===
+[CLK] SystemCoreClock=64000000 HAL_CPU=64000000 HAL_SYS=64000000 HAL_NPU=64000000 HCLK=32000000
+[STOPWATCH] N_NOP=1000000 dcy=5021948 dms=78 cy_per_ms=64383 (=CPU_kHz if 1ms tick)
+[BENCH] model=kws_tcresnet_direct_int8 arch=TC-ResNet board=STM32N657X0 n=20 cpu_hz=64000000
+[BENCH] warmup cy=725066
+[BENCH] i=0 cy=724839
+[BENCH] i=1 cy=724845
+[BENCH] i=2 cy=725000
+[BENCH] i=3 cy=725044
+[BENCH] i=4 cy=725078
+[BENCH] i=5 cy=725095
+[BENCH] i=6 cy=724935
+[BENCH] i=7 cy=725004
+[BENCH] i=8 cy=724877
+[BENCH] i=9 cy=725078
+[BENCH] i=10 cy=724872
+[BENCH] i=11 cy=725017
+[BENCH] i=12 cy=724873
+[BENCH] i=13 cy=725151
+[BENCH] i=14 cy=724873
+[BENCH] i=15 cy=724930
+[BENCH] i=16 cy=724911
+[BENCH] i=17 cy=725154
+[BENCH] i=18 cy=725149
+[BENCH] i=19 cy=725131
+[WALL] n=20 wall_ms=4340 cy_total=14499856 cpu_hz_estimated=3340000
+[BENCH-SUMMARY] model=kws_tcresnet_direct_int8 n=20 mean_cy=724992 std_cy=112 min_cy=724839 max_cy=725154 hz=64000000
+[ACC] T0 exp=0 got=7 cy=725080 out=[-128,-128,-128,-128,-128,-118,-128,118,-128,-128,-128,-128] FAIL
+[ACC] T1 exp=3 got=3 cy=725095 out=[-128,-128,-57,57,-128,-128,-128,-128,-128,-128,-128,-128] PASS
+[ACC] T2 exp=4 got=1 cy=725081 out=[-128,127,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128] FAIL
+[ACC] T3 exp=8 got=5 cy=725073 out=[-128,-128,-128,-128,-128,118,-128,-128,-128,-118,-128,-128] FAIL
+[ACC] T4 exp=9 got=9 cy=725017 out=[-128,-127,-128,-128,-128,-128,-128,-128,-128,127,-128,-128] PASS
+[ACC] T5 exp=10 got=8 cy=724771 out=[-128,-128,-128,-128,-128,-72,-128,-128,72,-128,-128,-128] FAIL
+[ACC-SUMMARY] model=kws_tcresnet_direct_int8 accuracy=2/6
+[BENCH-DONE]

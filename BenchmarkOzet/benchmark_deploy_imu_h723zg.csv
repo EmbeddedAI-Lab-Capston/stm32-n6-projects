@@ -1,0 +1,7 @@
+model,dataset,arch,deployed,inference_n,inference_mean_us,inference_std_us,inference_min_us,inference_max_us,preprocess_mean_us,preprocess_std_us,irl_test_done,best_acc_in_dataset,notes
+wisdm_cnn1d_int8,WISDM,CNN1D,YES,10,15873.6,11.58,15859,15891,0.80,0.017,YES,YES,IRL test gercek MPU6050 ile yapildi. Oturma/Ayakta/Yazma sakin siniflar dogru ayrisiyor. Hareket varken Yurume/Kosma/Merdiven tetikleniyor.
+wisdm_mlp_int8,WISDM,MLP,YES,10,693.06,0.28,692.45,693.37,0.80,0.013,NO,NO,Inference 23x daha hizli (CNN1D'ye gore). Std 0.28us = %0.04 jitter (extreme deterministik). Real sensor data'ya tepki veriyor (Ayakta/Oturma/Yazma siniflari). Statik test (A/B/C) ayni cikti veriyor - MLP icin OOD davranisi normal.
+wisdm_lstm_int8,WISDM,LSTM,SKIP,,,,,,,,,,EN SONA - LSTM modelleri X-CUBE-AI ile derlemede hata veriyor
+ucihar_cnn1d_int8,UCI-HAR,CNN1D,SKIP,,,,,,,,,,UCI-HAR 561 pre-computed feature kullanıyor - firmware'de real-time feature extraction (FFT vs.) impractical. Zaman kısıtı nedeniyle atlandı.
+ucihar_mlp_int8,UCI-HAR,MLP,SKIP,,,,,,,,,,UCI-HAR 561 pre-computed feature kullanıyor - firmware'de real-time feature extraction (FFT vs.) impractical. Zaman kısıtı nedeniyle atlandı.
+ucihar_lstm_int8,UCI-HAR,LSTM,SKIP,,,,,,,,,,EN SONA - LSTM modelleri X-CUBE-AI ile derlemede hata veriyor

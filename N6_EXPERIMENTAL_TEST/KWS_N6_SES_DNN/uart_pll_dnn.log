@@ -1,0 +1,88 @@
+[LOGGER START 18:13:36]
+
+[KWS_N6_NS] kws_dnn_direct_int8 | CPU=600MHz
+[BUILD] May 29 2026 18:13:06
+[FSBL_PORT_TEST] AppliSecure ran FULL FSBL init sequence (PWR_ExtSupply + Clock + ICACHE + GPIO)
+[NPU] AXISRAM5 weight blob loaded (261745 bytes) at 0x342E0000
+[STAI] runtime_init rc=0
+[STAI] network_init rc=0
+[STAI] n_in=1 n_out=1 flags=0x1c000000
+[STAI] in[0]=0x34270000 out[0]=0x34270200
+[QUANT] IN  scale=0x3cb299d1 (f32 bits) zp=-46  fmt=8651840 shape_dims=3
+[QUANT] OUT scale=0x3b800000 (f32 bits) zp=-128  fmt=8651840 shape_dims=2
+[QUANT] REF IN  scale=0x3CAFA32D zp=-44
+[QUANT] REF OUT scale=0x3B800000 zp=-128
+[QUANT] IN  shape: 101 40 1 
+[QUANT] OUT shape: 1 12 
+[KWS_N6_NS] NPU ready
+[SAI-INIT] step1: DMA handle release
+[SAI-INIT] step2: disable+config
+[SAI-INIT] step3: enable
+[SAI-INIT] step4: delay 50ms (INMP441 wake-up)
+[SAI-INIT] step5: DONE  CR1=018120c1 SR=00050009 SLOTR=00030180
+[CLK-TRANS] BCLK(PG1) trans=400028 (target ~2000), WS(PG2) trans=6253 (target ~32)
+[SAI-FIX] Switching clock source PCLK2 (300MHz) -> HSI (64MHz)
+[SAI-FIX] SAI1 source = HSI OK
+[SAI-REINIT] Re-init SAI after HSI clock switch (preserve CubeMX defaults)
+[SAI-REINIT] DONE  CR1=018120c1 SR=00050009 SLOTR=00030180 FRCR=00051f3f
+[SAI-CLK] HAL kernel freq = 200000000 Hz  (HSI=64MHz, PCLK2=300MHz)
+[CLK-AFTER-FIX] BCLK trans=465493 WS trans=7277 loop=111778 us
+[CLK-AFTER-FIX] BCLK ~2082221 Hz, WS ~32551 Hz (target BCLK=2048000, WS=32000)
+[CLK-AFTER-FIX] CR1=018120c1 MCKDIV=24 (kernel/MCKDIV/2 = BCLK)
+[PROBE] PA3 (SD) pu=1 pd=0 (mic driver test - bu pin INPUT, INMP441 OUTPUT)
+[GPIO-SPEED] PG1 PG2 speed -> HIGH (BCLK/WS rise/fall time)
+[SAI-REG] CR1=018120c1  CR2=00000000  FRCR=00051f3f  SLOTR=00030180  SR=00050009
+[SAI-SLOTR] FBOFF=0 SLOTSZ=2 NBSLOT=1 SLOTEN=0003
+[SAI-CR1] MODE=1 PRTCFG=0 DS=6 LSBFIRST=0 CKSTR=0 MCKDIV=24
+[SAI-SR] OVRUDR=1 MUTEDET=0 WCKCFG=0 FREQ=1 CNRDY=0 AFSDET=0 LFSDET=0 FLVL=5
+[SAI-DR] Direct polling 16 raw samples from SAI->DR:
+[SAI-DR] #0 raw=00000000  lsbAlign=0  msbAlign=0
+[SAI-DR] #1 raw=00000000  lsbAlign=0  msbAlign=0
+[SAI-DR] #2 raw=00000000  lsbAlign=0  msbAlign=0
+[SAI-DR] #3 raw=00000000  lsbAlign=0  msbAlign=0
+[SAI-DR] #4 raw=00000000  lsbAlign=0  msbAlign=0
+[SAI-DR] #5 raw=00000000  lsbAlign=0  msbAlign=0
+[SAI-DR] #6 raw=00000000  lsbAlign=0  msbAlign=0
+[SAI-DR] #7 raw=00000000  lsbAlign=0  msbAlign=0
+[SAI-DR] #8 raw=00032927  lsbAlign=207143  msbAlign=809
+[SAI-DR] #9 raw=00000000  lsbAlign=0  msbAlign=0
+[SAI-DR] #10 raw=00027ad3  lsbAlign=162515  msbAlign=634
+[SAI-DR] #11 raw=00000000  lsbAlign=0  msbAlign=0
+[SAI-DR] #12 raw=00021b0d  lsbAlign=137997  msbAlign=539
+[SAI-DR] #13 raw=00000000  lsbAlign=0  msbAlign=0
+[SAI-DR] #14 raw=0001cf3f  lsbAlign=118591  msbAlign=463
+[SAI-DR] #15 raw=00000000  lsbAlign=0  msbAlign=0
+[KWS_N6_NS_POLLING] capture+inference loop running
+
+=== KWS NPU BENCH START ===
+[BENCH] model=kws_dnn_direct_int8 arch=DNN board=STM32N657X0 n=20 cpu_hz_dwt=600000000
+[BENCH] warmup cy=439785
+[BENCH] i=0 cy=439626
+[BENCH] i=1 cy=439824
+[BENCH] i=2 cy=439620
+[BENCH] i=3 cy=439806
+[BENCH] i=4 cy=439623
+[BENCH] i=5 cy=439791
+[BENCH] i=6 cy=439608
+[BENCH] i=7 cy=439746
+[BENCH] i=8 cy=439641
+[BENCH] i=9 cy=439749
+[BENCH] i=10 cy=439614
+[BENCH] i=11 cy=439749
+[BENCH] i=12 cy=439622
+[BENCH] i=13 cy=439764
+[BENCH] i=14 cy=439620
+[BENCH] i=15 cy=439749
+[BENCH] i=16 cy=439683
+[BENCH] i=17 cy=439725
+[BENCH] i=18 cy=439620
+[BENCH] i=19 cy=439731
+[BENCH-SUMMARY] model=kws_dnn_direct_int8 n=20 mean_cy=439695 std_cy=74 min_cy=439608 max_cy=439824 hz=600000000
+[ACC] T0 exp=0 got=2 cy=439637 out=[-128,-45,45,-128,-128,-128,-128,-128,-128,-128,-128,-128] FAIL
+[ACC] T1 exp=3 got=11 cy=439788 out=[-128,-128,-128,-128,-125,-128,-128,-46,-128,-128,-128,42] FAIL
+[ACC] T2 exp=4 got=0 cy=439800 out=[95,-128,-128,-128,-128,-128,-128,-128,-96,-127,-128,-128] FAIL
+[ACC] T3 exp=8 got=9 cy=439400 out=[-128,-128,-128,-128,-128,-128,-128,-128,-128,0,-128,0] FAIL
+[ACC] T4 exp=9 got=4 cy=439686 out=[-128,-128,-128,-80,78,-128,-128,-128,-125,-128,-128,-128] FAIL
+[ACC] T5 exp=10 got=8 cy=439209 out=[-128,-128,-128,-128,-128,-128,-128,-128,127,-128,-128,-128] FAIL
+[ACC-SUMMARY] model=kws_dnn_direct_int8 accuracy=0/6
+[BENCH-DONE]

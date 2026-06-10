@@ -1,0 +1,29 @@
+0x18003a1a in ?? ()
+Loading section .isr_vector, size 0x34c lma 0x34180400
+Loading section .text, size 0xba64 lma 0x3418074c
+Loading section .rodata, size 0x28 lma 0x3418c1b0
+Loading section .ARM, size 0x8 lma 0x3418c1d8
+Loading section .init_array, size 0x4 lma 0x3418c1e0
+Loading section .fini_array, size 0x4 lma 0x3418c1e4
+Loading section .data, size 0xc lma 0x3418c1e8
+Loading section .gnu.sgstubs, size 0x20 lma 0x3418c200
+Start address 0x34181570, load size 48660
+Transfer rate: 779 KB/sec, 4866 bytes/write.
+Loading section .isr_vector, size 0x34c lma 0x34000400
+Loading section .text, size 0x3280 lma 0x3400074c
+Loading section .rodata, size 0x38 lma 0x340039cc
+Loading section .init_array, size 0x4 lma 0x34003a04
+Loading section .fini_array, size 0x4 lma 0x34003a08
+Loading section .data, size 0xc lma 0x34003a0c
+Loading section .gnu.sgstubs, size 0x20 lma 0x34003a20
+Start address 0x34001264, load size 13880
+Transfer rate: 753 KB/sec, 1982 bytes/write.
+Loading section .isr_vector, size 0x34c lma 0x24100400
+Loading section .text, size 0xd4f0 lma 0x24100750
+Loading section .rodata, size 0x48910 lma 0x2410dc40
+Loading section .ARM, size 0x8 lma 0x24156550
+Loading section .init_array, size 0x4 lma 0x24156558
+Loading section .fini_array, size 0x4 lma 0x2415655c
+Loading section .data, size 0x24c lma 0x24156560
+Start address 0x24101d24, load size 353192
+Transfer rate: 783 KB/sec, 12614 bytes/write.

@@ -1,0 +1,113 @@
+ST Edge AI Core v4.0.0-20500 359356bb0
+Created date          : 2026-05-29 19:18:14
+Parameters            : generate -m d:\kodlama\Stm32Workplace\KWS_Basinc_H7\Models\weather_cnn_int8.tflite --target stm32n6 --name network --st-neural-art n6-noextmem@C:/ST/New_STEdgeAI/4.0/scripts/N6_scripts/user_neuralart.json --workspace d:\kodlama\Stm32Workplace\N6_EXPERIMENTAL_TEST\KWS_BASINC_N6_NPU\generate_ws_basinc\weather_cnn_int8 --output d:\kodlama\Stm32Workplace\N6_EXPERIMENTAL_TEST\KWS_BASINC_N6_NPU\generate_out_basinc\weather_cnn_int8
+
+Model name - weather_cnn_int8
+------ ----------------------------------- --------------------- --------------- -------- -------------------------------- 
+m_id   layer (original)                    oshape                param/size          macc                     connected to 
+------ ----------------------------------- --------------------- --------------- -------- -------------------------------- 
+0      serving_default_ke..tensor_330 ()   [b:1,h:3,c:1]                                                                   
+       reshape_0 (EXPAND_DIMS)             [b:1,h:1,w:3,c:1]                                serving_default_ke..tensor_330 
+------ ----------------------------------- --------------------- --------------- -------- -------------------------------- 
+1      conv2d_1 (CONV_2D)                  [b:1,h:1,w:3,c:64]    192/384              448                        reshape_0 
+       nl_1_nl (CONV_2D)                   [b:1,h:1,w:3,c:64]                         192                         conv2d_1 
+------ ----------------------------------- --------------------- --------------- -------- -------------------------------- 
+2      tfl_pseudo_qconst9 ()               [b:64]                64/64                                                     
+       eltwise_2 (MUL)                     [b:1,h:1,w:3,c:64]                         192                          nl_1_nl 
+                                                                                                        tfl_pseudo_qconst9 
+------ ----------------------------------- --------------------- --------------- -------- -------------------------------- 
+3      tfl_pseudo_qconst8 ()               [b:64]                64/64                                                     
+       eltwise_3 (ADD)                     [b:1,h:1,w:3,c:64]                         192                        eltwise_2 
+                                                                                                        tfl_pseudo_qconst8 
+------ ----------------------------------- --------------------- --------------- -------- -------------------------------- 
+4      reshape_4 (RESHAPE)                 [b:1,h:3,c:64]                                                        eltwise_3 
+------ ----------------------------------- --------------------- --------------- -------- -------------------------------- 
+5      reshape_5 (EXPAND_DIMS)             [b:1,h:1,w:3,c:64]                                                    reshape_4 
+------ ----------------------------------- --------------------- --------------- -------- -------------------------------- 
+6      conv2d_6 (CONV_2D)                  [b:1,h:1,w:3,c:128]   16,512/16,896     49,280                        reshape_5 
+       nl_6_nl (CONV_2D)                   [b:1,h:1,w:3,c:128]                        384                         conv2d_6 
+------ ----------------------------------- --------------------- --------------- -------- -------------------------------- 
+7      tfl_pseudo_qconst5 ()               [b:128]               128/128                                                   
+       eltwise_7 (MUL)                     [b:1,h:1,w:3,c:128]                        384                          nl_6_nl 
+                                                                                                        tfl_pseudo_qconst5 
+------ ----------------------------------- --------------------- --------------- -------- -------------------------------- 
+8      tfl_pseudo_qconst4 ()               [b:128]               128/128                                                   
+       eltwise_8 (ADD)                     [b:1,h:1,w:3,c:128]                        384                        eltwise_7 
+                                                                                                        tfl_pseudo_qconst4 
+------ ----------------------------------- --------------------- --------------- -------- -------------------------------- 
+9      reshape_9 (RESHAPE)                 [b:1,h:3,c:128]                                                       eltwise_8 
+------ ----------------------------------- --------------------- --------------- -------- -------------------------------- 
+10     pool_10 (MEAN)                      [b:1,h:1,c:128]                            384                        reshape_9 
+       reshape_10_reshape (MEAN)           [b:1,c:128]                                                             pool_10 
+------ ----------------------------------- --------------------- --------------- -------- -------------------------------- 
+11     tfl_pseudo_qconst3 ()               [b:64,c:128]          8,192/8,192                                               
+       tfl_pseudo_qconst2 ()               [b:64]                64/256                                                    
+       gemm_11 (FULLY_CONNECTED)           [b:1,c:64]                               8,256               reshape_10_reshape 
+                                                                                                        tfl_pseudo_qconst3 
+                                                                                                        tfl_pseudo_qconst2 
+       nl_11_nl (FULLY_CONNECTED)          [b:1,c:64]                                  64                          gemm_11 
+------ ----------------------------------- --------------------- --------------- -------- -------------------------------- 
+12     tfl_pseudo_qconst1 ()               [b:4,c:64]            256/256                                                   
+       tfl_pseudo_qconst ()                [b:4]                 4/16                                                      
+       gemm_12 (FULLY_CONNECTED)           [b:1,c:4]                                  260                         nl_11_nl 
+                                                                                                        tfl_pseudo_qconst1 
+                                                                                                         tfl_pseudo_qconst 
+------ ----------------------------------- --------------------- --------------- -------- -------------------------------- 
+13     nl_13 (SOFTMAX)                     [b:1,c:4]                                   60                          gemm_12 
+------ ----------------------------------- --------------------- --------------- -------- -------------------------------- 
+model: macc=60,480 weights=26,384 activations=-- io=--
+
+
+
+
+
+Compilation details
+------------------------------------------------------------------------------------
+Compiler version: 1.1.3-262
+Compiler arguments:  -i d:\kodlama\Stm32Workplace\N6_EXPERIMENTAL_TEST\KWS_BASINC_N6_NPU\generate_out_basinc\weather_cnn_int8\weather_cnn_int8_OE_3_3_1.onnx --json-quant-file d:\kodlama\Stm32Workplace\N6_EXPERIMENTAL_TEST\KWS_BASINC_N6_NPU\generate_out_basinc\weather_cnn_int8\weather_cnn_int8_OE_3_3_1_Q.json -g network.c --load-mdesc C:\ST\New_STEdgeAI\4.0\Utilities\configs\stm32n6.mdesc --load-mpool C:\ST\New_STEdgeAI\4.0\scripts\N6_scripts\my_mpools\stm32n6__noextmem.mpool --load-cdesc C:\ST\New_STEdgeAI\4.0\Utilities\configs\cortex-m55.cdesc --save-mpool-file D:\kodlama\Stm32Workplace\N6_EXPERIMENTAL_TEST\KWS_BASINC_N6_NPU\generate_ws_basinc\weather_cnn_int8\neural_art__network\stm32n6__noextmem.mpool --out-dir-prefix D:\kodlama\Stm32Workplace\N6_EXPERIMENTAL_TEST\KWS_BASINC_N6_NPU\generate_ws_basinc\weather_cnn_int8\neural_art__network/ --network-name network --optimization 3 --all-buffers-info --cache-maintenance --Oauto-sched --native-float --enable-virtual-mem-pools --Omax-ca-pipe 4 --Ocache-opt --Os --output-info-file c_info.json --generate-stai
+====================================================================================
+
+Memory usage information  (input/output buffers are included in activations)
+------------------------------------------------------------------------------------
+	flexMEM    [0x34000000 - 0x34000000]:          0  B /          0  B  (  0.00 % used) -- weights:          0  B (  0.00 % used)  activations:          0  B (  0.00 % used)
+	cpuRAM1    [0x34064000 - 0x34064000]:          0  B /          0  B  (  0.00 % used) -- weights:          0  B (  0.00 % used)  activations:          0  B (  0.00 % used)
+	cpuRAM2    [0x34100000 - 0x34200000]:          0  B /      1.000 MB  (  0.00 % used) -- weights:          0  B (  0.00 % used)  activations:          0  B (  0.00 % used)
+	npuRAM3    [0x34200000 - 0x34270000]:          0  B /    448.000 kB  (  0.00 % used) -- weights:          0  B (  0.00 % used)  activations:          0  B (  0.00 % used)
+	npuRAM4    [0x34270000 - 0x342E0000]:      1.004 kB /    448.000 kB  (  0.22 % used) -- weights:          0  B (  0.00 % used)  activations:      1.004 kB (  0.22 % used)
+	npuRAM5    [0x342E0000 - 0x34350000]:     27.688 kB /    448.000 kB  (  6.18 % used) -- weights:     27.688 kB (  6.18 % used)  activations:          0  B (  0.00 % used)
+	npuRAM6    [0x34350000 - 0x343C0000]:          0  B /    448.000 kB  (  0.00 % used) -- weights:          0  B (  0.00 % used)  activations:          0  B (  0.00 % used)
+	octoFlash  [0x71000000 - 0x71000000]:          0  B /          0  B  (  0.00 % used) -- weights:          0  B (  0.00 % used)  activations:          0  B (  0.00 % used)
+	hyperRAM   [0x90000000 - 0x90000000]:          0  B /          0  B  (  0.00 % used) -- weights:          0  B (  0.00 % used)  activations:          0  B (  0.00 % used)
+---
+Total:                                            28.692 kB                                  -- weights:     27.688 kB                  activations:      1.004 kB                   
+====================================================================================
+
+
+Used memory ranges
+------------------------------------------------------------------------------------
+	npuRAM4    [0x34270000 - 0x342E0000]: 0x34270000-0x34270410
+	npuRAM5    [0x342E0000 - 0x34350000]: 0x342E0000-0x342E6ED0
+====================================================================================
+
+Epochs details
+------------------------------------------------------------------------------------
+Total number of epochs                               10
+>> pure software (SW) epochs                          1
+>> hybrid epochs (using both software and hardware)   0
+>> pure hardware (HW or EC) epochs                    9  (implemented in 0 epoch controller blobs/meta epochs)
+---
++----------+------+---------+
+| epoch ID | Type | Details |
++----------+------+---------+
+| epoch_2  |  HW  |         |
+| epoch_3  |  HW  |         |
+| epoch_4  |  HW  |         |
+| epoch_5  |  HW  |         |
+| epoch_6  |  HW  |         |
+| epoch_7  |  HW  |         |
+| epoch_8  |  HW  |         |
+| epoch_9  |  HW  |         |
+| epoch_10 |  HW  |         |
+| epoch_11 |  SW  | Softmax |
++----------+------+---------+
+====================================================================================

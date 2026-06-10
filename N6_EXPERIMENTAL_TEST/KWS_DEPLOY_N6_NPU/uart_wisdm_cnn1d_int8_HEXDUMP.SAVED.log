@@ -1,0 +1,73 @@
+[LOGGER START 00:46:24]
+
+[KWS_DEPLOY_N6_NPU] wisdm_cnn1d_int8 | CPU=600MHz NPU=800MHz
+[BUILD] May 30 2026 00:46:17 | ACTIVE_MODEL=0 APP_MODE=1
+[STAI] runtime_init rc=0
+[STAI] network_init rc=0
+[STAI] n_in=1 n_out=1 in_bytes=600 out_bytes=6
+[STAI-default-in]  in_ptr=0x34270000 out_ptr=0x34270200 (NOT USED ??? hardcoded NPU_REAL_IN=0x34270210)
+[I2C-SCAN] I2C1(PH9/PC1) scanning 0x08..0x77...
+[I2C-SCAN] I2C1(PH9/PC1) total=0
+[I2C-SCAN] I2C2(PB10/PB11) scanning 0x08..0x77...
+[I2C-SCAN] I2C2(PB10/PB11) total=0
+[I2C-SCAN] MPU6050 not on either bus ??? IRL fallback aktif (sahte sample)
+
+=== APP_MODE_BENCHMARK  model=wisdm_cnn1d_int8 ===
+[CLK] CPU=600000000 NPU=800000000 HCLK=200000000
+[BENCH] warmup cy=1372096
+[BENCH] i=0 cy=1372102
+[BENCH] i=1 cy=1371991
+[BENCH] i=2 cy=1371955
+[BENCH] i=3 cy=1372036
+[BENCH] i=4 cy=1372009
+[BENCH] i=5 cy=1371895
+[BENCH] i=6 cy=1372085
+[BENCH] i=7 cy=1371955
+[BENCH] i=8 cy=1371919
+[BENCH] i=9 cy=1371958
+[BENCH] i=10 cy=1372138
+[BENCH] i=11 cy=1372063
+[BENCH] i=12 cy=1372093
+[BENCH] i=13 cy=1372036
+[BENCH] i=14 cy=1372028
+[BENCH] i=15 cy=1372091
+[BENCH] i=16 cy=1372003
+[BENCH] i=17 cy=1372126
+[BENCH] i=18 cy=1372039
+[BENCH] i=19 cy=1371979
+[BENCH-SUMMARY] model=wisdm_cnn1d_int8 n=20 infer_mean_cy=1372025 std=68 min=1371895 max=1372138 cpu_mhz=600 wall_ms=4080
+[BENCH-SUMMARY] preproc_per_sample_mean_cy=1 std=0
+CSV: KWS_Deploy_N6,Hareket/IMU,wisdm_cnn1d_int8,WISDM,CNN1D,STM32N657X0,20,2286,0,2286,2286,0,0,YES,PENDING,NPU init+cache overhead dominant for tiny WISDM model; ATONN class permutation bug check rapor
+[PRED] argmax=5 (Yazma   ) out=[-125,-65,-65,-122,-82,-54]
+[BENCH-DONE]
+
+=== APP_MODE_TEST  model=wisdm_cnn1d_int8 ===
+[DIAG] NPU_REAL_IN=0x34270210 (600 byte) NPU_REAL_OUT=0x34270200 (6/8/padded byte)
+[DIAG] Python TFlite ref output for each test vec (compare with NPU below):
+[DIAG-PY0] Py_out=[ -25,  12,-116,-128,-128,-128] arg=1
+[DIAG-PY1] Py_out=[-128,  62, -63,-128,-128,-128] arg=1
+[DIAG-PY2] Py_out=[-128,-128, 127,-128,-128,-128] arg=2
+[DIAG-PY3] Py_out=[-128,-128,-128, 122,-127,-123] arg=3
+[DIAG-PY4] Py_out=[-128,-128,-128, 118,-125,-121] arg=3
+[DIAG-PY5] Py_out=[-128,-128,-128,  95,-118,-106] arg=3
+---
+[T0] rc=0 NPU=[-125, -65, -65,-122, -82, -54] arg=5 (Yazma   )  Py_arg=1 (Kosma   )  FAIL  cy=1371973
+  [HEX-OUT 0x34270200..+32] 83 bf bf 86 ae ca 0c 6f 3a 91 2b 42 8e 92 63 80 17 2a 2a 1b 28 2b 1d 28 2c 1d 25 2b 1e 23 28 1c 
+  [HEX-IN @0x34270210..+16  expected start=17 2a 2a 1b 28 2b 1d 28 2c 1d 25 2b 1e 23 28 1c ]  actual=17 2a 2a 1b 28 2b 1d 28 2c 1d 25 2b 1e 23 28 1c 
+[T1] rc=0 NPU=[-124, -72, -62,-122, -80, -52] arg=5 (Yazma   )  Py_arg=1 (Kosma   )  FAIL  cy=1371980
+  [HEX-OUT 0x34270200..+32] 84 b8 c2 86 b0 cc 0c 6f 3a 91 2b 42 8e 92 63 80 1d 2f 30 20 2e 31 23 28 2e 20 1e 27 1a 1a 2a 12 
+  [HEX-IN @0x34270210..+16  expected start=1d 2f 30 20 2e 31 23 28 2e 20 1e 27 1a 1a 2a 12 ]  actual=1d 2f 30 20 2e 31 23 28 2e 20 1e 27 1a 1a 2a 12 
+[T2] rc=0 NPU=[-122, -26,-102,-121, -53, -87] arg=1 (Kosma   )  Py_arg=2 (Merdiven)  FAIL  cy=1372162
+  [HEX-OUT 0x34270200..+32] 86 e6 9a 87 cb a9 0c 6f 3a 91 2b 42 8e 92 63 80 1b 2e 25 1c 2c 28 1e 2c 2a 1c 2c 2b 20 28 2b 1f 
+  [HEX-IN @0x34270210..+16  expected start=1b 2e 25 1c 2c 28 1e 2c 2a 1c 2c 2b 20 28 2b 1f ]  actual=1b 2e 25 1c 2c 28 1e 2c 2a 1c 2c 2b 20 28 2b 1f 
+[T3] rc=0 NPU=[-124,-102, -40,-123, -98, -25] arg=5 (Yazma   )  Py_arg=3 (Oturma  )  FAIL  cy=1372048
+  [HEX-OUT 0x34270200..+32] 84 9a d8 85 9e e7 0c 6f 3a 91 2b 42 8e 92 63 80 18 24 2c 19 25 2d 19 24 2c 19 25 2c 18 24 2c 19 
+  [HEX-IN @0x34270210..+16  expected start=18 24 2c 19 25 2d 19 24 2c 19 25 2c 18 24 2c 19 ]  actual=18 24 2c 19 25 2d 19 24 2c 19 25 2c 18 24 2c 19 
+[T4] rc=0 NPU=[-123,-100, -33,-123,-100, -33] arg=2 (Merdiven)  Py_arg=3 (Oturma  )  FAIL  cy=1372039
+  [HEX-OUT 0x34270200..+32] 85 9c df 85 9c df 0c 6f 3a 91 2b 42 8e 92 63 80 19 24 2c 19 24 2c 18 24 2c 19 24 2b 19 24 2c 18 
+  [HEX-IN @0x34270210..+16  expected start=19 24 2c 19 24 2c 18 24 2c 19 24 2b 19 24 2c 18 ]  actual=19 24 2c 19 24 2c 18 24 2c 19 24 2b 19 24 2c 18 
+[T5] rc=0 NPU=[-123, -97, -37,-122, -97, -37] arg=2 (Merdiven)  Py_arg=3 (Oturma  )  FAIL  cy=1372027
+  [HEX-OUT 0x34270200..+32] 85 9f db 86 9f db 0c 6f 3a 91 2b 42 8e 92 63 80 19 25 2c 1a 25 2c 1a 25 2c 19 25 2c 18 24 2d 18 
+  [HEX-IN @0x34270210..+16  expected start=19 25 2c 1a 25 2c 1a 25 2c 19 25 2c 18 24 2d 18 ]  actual=19 25 2c 1a 25 2c 1a 25 2c 19 25 2c 18 24 2d 18 
+[ACC-SUMMARY] model=wisdm_cnn1d_int8 pass=0/6
+[NOT] Mismatch detected. HEX DUMP'tan pattern incele.

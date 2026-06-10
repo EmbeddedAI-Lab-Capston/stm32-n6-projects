@@ -1,0 +1,872 @@
+[LOGGER START 18:20:54]
+
+[KWS_N6_NS] kws_tcresnet_direct_int8 | CPU=600MHz
+[BUILD] May 29 2026 18:20:52
+[FSBL_PORT_TEST] AppliSecure ran FULL FSBL init sequence (PWR_ExtSupply + Clock + ICACHE + GPIO)
+[CPU_BUILD] STAI v1.1.3 CPU SW runtime (no NPU)
+[STAI] network_init rc=0
+[STAI] set_inputs      rc=0 in_ptr=0x24124cf0
+[STAI] set_outputs     rc=0 out_ptr=0x24124ce0
+[STAI] set_activations rc=0 act_ptr=0x24123170 (size=7024)
+[STAI] n_in=1 n_out=1 flags=0x0
+[STAI] in[0]=0x241234c8 out[0]=0x24123170
+[KWS_N6_NS] NPU ready
+[SAI-INIT] step1: DMA handle release
+[SAI-INIT] step2: disable+config
+[SAI-INIT] step3: enable
+[SAI-INIT] step4: delay 50ms (INMP441 wake-up)
+[SAI-INIT] step5: DONE  CR1=018120c1 SR=00050009 SLOTR=00030180
+[CLK-TRANS] BCLK(PG1) trans=400022 (target ~2000), WS(PG2) trans=6254 (target ~32)
+[SAI-FIX] Switching clock source PCLK2 (300MHz) -> HSI (64MHz)
+[SAI-FIX] SAI1 source = HSI OK
+[SAI-REINIT] Re-init SAI after HSI clock switch (preserve CubeMX defaults)
+[SAI-REINIT] DONE  CR1=018120c1 SR=00050009 SLOTR=00030180 FRCR=00051f3f
+[SAI-CLK] HAL kernel freq = 200000000 Hz  (HSI=64MHz, PCLK2=300MHz)
+[CLK-AFTER-FIX] BCLK trans=400031 WS trans=6253 loop=96054 us
+[CLK-AFTER-FIX] BCLK ~2082323 Hz, WS ~32549 Hz (target BCLK=2048000, WS=32000)
+[CLK-AFTER-FIX] CR1=018120c1 MCKDIV=24 (kernel/MCKDIV/2 = BCLK)
+[PROBE] PA3 (SD) pu=1 pd=0 (mic driver test - bu pin INPUT, INMP441 OUTPUT)
+[GPIO-SPEED] PG1 PG2 speed -> HIGH (BCLK/WS rise/fall time)
+[SAI-REG] CR1=018120c1  CR2=00000000  FRCR=00051f3f  SLOTR=00030180  SR=00050009
+[SAI-SLOTR] FBOFF=0 SLOTSZ=2 NBSLOT=1 SLOTEN=0003
+[SAI-CR1] MODE=1 PRTCFG=0 DS=6 LSBFIRST=0 CKSTR=0 MCKDIV=24
+[SAI-SR] OVRUDR=1 MUTEDET=0 WCKCFG=0 FREQ=1 CNRDY=0 AFSDET=0 LFSDET=0 FLVL=5
+[SAI-DR] Direct polling 16 raw samples from SAI->DR:
+[SAI-DR] #0 raw=0001ad16  lsbAlign=109846  msbAlign=429
+[SAI-DR] #1 raw=00000000  lsbAlign=0  msbAlign=0
+[SAI-DR] #2 raw=0001bbb9  lsbAlign=113593  msbAlign=443
+[SAI-DR] #3 raw=00000000  lsbAlign=0  msbAlign=0
+[SAI-DR] #4 raw=0001c229  lsbAlign=115241  msbAlign=450
+[SAI-DR] #5 raw=00000000  lsbAlign=0  msbAlign=0
+[SAI-DR] #6 raw=0001dc27  lsbAlign=121895  msbAlign=476
+[SAI-DR] #7 raw=00000000  lsbAlign=0  msbAlign=0
+[SAI-DR] #8 raw=0003fe5d  lsbAlign=261725  msbAlign=1022
+[SAI-DR] #9 raw=00000000  lsbAlign=0  msbAlign=0
+[SAI-DR] #10 raw=00038beb  lsbAlign=232427  msbAlign=907
+[SAI-DR] #11 raw=00000000  lsbAlign=0  msbAlign=0
+[SAI-DR] #12 raw=00030655  lsbAlign=198229  msbAlign=774
+[SAI-DR] #13 raw=00000000  lsbAlign=0  msbAlign=0
+[SAI-DR] #14 raw=0002cd8a  lsbAlign=183690  msbAlign=717
+[SAI-DR] #15 raw=00000000  lsbAlign=0  msbAlign=0
+[KWS_N6_NS_POLLING] capture+inference loop running
+
+=== KWS CPU IRL TEST (PuTTY interactive) ===
+[IRL] model=kws_tcresnet_direct_int8 arch=TC-ResNet-CPU ??? konusun, etiket UART'a duser
+[IRL] 'a' = soft reset, ctrl-C kapatir loglar uart_logger ile yakalanabilir
+[PUSH5] L: dc=-82756 acRMS=12086 maxAbs=112595 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH5] firstSamples L=-110864 R=0
+[PUSH10] L: dc=-122573 acRMS=7809 maxAbs=133879 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH10] firstSamples L=-114928 R=0
+[PUSH15] L: dc=-50125 acRMS=11474 maxAbs=77480 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH15] firstSamples L=-49959 R=0
+[PUSH20] L: dc=-45892 acRMS=5402 maxAbs=62667 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH20] firstSamples L=-60816 R=0
+[PUSH20] FULL -> compute_mel call_n=1
+[MEL1] pcm16k min=-672 max=519 meanAbs=344 first8=[519,355,137,134,135,136,130,136]
+[MEL1] power min=1103.x max=1847034368.x mean=14785452.x (x100 scaled)
+[MEL1] power frame0 first6=[121214288,19556308,11738932,7642422,3913325,2545359] (x100)
+[MEL1] dB globMax=7266.x min=-6224.x max=0.x mean=-4775.x (x100)
+[MEL1] cmvn min=-53.x max=389.x mean=51.x (x100, expect ~[-180,370])
+[MEL1] q min=-69 max=127 mean=-19 clipLo=0 clipHi=1 (scale=2143.x zp=-44)
+[IRL #1] _silence_  conf=96%  cy=12495123  out=[-120,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,120]
+[PUSH25] L: dc=-1533 acRMS=15299 maxAbs=33561 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH25] firstSamples L=-30338 R=0
+[PUSH30] L: dc=-20770 acRMS=13060 maxAbs=46208 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH30] firstSamples L=-41872 R=0
+[PUSH35] L: dc=-34660 acRMS=10693 maxAbs=50338 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH35] firstSamples L=-8697 R=0
+[PUSH40] L: dc=-10886 acRMS=16173 maxAbs=42534 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH40] firstSamples L=-4441 R=0
+[PUSH40] FULL -> compute_mel call_n=2
+[MEL2] pcm16k min=-367 max=100 meanAbs=88 first8=[-179,-176,-331,-335,-336,-345,-336,-344]
+[MEL2] power min=997.x max=749901824.x mean=1820745.x (x100 scaled)
+[MEL2] power frame0 first6=[749901824,109355384,44263648,25724282,15276356,10906636] (x100)
+[MEL2] dB globMax=6875.x min=-5876.x max=0.x mean=-4386.x (x100)
+[MEL2] cmvn min=-24.x max=388.x mean=73.x (x100, expect ~[-180,370])
+[MEL2] q min=-55 max=127 mean=-9 clipLo=0 clipHi=2 (scale=2143.x zp=-44)
+[IRL #2] yes  conf=97%  cy=12494871  out=[122,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-122]
+[PUSH45] L: dc=-18802 acRMS=27183 maxAbs=55336 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH45] firstSamples L=-52931 R=0
+[PUSH50] L: dc=-2949 acRMS=17277 maxAbs=36927 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH50] firstSamples L=16421 R=0
+[PUSH55] L: dc=-17272 acRMS=7947 maxAbs=29132 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH55] firstSamples L=-14628 R=0
+[PUSH60] L: dc=14782 acRMS=7365 maxAbs=32709 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH60] firstSamples L=22972 R=0
+[PUSH60] FULL -> compute_mel call_n=3
+[MEL3] pcm16k min=-250 max=162 meanAbs=69 first8=[-165,-163,-26,-26,-28,-27,-26,-20]
+[MEL3] power min=780.x max=207564304.x mean=1039070.x (x100 scaled)
+[MEL3] power frame0 first6=[4220441,1778143,735739,573398,376199,234688] (x100)
+[MEL3] dB globMax=6317.x min=-5425.x max=0.x mean=-3931.x (x100)
+[MEL3] cmvn min=3.x max=465.x mean=99.x (x100, expect ~[-180,370])
+[MEL3] q min=-43 max=127 mean=2 clipLo=0 clipHi=12 (scale=2143.x zp=-44)
+[IRL #3] _silence_  conf=65%  cy=12494760  out=[-39,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,39]
+[PUSH65] L: dc=29139 acRMS=13542 maxAbs=55905 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH65] firstSamples L=45991 R=0
+[PUSH70] L: dc=-3831 acRMS=10806 maxAbs=27986 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH70] firstSamples L=-27986 R=0
+[PUSH75] L: dc=24921 acRMS=6715 maxAbs=40008 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH75] firstSamples L=16324 R=0
+[PUSH80] L: dc=-43442 acRMS=7907 maxAbs=57883 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH80] firstSamples L=-23889 R=0
+[PUSH80] FULL -> compute_mel call_n=4
+[IRL #4] _silence_  conf=92%  cy=12494931  out=[-109,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,109]
+[PUSH85] L: dc=6888 acRMS=7866 maxAbs=30117 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH85] firstSamples L=-2286 R=0
+[PUSH90] L: dc=-2572 acRMS=31653 maxAbs=64252 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH90] firstSamples L=50339 R=0
+[PUSH95] L: dc=-2132 acRMS=17004 maxAbs=50822 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH95] firstSamples L=2004 R=0
+[PUSH100] L: dc=21998 acRMS=6700 maxAbs=41008 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH100] firstSamples L=9534 R=0
+[PUSH100] FULL -> compute_mel call_n=5
+[IRL #5] yes  conf=99%  cy=12494850  out=[127,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128]
+[PUSH105] L: dc=-995 acRMS=8509 maxAbs=34038 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH105] firstSamples L=7094 R=0
+[PUSH110] L: dc=9233 acRMS=9501 maxAbs=32548 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH110] firstSamples L=3640 R=0
+[PUSH115] L: dc=-6174 acRMS=17952 maxAbs=53557 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH115] firstSamples L=7609 R=0
+[PUSH120] L: dc=9246 acRMS=10552 maxAbs=29844 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH120] firstSamples L=-3844 R=0
+[PUSH120] FULL -> compute_mel call_n=6
+[IRL #6] yes  conf=99%  cy=12494927  out=[127,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128]
+[PUSH125] L: dc=-3816 acRMS=7366 maxAbs=22617 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH125] firstSamples L=-11006 R=0
+[PUSH130] L: dc=-3857 acRMS=7009 maxAbs=20281 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH130] firstSamples L=9706 R=0
+[PUSH135] L: dc=-8056 acRMS=10543 maxAbs=38008 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH135] firstSamples L=12683 R=0
+[PUSH140] L: dc=-6641 acRMS=10946 maxAbs=26968 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH140] firstSamples L=13986 R=0
+[PUSH140] FULL -> compute_mel call_n=7
+[IRL #7] yes  conf=99%  cy=12494814  out=[127,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128]
+[PUSH145] L: dc=1971 acRMS=7344 maxAbs=31368 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH145] firstSamples L=5830 R=0
+[PUSH150] L: dc=-5485 acRMS=11748 maxAbs=37687 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH150] firstSamples L=5652 R=0
+[PUSH155] L: dc=24510 acRMS=12573 maxAbs=48454 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH155] firstSamples L=8015 R=0
+[PUSH160] L: dc=-17712 acRMS=10713 maxAbs=39438 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH160] firstSamples L=-5052 R=0
+[PUSH160] FULL -> compute_mel call_n=8
+[IRL #8] yes  conf=99%  cy=12494808  out=[127,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128]
+[PUSH165] L: dc=-8696 acRMS=10592 maxAbs=36997 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH165] firstSamples L=4357 R=0
+[PUSH170] L: dc=-5436 acRMS=18512 maxAbs=47686 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH170] firstSamples L=4128 R=0
+[PUSH175] L: dc=18745 acRMS=14542 maxAbs=47449 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH175] firstSamples L=35675 R=0
+[PUSH180] L: dc=-33623 acRMS=13057 maxAbs=59669 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH180] firstSamples L=-20837 R=0
+[PUSH180] FULL -> compute_mel call_n=9
+[IRL #9] yes  conf=99%  cy=12495105  out=[127,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128]
+[PUSH185] L: dc=-4788 acRMS=19650 maxAbs=43610 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH185] firstSamples L=18226 R=0
+[PUSH190] L: dc=-24579 acRMS=7205 maxAbs=40761 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH190] firstSamples L=-8848 R=0
+[PUSH195] L: dc=3527 acRMS=37417 maxAbs=62562 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH195] firstSamples L=28373 R=0
+[PUSH200] L: dc=65432 acRMS=26310 maxAbs=111487 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH200] firstSamples L=22672 R=0
+[PUSH200] FULL -> compute_mel call_n=10
+[IRL #10] _silence_  conf=65%  cy=12495228  out=[-39,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,39]
+[PUSH205] L: dc=30982 acRMS=13039 maxAbs=63609 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH205] firstSamples L=5284 R=0
+[PUSH210] L: dc=2853 acRMS=6458 maxAbs=17827 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH210] firstSamples L=-11433 R=0
+[PUSH215] L: dc=28188 acRMS=13766 maxAbs=61048 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH215] firstSamples L=-15276 R=0
+[PUSH220] L: dc=-2751 acRMS=24057 maxAbs=49077 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH220] firstSamples L=-13007 R=0
+[PUSH220] FULL -> compute_mel call_n=11
+[IRL #11] _silence_  conf=99%  cy=12494898  out=[-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,127]
+[PUSH225] L: dc=4905 acRMS=20746 maxAbs=37499 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH225] firstSamples L=-14444 R=0
+[PUSH230] L: dc=-5384 acRMS=9745 maxAbs=25046 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH230] firstSamples L=638 R=0
+[PUSH235] L: dc=17297 acRMS=28013 maxAbs=60369 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH235] firstSamples L=46615 R=0
+[PUSH240] L: dc=-17938 acRMS=29676 maxAbs=58446 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH240] firstSamples L=-44394 R=0
+[PUSH240] FULL -> compute_mel call_n=12
+[IRL #12] yes  conf=98%  cy=12494199  out=[125,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-125]
+[PUSH245] L: dc=16962 acRMS=21992 maxAbs=45854 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH245] firstSamples L=-30834 R=0
+[PUSH250] L: dc=5547 acRMS=3884 maxAbs=15482 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH250] firstSamples L=8063 R=0
+[PUSH255] L: dc=-28733 acRMS=9021 maxAbs=45219 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH255] firstSamples L=-16605 R=0
+[PUSH260] L: dc=-2748 acRMS=11224 maxAbs=29711 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH260] firstSamples L=19342 R=0
+[PUSH260] FULL -> compute_mel call_n=13
+[IRL #13] _silence_  conf=57%  cy=12495171  out=[-20,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,20]
+[PUSH265] L: dc=-25022 acRMS=5554 maxAbs=43647 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH265] firstSamples L=-18504 R=0
+[PUSH270] L: dc=19151 acRMS=4819 maxAbs=28145 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH270] firstSamples L=21575 R=0
+[PUSH275] L: dc=8732 acRMS=7407 maxAbs=21421 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH275] firstSamples L=2858 R=0
+[PUSH280] L: dc=-6993 acRMS=7357 maxAbs=20868 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH280] firstSamples L=-11820 R=0
+[PUSH280] FULL -> compute_mel call_n=14
+[IRL #14] _silence_  conf=90%  cy=12494541  out=[-103,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,103]
+[PUSH285] L: dc=-93058 acRMS=57576 maxAbs=169686 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH285] firstSamples L=-22722 R=0
+[PUSH290] L: dc=25143 acRMS=97539 maxAbs=144817 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH290] firstSamples L=136927 R=0
+[PUSH295] L: dc=101520 acRMS=94177 maxAbs=207042 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH295] firstSamples L=-132076 R=0
+[PUSH300] L: dc=-26624 acRMS=97650 maxAbs=155954 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH300] firstSamples L=-116009 R=0
+[PUSH300] FULL -> compute_mel call_n=15
+[IRL #15] _silence_  conf=94%  cy=12495102  out=[-114,-128,-128,-128,-128,-128,-128,-128,-127,-128,-128,113]
+[PUSH305] L: dc=-17233 acRMS=23457 maxAbs=68955 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH305] firstSamples L=-32887 R=0
+[PUSH310] L: dc=8433 acRMS=3747 maxAbs=18398 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH310] firstSamples L=16497 R=0
+[PUSH315] L: dc=-8960 acRMS=30461 maxAbs=51848 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH315] firstSamples L=-29485 R=0
+[PUSH320] L: dc=-59251 acRMS=27529 maxAbs=99112 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH320] firstSamples L=-1833 R=0
+[PUSH320] FULL -> compute_mel call_n=16
+[IRL #16] yes  conf=72%  cy=12494919  out=[57,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-57]
+[PUSH325] L: dc=-131 acRMS=38721 maxAbs=61931 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH325] firstSamples L=-53029 R=0
+[PUSH330] L: dc=-31669 acRMS=27474 maxAbs=65108 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH330] firstSamples L=-30992 R=0
+[PUSH335] L: dc=-13841 acRMS=12050 maxAbs=36806 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH335] firstSamples L=10361 R=0
+[PUSH340] L: dc=11536 acRMS=6212 maxAbs=25110 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH340] firstSamples L=-797 R=0
+[PUSH340] FULL -> compute_mel call_n=17
+[IRL #17] yes  conf=92%  cy=12495204  out=[109,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-109]
+[PUSH345] L: dc=22527 acRMS=13679 maxAbs=44045 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH345] firstSamples L=15484 R=0
+[PUSH350] L: dc=-1408 acRMS=17028 maxAbs=29617 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH350] firstSamples L=-16991 R=0
+[PUSH355] L: dc=26313 acRMS=9390 maxAbs=40883 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH355] firstSamples L=3934 R=0
+[PUSH360] L: dc=10242 acRMS=5757 maxAbs=25556 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH360] firstSamples L=4720 R=0
+[PUSH360] FULL -> compute_mel call_n=18
+[IRL #18] _silence_  conf=87%  cy=12494325  out=[-95,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,95]
+[PUSH365] L: dc=-10757 acRMS=10773 maxAbs=31866 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH365] firstSamples L=-14089 R=0
+[PUSH370] L: dc=33 acRMS=6121 maxAbs=16681 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH370] firstSamples L=1484 R=0
+[PUSH375] L: dc=-11179 acRMS=5456 maxAbs=23718 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH375] firstSamples L=-1746 R=0
+[PUSH380] L: dc=-3066 acRMS=4930 maxAbs=18224 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH380] firstSamples L=887 R=0
+[PUSH380] FULL -> compute_mel call_n=19
+[IRL #19] _silence_  conf=99%  cy=12494919  out=[-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,127]
+[PUSH385] L: dc=-18038 acRMS=7109 maxAbs=33195 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH385] firstSamples L=-20534 R=0
+[PUSH390] L: dc=-1526 acRMS=7314 maxAbs=17260 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH390] firstSamples L=5340 R=0
+[PUSH395] L: dc=8805 acRMS=11329 maxAbs=29510 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH395] firstSamples L=18478 R=0
+[PUSH400] L: dc=-8645 acRMS=5724 maxAbs=19173 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH400] firstSamples L=-5705 R=0
+[PUSH400] FULL -> compute_mel call_n=20
+[IRL #20] _silence_  conf=82%  cy=12494760  out=[-84,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,84]
+[PUSH405] L: dc=-14049 acRMS=10591 maxAbs=32369 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH405] firstSamples L=-19462 R=0
+[PUSH410] L: dc=-5794 acRMS=9544 maxAbs=23172 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH410] firstSamples L=3308 R=0
+[PUSH415] L: dc=-16392 acRMS=9640 maxAbs=32408 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH415] firstSamples L=5053 R=0
+[PUSH420] L: dc=15141 acRMS=13390 maxAbs=35787 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH420] firstSamples L=-11756 R=0
+[PUSH420] FULL -> compute_mel call_n=21
+[IRL #21] _silence_  conf=99%  cy=12494937  out=[-127,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,127]
+[PUSH425] L: dc=8776 acRMS=4417 maxAbs=16828 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH425] firstSamples L=2396 R=0
+[PUSH430] L: dc=22262 acRMS=7937 maxAbs=38866 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH430] firstSamples L=9820 R=0
+[PUSH435] L: dc=17189 acRMS=6386 maxAbs=27146 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH435] firstSamples L=8412 R=0
+[PUSH440] L: dc=-5997 acRMS=6075 maxAbs=17319 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH440] firstSamples L=-8707 R=0
+[PUSH440] FULL -> compute_mel call_n=22
+[IRL #22] _silence_  conf=99%  cy=12494373  out=[-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,127]
+[PUSH445] L: dc=-4863 acRMS=4998 maxAbs=15849 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH445] firstSamples L=8202 R=0
+[PUSH450] L: dc=-7544 acRMS=8955 maxAbs=24618 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH450] firstSamples L=7236 R=0
+[PUSH455] L: dc=-6041 acRMS=6555 maxAbs=23967 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH455] firstSamples L=742 R=0
+[PUSH460] L: dc=7869 acRMS=5068 maxAbs=18739 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH460] firstSamples L=9417 R=0
+[PUSH460] FULL -> compute_mel call_n=23
+[IRL #23] _silence_  conf=99%  cy=12494685  out=[-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,127]
+[PUSH465] L: dc=6864 acRMS=14208 maxAbs=45916 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH465] firstSamples L=-10930 R=0
+[PUSH470] L: dc=-18046 acRMS=5406 maxAbs=28402 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH470] firstSamples L=-8235 R=0
+[PUSH475] L: dc=5993 acRMS=4712 maxAbs=18196 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH475] firstSamples L=-2048 R=0
+[PUSH480] L: dc=6077 acRMS=5353 maxAbs=19149 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH480] firstSamples L=315 R=0
+[PUSH480] FULL -> compute_mel call_n=24
+[IRL #24] yes  conf=82%  cy=12495003  out=[84,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-84]
+[PUSH485] L: dc=4260 acRMS=8437 maxAbs=24465 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH485] firstSamples L=12511 R=0
+[PUSH490] L: dc=4737 acRMS=7442 maxAbs=25587 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH490] firstSamples L=-5173 R=0
+[PUSH495] L: dc=-479 acRMS=9643 maxAbs=30700 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH495] firstSamples L=8375 R=0
+[PUSH500] L: dc=-2554 acRMS=4775 maxAbs=12132 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH500] firstSamples L=-2799 R=0
+[PUSH500] FULL -> compute_mel call_n=25
+[IRL #25] _silence_  conf=87%  cy=12495219  out=[-95,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,95]
+[PUSH505] L: dc=-1442 acRMS=10368 maxAbs=25134 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH505] firstSamples L=-19670 R=0
+[PUSH510] L: dc=-7211 acRMS=11606 maxAbs=38848 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH510] firstSamples L=-17439 R=0
+[PUSH515] L: dc=-22244 acRMS=12468 maxAbs=58020 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH515] firstSamples L=-15761 R=0
+[PUSH520] L: dc=-3516 acRMS=19671 maxAbs=66714 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH520] firstSamples L=15178 R=0
+[PUSH520] FULL -> compute_mel call_n=26
+[IRL #26] _silence_  conf=99%  cy=12494853  out=[-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,127]
+[PUSH525] L: dc=10868 acRMS=9634 maxAbs=33701 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH525] firstSamples L=6716 R=0
+[PUSH530] L: dc=-15439 acRMS=11662 maxAbs=51274 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH530] firstSamples L=3276 R=0
+[PUSH535] L: dc=8570 acRMS=4072 maxAbs=25948 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH535] firstSamples L=7059 R=0
+[PUSH540] L: dc=-18764 acRMS=5396 maxAbs=33078 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH540] firstSamples L=-21127 R=0
+[PUSH540] FULL -> compute_mel call_n=27
+[IRL #27] _silence_  conf=98%  cy=12494838  out=[-125,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,125]
+[PUSH545] L: dc=-10328 acRMS=19296 maxAbs=46613 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH545] firstSamples L=-19608 R=0
+[PUSH550] L: dc=2779 acRMS=16005 maxAbs=35609 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH550] firstSamples L=5862 R=0
+[PUSH555] L: dc=-17205 acRMS=4264 maxAbs=29271 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH555] firstSamples L=-23326 R=0
+[PUSH560] L: dc=-415 acRMS=15609 maxAbs=43285 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH560] firstSamples L=12112 R=0
+[PUSH560] FULL -> compute_mel call_n=28
+[IRL #28] yes  conf=99%  cy=12494397  out=[127,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128]
+[PUSH565] L: dc=-12364 acRMS=36424 maxAbs=69834 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH565] firstSamples L=64654 R=0
+[PUSH570] L: dc=11335 acRMS=26888 maxAbs=61046 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH570] firstSamples L=-42308 R=0
+[PUSH575] L: dc=-16669 acRMS=19120 maxAbs=40690 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH575] firstSamples L=35895 R=0
+[PUSH580] L: dc=17327 acRMS=16883 maxAbs=44205 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH580] firstSamples L=-9931 R=0
+[PUSH580] FULL -> compute_mel call_n=29
+[IRL #29] _silence_  conf=99%  cy=12495465  out=[-126,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,126]
+[PUSH585] L: dc=11862 acRMS=16180 maxAbs=35983 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH585] firstSamples L=18562 R=0
+[PUSH590] L: dc=6238 acRMS=14919 maxAbs=30642 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH590] firstSamples L=-15618 R=0
+[PUSH595] L: dc=-8981 acRMS=25732 maxAbs=45292 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH595] firstSamples L=-27145 R=0
+[PUSH600] L: dc=-23345 acRMS=7733 maxAbs=38552 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH600] firstSamples L=-15457 R=0
+[PUSH600] FULL -> compute_mel call_n=30
+[IRL #30] _silence_  conf=96%  cy=12495228  out=[-120,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,120]
+[PUSH605] L: dc=7203 acRMS=13567 maxAbs=38595 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH605] firstSamples L=-1450 R=0
+[PUSH610] L: dc=3605 acRMS=27762 maxAbs=44314 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH610] firstSamples L=11693 R=0
+[PUSH615] L: dc=-18448 acRMS=13035 maxAbs=45779 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH615] firstSamples L=-11618 R=0
+[PUSH620] L: dc=1690 acRMS=12611 maxAbs=28205 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH620] firstSamples L=21014 R=0
+[PUSH620] FULL -> compute_mel call_n=31
+[IRL #31] _silence_  conf=99%  cy=12494798  out=[-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,127]
+[PUSH625] L: dc=3734 acRMS=9980 maxAbs=27166 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH625] firstSamples L=11146 R=0
+[PUSH630] L: dc=7133 acRMS=12133 maxAbs=29293 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH630] firstSamples L=-17334 R=0
+[PUSH635] L: dc=-17768 acRMS=15847 maxAbs=49972 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH635] firstSamples L=7561 R=0
+[PUSH640] L: dc=14723 acRMS=8072 maxAbs=39357 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH640] firstSamples L=17887 R=0
+[PUSH640] FULL -> compute_mel call_n=32
+[IRL #32] _silence_  conf=99%  cy=12494685  out=[-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,127]
+[PUSH645] L: dc=1718 acRMS=11785 maxAbs=25912 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH645] firstSamples L=-14110 R=0
+[PUSH650] L: dc=-13430 acRMS=10273 maxAbs=35621 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH650] firstSamples L=4933 R=0
+[PUSH655] L: dc=495 acRMS=13338 maxAbs=30105 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH655] firstSamples L=-12174 R=0
+[PUSH660] L: dc=-6485 acRMS=20613 maxAbs=38639 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH660] firstSamples L=-26915 R=0
+[PUSH660] FULL -> compute_mel call_n=33
+[IRL #33] _silence_  conf=99%  cy=12494700  out=[-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,127]
+[PUSH665] L: dc=-2304 acRMS=7645 maxAbs=25340 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH665] firstSamples L=11649 R=0
+[PUSH670] L: dc=42505 acRMS=16373 maxAbs=74012 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH670] firstSamples L=7271 R=0
+[PUSH675] L: dc=-24522 acRMS=30261 maxAbs=66411 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH675] firstSamples L=-46589 R=0
+[PUSH680] L: dc=338 acRMS=11738 maxAbs=30743 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH680] firstSamples L=23543 R=0
+[PUSH680] FULL -> compute_mel call_n=34
+[IRL #34] _silence_  conf=99%  cy=12495072  out=[-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,127]
+[PUSH685] L: dc=3321 acRMS=11858 maxAbs=27619 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH685] firstSamples L=-12913 R=0
+[PUSH690] L: dc=-1963 acRMS=10750 maxAbs=23782 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH690] firstSamples L=-13173 R=0
+[PUSH695] L: dc=-6549 acRMS=16813 maxAbs=32880 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH695] firstSamples L=30163 R=0
+[PUSH700] L: dc=18268 acRMS=11080 maxAbs=40462 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH700] firstSamples L=30804 R=0
+[PUSH700] FULL -> compute_mel call_n=35
+[IRL #35] _silence_  conf=99%  cy=12494553  out=[-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,127]
+[PUSH705] L: dc=-885 acRMS=8766 maxAbs=23746 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH705] firstSamples L=14116 R=0
+[PUSH710] L: dc=6629 acRMS=5990 maxAbs=18398 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH710] firstSamples L=12824 R=0
+[PUSH715] L: dc=-13156 acRMS=11653 maxAbs=36836 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH715] firstSamples L=10804 R=0
+[PUSH720] L: dc=-17737 acRMS=7275 maxAbs=45855 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH720] firstSamples L=-11331 R=0
+[PUSH720] FULL -> compute_mel call_n=36
+[IRL #36] _silence_  conf=99%  cy=12494997  out=[-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,127]
+[PUSH725] L: dc=7547 acRMS=6660 maxAbs=27645 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH725] firstSamples L=-729 R=0
+[PUSH730] L: dc=-18470 acRMS=10192 maxAbs=40783 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH730] firstSamples L=-23146 R=0
+[PUSH735] L: dc=-10030 acRMS=5298 maxAbs=21686 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH735] firstSamples L=-14144 R=0
+[PUSH740] L: dc=12856 acRMS=7411 maxAbs=27716 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH740] firstSamples L=7828 R=0
+[PUSH740] FULL -> compute_mel call_n=37
+[IRL #37] _silence_  conf=98%  cy=12494811  out=[-125,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,125]
+[PUSH745] L: dc=-6447 acRMS=12000 maxAbs=29026 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH745] firstSamples L=1475 R=0
+[PUSH750] L: dc=2762 acRMS=4326 maxAbs=15792 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH750] firstSamples L=-2157 R=0
+[PUSH755] L: dc=11435 acRMS=5316 maxAbs=26547 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH755] firstSamples L=12505 R=0
+[PUSH760] L: dc=-22066 acRMS=6864 maxAbs=37498 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH760] firstSamples L=-29746 R=0
+[PUSH760] FULL -> compute_mel call_n=38
+[IRL #38] yes  conf=87%  cy=12494637  out=[95,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-95]
+[PUSH765] L: dc=-12491 acRMS=4978 maxAbs=26474 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH765] firstSamples L=-15963 R=0
+[PUSH770] L: dc=-17389 acRMS=9837 maxAbs=37719 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH770] firstSamples L=16572 R=0
+[PUSH775] L: dc=8030 acRMS=5438 maxAbs=21089 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH775] firstSamples L=5113 R=0
+[PUSH780] L: dc=-7350 acRMS=6894 maxAbs=23590 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH780] firstSamples L=9030 R=0
+[PUSH780] FULL -> compute_mel call_n=39
+[IRL #39] _silence_  conf=96%  cy=12495036  out=[-118,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,118]
+[PUSH785] L: dc=-5864 acRMS=6540 maxAbs=23293 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH785] firstSamples L=7527 R=0
+[PUSH790] L: dc=15556 acRMS=8572 maxAbs=28216 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH790] firstSamples L=-3238 R=0
+[PUSH795] L: dc=10528 acRMS=5409 maxAbs=24513 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH795] firstSamples L=13573 R=0
+[PUSH800] L: dc=-6740 acRMS=4012 maxAbs=16894 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH800] firstSamples L=-3326 R=0
+[PUSH800] FULL -> compute_mel call_n=40
+[IRL #40] _silence_  conf=98%  cy=12495138  out=[-124,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,124]
+[PUSH805] L: dc=-21095 acRMS=12190 maxAbs=38046 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH805] firstSamples L=-13357 R=0
+[PUSH810] L: dc=-6275 acRMS=4678 maxAbs=17016 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH810] firstSamples L=-3055 R=0
+[PUSH815] L: dc=2828 acRMS=4888 maxAbs=16799 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH815] firstSamples L=10877 R=0
+[PUSH820] L: dc=8755 acRMS=6123 maxAbs=29363 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH820] firstSamples L=5543 R=0
+[PUSH820] FULL -> compute_mel call_n=41
+[IRL #41] yes  conf=99%  cy=12495234  out=[127,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128]
+[PUSH825] L: dc=15803 acRMS=16673 maxAbs=61855 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH825] firstSamples L=12094 R=0
+[PUSH830] L: dc=14580 acRMS=5854 maxAbs=33442 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH830] firstSamples L=21449 R=0
+[PUSH835] L: dc=-14150 acRMS=7526 maxAbs=31209 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH835] firstSamples L=-19258 R=0
+[PUSH840] L: dc=-15562 acRMS=8268 maxAbs=33043 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH840] firstSamples L=-4182 R=0
+[PUSH840] FULL -> compute_mel call_n=42
+[IRL #42] yes  conf=99%  cy=12495153  out=[126,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-126]
+[PUSH845] L: dc=-4886 acRMS=6415 maxAbs=21444 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH845] firstSamples L=-11424 R=0
+[PUSH850] L: dc=5197 acRMS=5305 maxAbs=17987 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH850] firstSamples L=-3903 R=0
+[PUSH855] L: dc=-16399 acRMS=6753 maxAbs=31762 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH855] firstSamples L=-6318 R=0
+[PUSH860] L: dc=-2044 acRMS=10351 maxAbs=21622 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH860] firstSamples L=14499 R=0
+[PUSH860] FULL -> compute_mel call_n=43
+[IRL #43] _silence_  conf=99%  cy=12494580  out=[-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,127]
+[PUSH865] L: dc=-16472 acRMS=8650 maxAbs=36571 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH865] firstSamples L=-14687 R=0
+[PUSH870] L: dc=6047 acRMS=10098 maxAbs=26043 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH870] firstSamples L=1676 R=0
+[PUSH875] L: dc=-3465 acRMS=13886 maxAbs=29687 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH875] firstSamples L=22174 R=0
+[PUSH880] L: dc=21196 acRMS=5958 maxAbs=35749 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH880] firstSamples L=14849 R=0
+[PUSH880] FULL -> compute_mel call_n=44
+[IRL #44] _silence_  conf=78%  cy=12495375  out=[-72,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,72]
+[PUSH885] L: dc=1920 acRMS=5683 maxAbs=16295 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH885] firstSamples L=7341 R=0
+[PUSH890] L: dc=14983 acRMS=5264 maxAbs=30899 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH890] firstSamples L=5051 R=0
+[PUSH895] L: dc=-24321 acRMS=5316 maxAbs=38850 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH895] firstSamples L=-30195 R=0
+[PUSH900] L: dc=1352 acRMS=7976 maxAbs=23012 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH900] firstSamples L=-13176 R=0
+[PUSH900] FULL -> compute_mel call_n=45
+[IRL #45] _silence_  conf=99%  cy=12494838  out=[-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,127]
+[PUSH905] L: dc=1824 acRMS=7947 maxAbs=20107 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH905] firstSamples L=-8511 R=0
+[PUSH910] L: dc=10851 acRMS=6077 maxAbs=28681 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH910] firstSamples L=14699 R=0
+[PUSH915] L: dc=7975 acRMS=4464 maxAbs=21474 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH915] firstSamples L=12400 R=0
+[PUSH920] L: dc=6272 acRMS=6086 maxAbs=24330 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH920] firstSamples L=-2481 R=0
+[PUSH920] FULL -> compute_mel call_n=46
+[IRL #46] _silence_  conf=99%  cy=12495063  out=[-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,127]
+[PUSH925] L: dc=838 acRMS=13970 maxAbs=37296 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH925] firstSamples L=13347 R=0
+[PUSH930] L: dc=1755 acRMS=5328 maxAbs=14610 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH930] firstSamples L=-10152 R=0
+[PUSH935] L: dc=-2377 acRMS=17305 maxAbs=33158 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH935] firstSamples L=-12309 R=0
+[PUSH940] L: dc=-3026 acRMS=13912 maxAbs=24943 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH940] firstSamples L=20970 R=0
+[PUSH940] FULL -> compute_mel call_n=47
+[IRL #47] yes  conf=99%  cy=12495375  out=[127,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128]
+[PUSH945] L: dc=4065 acRMS=4154 maxAbs=18119 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH945] firstSamples L=10519 R=0
+[PUSH950] L: dc=11346 acRMS=4858 maxAbs=27277 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH950] firstSamples L=16123 R=0
+[PUSH955] L: dc=8134 acRMS=4525 maxAbs=22409 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH955] firstSamples L=16090 R=0
+[PUSH960] L: dc=3828 acRMS=4650 maxAbs=17694 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH960] firstSamples L=4721 R=0
+[PUSH960] FULL -> compute_mel call_n=48
+[IRL #48] _silence_  conf=99%  cy=12494895  out=[-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,127]
+[PUSH965] L: dc=-21276 acRMS=11265 maxAbs=51674 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH965] firstSamples L=3101 R=0
+[PUSH970] L: dc=2670 acRMS=8683 maxAbs=20263 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH970] firstSamples L=12624 R=0
+[PUSH975] L: dc=2436 acRMS=7061 maxAbs=19403 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH975] firstSamples L=2467 R=0
+[PUSH980] L: dc=7383 acRMS=13253 maxAbs=32826 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH980] firstSamples L=-1638 R=0
+[PUSH980] FULL -> compute_mel call_n=49
+[IRL #49] yes  conf=99%  cy=12494622  out=[127,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128]
+[PUSH985] L: dc=13420 acRMS=10655 maxAbs=37230 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH985] firstSamples L=-7214 R=0
+[PUSH990] L: dc=8539 acRMS=27016 maxAbs=49247 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH990] firstSamples L=-33921 R=0
+[PUSH995] L: dc=-40306 acRMS=5767 maxAbs=53655 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH995] firstSamples L=-29659 R=0
+[PUSH1000] L: dc=575 acRMS=11337 maxAbs=22151 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1000] firstSamples L=13555 R=0
+[PUSH1000] FULL -> compute_mel call_n=50
+[IRL #50] _silence_  conf=99%  cy=12494925  out=[-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,127]
+[PUSH1005] L: dc=-11747 acRMS=4969 maxAbs=24003 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1005] firstSamples L=-16289 R=0
+[PUSH1010] L: dc=-13057 acRMS=9356 maxAbs=34098 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1010] firstSamples L=1763 R=0
+[PUSH1015] L: dc=-10350 acRMS=13164 maxAbs=31412 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1015] firstSamples L=13191 R=0
+[PUSH1020] L: dc=8934 acRMS=9961 maxAbs=24265 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1020] firstSamples L=-2188 R=0
+[PUSH1020] FULL -> compute_mel call_n=51
+[IRL #51] yes  conf=97%  cy=12495012  out=[122,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-122]
+[PUSH1025] L: dc=-11016 acRMS=15483 maxAbs=35574 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1025] firstSamples L=-21543 R=0
+[PUSH1030] L: dc=13572 acRMS=8459 maxAbs=29368 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1030] firstSamples L=20792 R=0
+[PUSH1035] L: dc=-10860 acRMS=25707 maxAbs=50882 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1035] firstSamples L=-44407 R=0
+[PUSH1040] L: dc=6199 acRMS=5863 maxAbs=22809 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1040] firstSamples L=8783 R=0
+[PUSH1040] FULL -> compute_mel call_n=52
+[IRL #52] _silence_  conf=99%  cy=12495072  out=[-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,127]
+[PUSH1045] L: dc=-11186 acRMS=9861 maxAbs=33311 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1045] firstSamples L=8824 R=0
+[PUSH1050] L: dc=5056 acRMS=49836 maxAbs=88425 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1050] firstSamples L=59592 R=0
+[PUSH1055] L: dc=22247 acRMS=8768 maxAbs=44305 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1055] firstSamples L=-799 R=0
+[PUSH1060] L: dc=-495 acRMS=29295 maxAbs=52777 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1060] firstSamples L=43196 R=0
+[PUSH1060] FULL -> compute_mel call_n=53
+[IRL #53] _silence_  conf=94%  cy=12495081  out=[-114,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,114]
+[PUSH1065] L: dc=24985 acRMS=7073 maxAbs=41632 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1065] firstSamples L=23934 R=0
+[PUSH1070] L: dc=-27891 acRMS=17147 maxAbs=57944 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1070] firstSamples L=-6523 R=0
+[PUSH1075] L: dc=11 acRMS=14782 maxAbs=30962 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1075] firstSamples L=-16498 R=0
+[PUSH1080] L: dc=3125 acRMS=10990 maxAbs=26730 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1080] firstSamples L=13554 R=0
+[PUSH1080] FULL -> compute_mel call_n=54
+[IRL #54] _silence_  conf=99%  cy=12494988  out=[-127,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,127]
+[PUSH1085] L: dc=1030 acRMS=40346 maxAbs=69622 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1085] firstSamples L=-47482 R=0
+[PUSH1090] L: dc=-26730 acRMS=26121 maxAbs=63431 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1090] firstSamples L=30781 R=0
+[PUSH1095] L: dc=-20672 acRMS=13640 maxAbs=44340 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1095] firstSamples L=10104 R=0
+[PUSH1100] L: dc=-5235 acRMS=8876 maxAbs=22184 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1100] firstSamples L=-13140 R=0
+[PUSH1100] FULL -> compute_mel call_n=55
+[IRL #55] _silence_  conf=99%  cy=12494925  out=[-127,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,127]
+[PUSH1105] L: dc=13124 acRMS=4349 maxAbs=26731 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1105] firstSamples L=12566 R=0
+[PUSH1110] L: dc=-19513 acRMS=10902 maxAbs=37719 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1110] firstSamples L=11534 R=0
+[PUSH1115] L: dc=12433 acRMS=9437 maxAbs=33989 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1115] firstSamples L=5853 R=0
+[PUSH1120] L: dc=18994 acRMS=12823 maxAbs=45404 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1120] firstSamples L=-10222 R=0
+[PUSH1120] FULL -> compute_mel call_n=56
+[IRL #56] _silence_  conf=99%  cy=12494412  out=[-127,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,127]
+[PUSH1125] L: dc=-21892 acRMS=30927 maxAbs=66549 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1125] firstSamples L=-54892 R=0
+[PUSH1130] L: dc=38180 acRMS=29344 maxAbs=72580 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1130] firstSamples L=68965 R=0
+[PUSH1135] L: dc=39906 acRMS=22077 maxAbs=67679 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1135] firstSamples L=-8281 R=0
+[PUSH1140] L: dc=-23387 acRMS=27924 maxAbs=61248 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1140] firstSamples L=-23730 R=0
+[PUSH1140] FULL -> compute_mel call_n=57
+[IRL #57] _silence_  conf=78%  cy=12495372  out=[-72,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,72]
+[PUSH1145] L: dc=10446 acRMS=32209 maxAbs=69592 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1145] firstSamples L=47601 R=0
+[PUSH1150] L: dc=-14949 acRMS=7790 maxAbs=31802 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1150] firstSamples L=7137 R=0
+[PUSH1155] L: dc=4765 acRMS=27206 maxAbs=45207 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1155] firstSamples L=23703 R=0
+[PUSH1160] L: dc=3470 acRMS=22090 maxAbs=38706 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1160] firstSamples L=21069 R=0
+[PUSH1160] FULL -> compute_mel call_n=58
+[IRL #58] _silence_  conf=57%  cy=12494889  out=[-20,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,20]
+[PUSH1165] L: dc=10957 acRMS=6083 maxAbs=21942 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1165] firstSamples L=9480 R=0
+[PUSH1170] L: dc=-13101 acRMS=33199 maxAbs=67862 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1170] firstSamples L=-58337 R=0
+[PUSH1175] L: dc=15531 acRMS=12959 maxAbs=38264 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1175] firstSamples L=-10422 R=0
+[PUSH1180] L: dc=-4860 acRMS=22600 maxAbs=50795 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1180] firstSamples L=7579 R=0
+[PUSH1180] FULL -> compute_mel call_n=59
+[IRL #59] yes  conf=57%  cy=12495142  out=[20,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-20]
+[PUSH1185] L: dc=14929 acRMS=12102 maxAbs=41447 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1185] firstSamples L=-8531 R=0
+[PUSH1190] L: dc=4355 acRMS=18832 maxAbs=39814 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1190] firstSamples L=38107 R=0
+[PUSH1195] L: dc=-6118 acRMS=27384 maxAbs=52111 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1195] firstSamples L=-33515 R=0
+[PUSH1200] L: dc=-5423 acRMS=7973 maxAbs=22955 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1200] firstSamples L=-3191 R=0
+[PUSH1200] FULL -> compute_mel call_n=60
+[IRL #60] yes  conf=99%  cy=12494919  out=[127,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128]
+[PUSH1205] L: dc=-17811 acRMS=30079 maxAbs=80656 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1205] firstSamples L=-48277 R=0
+[PUSH1210] L: dc=-34174 acRMS=57821 maxAbs=111630 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1210] firstSamples L=76755 R=0
+[PUSH1215] L: dc=95027 acRMS=67501 maxAbs=176487 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1215] firstSamples L=43234 R=0
+[PUSH1220] L: dc=-43564 acRMS=64027 maxAbs=120995 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1220] firstSamples L=-87819 R=0
+[PUSH1220] FULL -> compute_mel call_n=61
+[IRL #61] yes  conf=99%  cy=12494964  out=[127,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128]
+[PUSH1225] L: dc=-3886 acRMS=20076 maxAbs=36389 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1225] firstSamples L=-19342 R=0
+[PUSH1230] L: dc=-20340 acRMS=10580 maxAbs=42755 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1230] firstSamples L=-7275 R=0
+[PUSH1235] L: dc=-23553 acRMS=21046 maxAbs=61444 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1235] firstSamples L=-16234 R=0
+[PUSH1240] L: dc=-7910 acRMS=26969 maxAbs=53157 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1240] firstSamples L=39980 R=0
+[PUSH1240] FULL -> compute_mel call_n=62
+[IRL #62] yes  conf=99%  cy=12494769  out=[127,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128]
+[PUSH1245] L: dc=15933 acRMS=17051 maxAbs=36734 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1245] firstSamples L=34645 R=0
+[PUSH1250] L: dc=-1812 acRMS=3675 maxAbs=13009 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1250] firstSamples L=-8958 R=0
+[PUSH1255] L: dc=-6001 acRMS=5088 maxAbs=17153 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1255] firstSamples L=-15517 R=0
+[PUSH1260] L: dc=10825 acRMS=5608 maxAbs=26664 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1260] firstSamples L=1899 R=0
+[PUSH1260] FULL -> compute_mel call_n=63
+[IRL #63] _silence_  conf=97%  cy=12494739  out=[-122,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,122]
+[PUSH1265] L: dc=9387 acRMS=11473 maxAbs=28763 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1265] firstSamples L=-18148 R=0
+[PUSH1270] L: dc=1591 acRMS=10078 maxAbs=24111 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1270] firstSamples L=12637 R=0
+[PUSH1275] L: dc=13171 acRMS=9245 maxAbs=31455 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1275] firstSamples L=-1776 R=0
+[PUSH1280] L: dc=7589 acRMS=10425 maxAbs=31741 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1280] firstSamples L=-9009 R=0
+[PUSH1280] FULL -> compute_mel call_n=64
+[IRL #64] _silence_  conf=99%  cy=12495111  out=[-126,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,126]
+[PUSH1285] L: dc=2404 acRMS=5987 maxAbs=16754 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1285] firstSamples L=-5043 R=0
+[PUSH1290] L: dc=1593 acRMS=8280 maxAbs=24393 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1290] firstSamples L=10520 R=0
+[PUSH1295] L: dc=394 acRMS=29239 maxAbs=56768 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1295] firstSamples L=-43662 R=0
+[PUSH1300] L: dc=-18611 acRMS=6057 maxAbs=31456 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1300] firstSamples L=-16375 R=0
+[PUSH1300] FULL -> compute_mel call_n=65
+[IRL #65] yes  conf=99%  cy=12495228  out=[127,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128]
+[PUSH1305] L: dc=430 acRMS=9171 maxAbs=17829 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1305] firstSamples L=8912 R=0
+[PUSH1310] L: dc=13647 acRMS=7483 maxAbs=29678 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1310] firstSamples L=9958 R=0
+[PUSH1315] L: dc=-7691 acRMS=9455 maxAbs=27326 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1315] firstSamples L=-10667 R=0
+[PUSH1320] L: dc=-11941 acRMS=18082 maxAbs=38161 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1320] firstSamples L=20723 R=0
+[PUSH1320] FULL -> compute_mel call_n=66
+[IRL #66] yes  conf=94%  cy=12494514  out=[114,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-114]
+[PUSH1325] L: dc=-54 acRMS=10695 maxAbs=34283 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1325] firstSamples L=-3383 R=0
+[PUSH1330] L: dc=13004 acRMS=21470 maxAbs=67708 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1330] firstSamples L=22292 R=0
+[PUSH1335] L: dc=20241 acRMS=7378 maxAbs=39873 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1335] firstSamples L=16663 R=0
+[PUSH1340] L: dc=-12364 acRMS=15778 maxAbs=39465 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1340] firstSamples L=-10751 R=0
+[PUSH1340] FULL -> compute_mel call_n=67
+[IRL #67] yes  conf=99%  cy=12494142  out=[127,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128]
+[PUSH1345] L: dc=8667 acRMS=20907 maxAbs=55297 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1345] firstSamples L=-30886 R=0
+[PUSH1350] L: dc=-21457 acRMS=191889 maxAbs=356242 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1350] firstSamples L=-324813 R=0
+[PUSH1355] L: dc=-14560 acRMS=76025 maxAbs=115479 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1355] firstSamples L=95208 R=0
+[PUSH1360] L: dc=-18570 acRMS=29146 maxAbs=56552 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1360] firstSamples L=-8931 R=0
+[PUSH1360] FULL -> compute_mel call_n=68
+[IRL #68] yes  conf=99%  cy=12494751  out=[127,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128]
+[PUSH1365] L: dc=-17017 acRMS=27752 maxAbs=65962 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1365] firstSamples L=26990 R=0
+[PUSH1370] L: dc=16868 acRMS=9856 maxAbs=38586 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1370] firstSamples L=14352 R=0
+[PUSH1375] L: dc=-10062 acRMS=23579 maxAbs=52810 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1375] firstSamples L=-40495 R=0
+[PUSH1380] L: dc=-6413 acRMS=9071 maxAbs=22521 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1380] firstSamples L=-1469 R=0
+[PUSH1380] FULL -> compute_mel call_n=69
+[IRL #69] yes  conf=99%  cy=12494808  out=[127,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128]
+[PUSH1385] L: dc=-21693 acRMS=7320 maxAbs=37263 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1385] firstSamples L=-3155 R=0
+[PUSH1390] L: dc=-39170 acRMS=5939 maxAbs=54523 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1390] firstSamples L=-48405 R=0
+[PUSH1395] L: dc=7895 acRMS=4422 maxAbs=19545 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1395] firstSamples L=-1080 R=0
+[PUSH1400] L: dc=-16520 acRMS=5316 maxAbs=31335 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1400] firstSamples L=-11053 R=0
+[PUSH1400] FULL -> compute_mel call_n=70
+[IRL #70] yes  conf=99%  cy=12494679  out=[127,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128]
+[PUSH1405] L: dc=6572 acRMS=5720 maxAbs=21385 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1405] firstSamples L=17308 R=0
+[PUSH1410] L: dc=87 acRMS=26064 maxAbs=52480 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1410] firstSamples L=-32691 R=0
+[PUSH1415] L: dc=-36423 acRMS=5443 maxAbs=53853 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1415] firstSamples L=-19420 R=0
+[PUSH1420] L: dc=-12961 acRMS=22144 maxAbs=52946 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1420] firstSamples L=-52946 R=0
+[PUSH1420] FULL -> compute_mel call_n=71
+[IRL #71] yes  conf=94%  cy=12494778  out=[114,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-114]
+[PUSH1425] L: dc=-8901 acRMS=28717 maxAbs=51890 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1425] firstSamples L=-49128 R=0
+[PUSH1430] L: dc=-9299 acRMS=25351 maxAbs=60033 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1430] firstSamples L=26188 R=0
+[PUSH1435] L: dc=8456 acRMS=10847 maxAbs=34955 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1435] firstSamples L=28496 R=0
+[PUSH1440] L: dc=15975 acRMS=17319 maxAbs=41763 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1440] firstSamples L=-30967 R=0
+[PUSH1440] FULL -> compute_mel call_n=72
+[IRL #72] _silence_  conf=99%  cy=12495021  out=[-127,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,127]
+[PUSH1445] L: dc=-24496 acRMS=10716 maxAbs=41559 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1445] firstSamples L=-24455 R=0
+[PUSH1450] L: dc=-24815 acRMS=24571 maxAbs=59267 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1450] firstSamples L=15156 R=0
+[PUSH1455] L: dc=-16313 acRMS=10555 maxAbs=47941 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1455] firstSamples L=-14989 R=0
+[PUSH1460] L: dc=10265 acRMS=8556 maxAbs=26137 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1460] firstSamples L=19416 R=0
+[PUSH1460] FULL -> compute_mel call_n=73
+[IRL #73] _silence_  conf=87%  cy=12495066  out=[-95,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,95]
+[PUSH1465] L: dc=2923 acRMS=11939 maxAbs=29815 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1465] firstSamples L=-19171 R=0
+[PUSH1470] L: dc=10288 acRMS=16074 maxAbs=38828 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1470] firstSamples L=-17771 R=0
+[PUSH1475] L: dc=10139 acRMS=8272 maxAbs=29710 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1475] firstSamples L=9774 R=0
+[PUSH1480] L: dc=6989 acRMS=8462 maxAbs=27103 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1480] firstSamples L=10525 R=0
+[PUSH1480] FULL -> compute_mel call_n=74
+[IRL #74] yes  conf=99%  cy=12494820  out=[127,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128]
+[PUSH1485] L: dc=-20649 acRMS=27744 maxAbs=63202 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1485] firstSamples L=-48812 R=0
+[PUSH1490] L: dc=-1686 acRMS=25437 maxAbs=58771 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1490] firstSamples L=-36711 R=0
+[PUSH1495] L: dc=2708 acRMS=30678 maxAbs=65134 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1495] firstSamples L=54580 R=0
+[PUSH1500] L: dc=34973 acRMS=27147 maxAbs=92421 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1500] firstSamples L=46542 R=0
+[PUSH1500] FULL -> compute_mel call_n=75
+[IRL #75] yes  conf=99%  cy=12495066  out=[127,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128]
+[PUSH1505] L: dc=38386 acRMS=43409 maxAbs=108428 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1505] firstSamples L=14018 R=0
+[PUSH1510] L: dc=10302 acRMS=26253 maxAbs=53718 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1510] firstSamples L=-41706 R=0
+[PUSH1515] L: dc=-25393 acRMS=6684 maxAbs=45407 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1515] firstSamples L=-12162 R=0
+[PUSH1520] L: dc=-6234 acRMS=21126 maxAbs=49121 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1520] firstSamples L=-27449 R=0
+[PUSH1520] FULL -> compute_mel call_n=76
+[IRL #76] yes  conf=99%  cy=12494784  out=[127,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128]
+[PUSH1525] L: dc=-1002 acRMS=10663 maxAbs=32145 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1525] firstSamples L=-2896 R=0
+[PUSH1530] L: dc=-8260 acRMS=5932 maxAbs=26729 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1530] firstSamples L=-17082 R=0
+[PUSH1535] L: dc=-17859 acRMS=11668 maxAbs=40229 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1535] firstSamples L=6843 R=0
+[PUSH1540] L: dc=11929 acRMS=8566 maxAbs=44212 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1540] firstSamples L=4237 R=0
+[PUSH1540] FULL -> compute_mel call_n=77
+[IRL #77] yes  conf=65%  cy=12495078  out=[39,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-39]
+[PUSH1545] L: dc=2672 acRMS=6880 maxAbs=19796 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1545] firstSamples L=26 R=0
+[PUSH1550] L: dc=-8863 acRMS=119480 maxAbs=1156873 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1550] firstSamples L=-29052 R=0
+[PUSH1555] L: dc=-21294 acRMS=17297 maxAbs=57808 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1555] firstSamples L=-15427 R=0
+[PUSH1560] L: dc=-19 acRMS=36691 maxAbs=316229 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1560] firstSamples L=-3060 R=0
+[PUSH1560] FULL -> compute_mel call_n=78
+[IRL #78] yes  conf=99%  cy=12494622  out=[127,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128]
+[PUSH1565] L: dc=-20414 acRMS=24140 maxAbs=57861 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1565] firstSamples L=27410 R=0
+[PUSH1570] L: dc=22071 acRMS=8047 maxAbs=35766 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1570] firstSamples L=1864 R=0
+[PUSH1575] L: dc=2944 acRMS=13426 maxAbs=27260 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1575] firstSamples L=-26483 R=0
+[PUSH1580] L: dc=-11243 acRMS=8642 maxAbs=32466 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1580] firstSamples L=-17841 R=0
+[PUSH1580] FULL -> compute_mel call_n=79
+[IRL #79] yes  conf=99%  cy=12495060  out=[127,-128,-128,-128,-128,-128,-128,-128,-128,-128,-128,-127]
+[PUSH1585] L: dc=9916 acRMS=4313 maxAbs=20926 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1585] firstSamples L=8363 R=0
+[PUSH1590] L: dc=-8813 acRMS=8662 maxAbs=26316 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1590] firstSamples L=5535 R=0
+[PUSH1595] L: dc=-2137 acRMS=19705 maxAbs=38479 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1595] firstSamples L=-24605 R=0
+[PUSH1600] L: dc=-5567 acRMS=16812 maxAbs=36053 clip=0/800 | R: dc=0 acRMS=0 maxAbs=0 clip=0
+[PUSH1600] firstSamples L=20936 R=0
+[PUSH1600] FULL -> compute_mel call_n=80

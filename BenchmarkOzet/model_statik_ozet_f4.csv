@@ -1,0 +1,14 @@
+model_name,params,flash_bytes,flash_kib,ram_bytes,ram_kib,macc,input_shape,output_shape,status
+f4_anomaly_cnn_int8,6466,6856,6.70,6592,6.44,15136,-,-,OK
+f4_anomaly_mlp_int8,2402,2696,2.63,716,0.70,2432,-,-,OK
+f4_kws_dnn_direct_int8,261100,261424,255.30,12824,12.52,261280,-,-,OK
+f4_kws_dscnn_direct_int8,22604,24368,23.80,120544,117.72,21739776,-,-,OK
+f4_kws_tcresnet_direct_int8,25300,26320,25.70,10592,10.34,1168704,-,-,OK
+f4_ucihar_cnn1d_int8,39942,40824,39.87,34688,33.88,5385184,-,-,OK
+f4_ucihar_lstm_int8,-,-,-,-,-,-,-,-,FAILED
+f4_ucihar_mlp_int8,82470,83160,81.21,3096,3.02,82560,-,-,OK
+f4_weather_cnn_int8,25604,26384,25.77,8064,7.88,59840,-,-,OK
+f4_weather_mlp_int8,10980,11664,11.39,1420,1.39,11040,-,-,OK
+f4_wisdm_cnn1d_int8,55302,56280,54.96,27008,26.38,3963296,-,-,OK
+f4_wisdm_lstm_int8,-,-,-,-,-,-,-,-,FAILED
+f4_wisdm_mlp_int8,195398,196760,192.15,4616,4.51,195488,-,-,OK

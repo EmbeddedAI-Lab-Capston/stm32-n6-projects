@@ -1,0 +1,79 @@
+==============================================================
+STM32 TinyML Benchmark Ozeti - BenchmarkOzet Klasoru
+Olusturma tarihi: 2026-05-03
+Toolchain: ST Edge AI Core v2.2.0 / X-CUBE-AI 10.2.0
+==============================================================
+
+--- PROJE YAPISI ---
+
+Bu klasorde 3 projenin benchmark verileri normalize edilerek bir araya getirilmistir:
+
+  1. KWS_Basinc_H7   -> Basinc / IoT Anomali / Hava Siniflandirma
+  2. KWS_Ses_H7      -> Ses / Keyword Spotting (KWS)
+  3. KWS_Deploy      -> Hareket / IMU (MPU6050, WISDM dataset)
+
+Hedef kart (3 proje icin de ayni): STM32H723ZG (Cortex-M7, 550 MHz)
+
+--- DOSYA ACIKLAMALARI ---
+
+benchmark_basinc_h7_h723zg.csv
+  - Kaynak: KWS_Basinc_H7/benchmark_basinc_h7_h723zg.csv
+  - Modeller: anomaly_cnn_int8, anomaly_mlp_int8, weather_cnn_int8, weather_mlp_int8
+  - Dataset: IoTTelemetry (anomali) + WeatherType (hava siniflandirma)
+  - n=20 olcum, preproc yok (ham float girilebiliyor)
+
+benchmark_ses_kws_h7_h723zg.csv
+  - Kaynak: KWS_Ses_H7/benchmark_ses_kws_h7_h723zg.csv
+  - Modeller: kws_dnn_int8, kws_tcresnet_int8, kws_dscnn_int8
+  - Dataset: Google SpeechCommandsV2 (12 sinif)
+  - n=20 olcum, preproc_mean_us ~35.3 ms (MFCC hesabi dahil)
+  - Not: DS-CNN (61ms) ozellikle agir, DNN (885us) en hafif
+
+benchmark_deploy_imu_h723zg.csv
+  - Kaynak: KWS_Deploy/ReportData/benchmark_deploy_imu_h723zg.csv
+  - Deployed modeller: wisdm_cnn1d_int8, wisdm_mlp_int8
+  - SKIP olan modeller: wisdm_lstm_int8, ucihar_* (sebepleri asagida)
+  - n=10 olcum, preproc ~0.8us (ham IMU girilebiliyor)
+  - IRL test: wisdm_cnn1d_int8 gercek MPU6050 ile test edildi
+
+model_statik_ozet_f4.csv
+  - Kaynak: KWS_Deploy/ValidationResults/model_statik_ozet_f4.csv
+  - ST Edge AI statik analiz sonuclari (STM32F4 hedefi uzerinden)
+  - FLASH, RAM, MACC degerlerini iceriyor
+  - Tum deployed ve skip modelleri kapsar
+  - LSTM modelleri FAILED (X-CUBE-AI 10.2.0 uyumsuzlugu)
+
+benchmark_MASTER.csv
+  - Yukaridaki 3 benchmark dosyasinin normalize edilmis birlestirmesi
+  - Kolonlar: proje, sensor_tipi, model, dataset, arch, board, n,
+              infer_mean_us, infer_std_us, infer_min_us, infer_max_us,
+              preproc_mean_us, preproc_std_us, deployed, irl_test, notlar
+  - "-" degeri: o satir icin olcum alinmadi veya uygulanamaz (SKIP)
+
+--- SKIP SEBEPLERI ---
+
+  wisdm_lstm_int8 / ucihar_lstm_int8:
+    X-CUBE-AI 10.2.0, LSTM katmanlarini derlerken hata veriyor.
+    En sona birakila eklendi, giderilmedi.
+
+  ucihar_cnn1d_int8 / ucihar_mlp_int8:
+    UCI-HAR dataseti 561 adet pre-computed feature kullaniyor (FFT, mean, std vs.).
+    Bu feature extraction'i firmware'de real-time yapmak impractical.
+    Zaman kisiti nedeniyle atlanmistir.
+
+--- HIZLI KARSILASTIRMA ---
+
+En hizli inference (deployed):
+  anomaly_mlp_int8  ->    20 us  (Basinc/IoT)
+  wisdm_mlp_int8    ->   693 us  (IMU/Hareket)
+  kws_dnn_int8      ->   885 us  (Ses/KWS, preproc haric)
+
+En agir inference (deployed):
+  kws_dscnn_int8    -> 61,193 us (Ses/KWS)
+  wisdm_cnn1d_int8  -> 15,874 us (IMU/Hareket)
+
+Preproc maliyeti (ses projesinde kritik):
+  MFCC ~35.4 ms -> inference'dan 40x daha uzun (DNN icin)
+  IMU projesinde preproc ihmal edilebilir (~0.8 us)
+
+==============================================================

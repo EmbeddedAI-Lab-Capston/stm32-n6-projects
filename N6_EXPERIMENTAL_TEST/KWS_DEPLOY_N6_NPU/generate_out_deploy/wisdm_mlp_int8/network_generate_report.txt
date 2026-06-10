@@ -1,0 +1,89 @@
+ST Edge AI Core v4.0.0-20500 359356bb0
+Created date          : 2026-05-29 23:37:15
+Parameters            : generate -m d:\kodlama\Stm32Workplace\N6_EXPERIMENTAL_TEST\KWS_DEPLOY_N6_NPU\models\wisdm_mlp_int8.tflite --target stm32n6 --name network --st-neural-art n6-noextmem@C:\ST\New_STEdgeAI\4.0\scripts\N6_scripts\user_neuralart.json --workspace d:\kodlama\Stm32Workplace\N6_EXPERIMENTAL_TEST\KWS_DEPLOY_N6_NPU\generate_ws_deploy\wisdm_mlp_int8 --output d:\kodlama\Stm32Workplace\N6_EXPERIMENTAL_TEST\KWS_DEPLOY_N6_NPU\generate_out_deploy\wisdm_mlp_int8
+
+Model name - wisdm_mlp_int8
+------ ----------------------------------- --------------- ----------------- --------- -------------------------------- 
+m_id   layer (original)                    oshape          param/size             macc                     connected to 
+------ ----------------------------------- --------------- ----------------- --------- -------------------------------- 
+0      serving_default_ke..tensor_280 ()   [b:1,c:600]                                                                  
+       tfl_pseudo_qconst7 ()               [b:256,c:600]   153,600/153,600                                              
+       tfl_pseudo_qconst6 ()               [b:256]         256/1,024                                                    
+       gemm_0 (FULLY_CONNECTED)            [b:1,c:256]                         153,856   serving_default_ke..tensor_280 
+                                                                                                     tfl_pseudo_qconst7 
+                                                                                                     tfl_pseudo_qconst6 
+       nl_0_nl (FULLY_CONNECTED)           [b:1,c:256]                             256                           gemm_0 
+------ ----------------------------------- --------------- ----------------- --------- -------------------------------- 
+1      tfl_pseudo_qconst5 ()               [b:128,c:256]   32,768/32,768                                                
+       tfl_pseudo_qconst4 ()               [b:128]         128/512                                                      
+       gemm_1 (FULLY_CONNECTED)            [b:1,c:128]                          32,896                          nl_0_nl 
+                                                                                                     tfl_pseudo_qconst5 
+                                                                                                     tfl_pseudo_qconst4 
+       nl_1_nl (FULLY_CONNECTED)           [b:1,c:128]                             128                           gemm_1 
+------ ----------------------------------- --------------- ----------------- --------- -------------------------------- 
+2      tfl_pseudo_qconst3 ()               [b:64,c:128]    8,192/8,192                                                  
+       tfl_pseudo_qconst2 ()               [b:64]          64/256                                                       
+       gemm_2 (FULLY_CONNECTED)            [b:1,c:64]                            8,256                          nl_1_nl 
+                                                                                                     tfl_pseudo_qconst3 
+                                                                                                     tfl_pseudo_qconst2 
+       nl_2_nl (FULLY_CONNECTED)           [b:1,c:64]                               64                           gemm_2 
+------ ----------------------------------- --------------- ----------------- --------- -------------------------------- 
+3      tfl_pseudo_qconst1 ()               [b:6,c:64]      384/384                                                      
+       tfl_pseudo_qconst ()                [b:6]           6/24                                                         
+       gemm_3 (FULLY_CONNECTED)            [b:1,c:6]                               390                          nl_2_nl 
+                                                                                                     tfl_pseudo_qconst1 
+                                                                                                      tfl_pseudo_qconst 
+------ ----------------------------------- --------------- ----------------- --------- -------------------------------- 
+4      nl_4 (SOFTMAX)                      [b:1,c:6]                                90                           gemm_3 
+------ ----------------------------------- --------------- ----------------- --------- -------------------------------- 
+model: macc=195,936 weights=196,760 activations=-- io=--
+
+
+
+
+
+Compilation details
+------------------------------------------------------------------------------------
+Compiler version: 1.1.3-262
+Compiler arguments:  -i d:\kodlama\Stm32Workplace\N6_EXPERIMENTAL_TEST\KWS_DEPLOY_N6_NPU\generate_out_deploy\wisdm_mlp_int8\wisdm_mlp_int8_OE_3_3_1.onnx --json-quant-file d:\kodlama\Stm32Workplace\N6_EXPERIMENTAL_TEST\KWS_DEPLOY_N6_NPU\generate_out_deploy\wisdm_mlp_int8\wisdm_mlp_int8_OE_3_3_1_Q.json -g network.c --load-mdesc C:\ST\New_STEdgeAI\4.0\Utilities\configs\stm32n6.mdesc --load-mpool C:\ST\New_STEdgeAI\4.0\scripts\N6_scripts\my_mpools\stm32n6__noextmem.mpool --load-cdesc C:\ST\New_STEdgeAI\4.0\Utilities\configs\cortex-m55.cdesc --save-mpool-file D:\kodlama\Stm32Workplace\N6_EXPERIMENTAL_TEST\KWS_DEPLOY_N6_NPU\generate_ws_deploy\wisdm_mlp_int8\neural_art__network\stm32n6__noextmem.mpool --out-dir-prefix D:\kodlama\Stm32Workplace\N6_EXPERIMENTAL_TEST\KWS_DEPLOY_N6_NPU\generate_ws_deploy\wisdm_mlp_int8\neural_art__network/ --network-name network --optimization 3 --all-buffers-info --cache-maintenance --Oauto-sched --native-float --enable-virtual-mem-pools --Omax-ca-pipe 4 --Ocache-opt --Os --output-info-file c_info.json --generate-stai
+====================================================================================
+
+Memory usage information  (input/output buffers are included in activations)
+------------------------------------------------------------------------------------
+	flexMEM    [0x34000000 - 0x34000000]:          0  B /          0  B  (  0.00 % used) -- weights:          0  B (  0.00 % used)  activations:          0  B (  0.00 % used)
+	cpuRAM1    [0x34064000 - 0x34064000]:          0  B /          0  B  (  0.00 % used) -- weights:          0  B (  0.00 % used)  activations:          0  B (  0.00 % used)
+	cpuRAM2    [0x34100000 - 0x34200000]:          0  B /      1.000 MB  (  0.00 % used) -- weights:          0  B (  0.00 % used)  activations:          0  B (  0.00 % used)
+	npuRAM3    [0x34200000 - 0x34270000]:          0  B /    448.000 kB  (  0.00 % used) -- weights:          0  B (  0.00 % used)  activations:          0  B (  0.00 % used)
+	npuRAM4    [0x34270000 - 0x342E0000]:        864  B /    448.000 kB  (  0.19 % used) -- weights:          0  B (  0.00 % used)  activations:        864  B (  0.19 % used)
+	npuRAM5    [0x342E0000 - 0x34350000]:    193.173 kB /    448.000 kB  ( 43.12 % used) -- weights:    193.173 kB ( 43.12 % used)  activations:          0  B (  0.00 % used)
+	npuRAM6    [0x34350000 - 0x343C0000]:          0  B /    448.000 kB  (  0.00 % used) -- weights:          0  B (  0.00 % used)  activations:          0  B (  0.00 % used)
+	octoFlash  [0x71000000 - 0x71000000]:          0  B /          0  B  (  0.00 % used) -- weights:          0  B (  0.00 % used)  activations:          0  B (  0.00 % used)
+	hyperRAM   [0x90000000 - 0x90000000]:          0  B /          0  B  (  0.00 % used) -- weights:          0  B (  0.00 % used)  activations:          0  B (  0.00 % used)
+---
+Total:                                           194.017 kB                                  -- weights:    193.173 kB                  activations:        864  B                   
+====================================================================================
+
+
+Used memory ranges
+------------------------------------------------------------------------------------
+	npuRAM4    [0x34270000 - 0x342E0000]: 0x34270000-0x34270360
+	npuRAM5    [0x342E0000 - 0x34350000]: 0x342E0000-0x343104C0
+====================================================================================
+
+Epochs details
+------------------------------------------------------------------------------------
+Total number of epochs                               5
+>> pure software (SW) epochs                         1
+>> hybrid epochs (using both software and hardware)  0
+>> pure hardware (HW or EC) epochs                   4  (implemented in 0 epoch controller blobs/meta epochs)
+---
++----------+------+---------+
+| epoch ID | Type | Details |
++----------+------+---------+
+| epoch_2  |  HW  |         |
+| epoch_3  |  HW  |         |
+| epoch_4  |  HW  |         |
+| epoch_5  |  HW  |         |
+| epoch_6  |  SW  | Softmax |
++----------+------+---------+
+====================================================================================

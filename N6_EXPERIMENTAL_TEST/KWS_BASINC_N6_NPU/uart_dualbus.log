@@ -1,0 +1,86 @@
+[LOGGER START 22:52:26]
+
+[KWS_BASINC_N6_NPU] anomaly_cnn_int8 | CPU=600MHz NPU=800MHz
+[BUILD] May 29 2026 22:50:52 | ACTIVE_MODEL=0 APP_MODE=3
+[STAI] runtime_init rc=0
+[STAI] network_init rc=0
+[STAI] n_in=1 n_out=1 in_bytes=3 out_bytes=2
+[QUANT] IN  scale=0x3d1ad9ab zp=45  fmt=8651840 shape_dims=3
+[QUANT] OUT scale=0x3b800000 zp=-128  fmt=8651840 shape_dims=2
+[QUANT] IN  shape: 3 1 1 
+[QUANT] OUT shape: 1 2 
+[STAI-default-in]  in_ptr=0x34270000 out_ptr=0x34270200
+[STAI] set_inputs rc=262160 set_outputs rc=262176  user_in=0x24113d40 user_out=0x24113d00
+[STAI] set_inputs/outputs FAIL ??? falling back to default pool
+[I2C-SCAN] I2C1(PH9/PC1) scanning 0x08..0x77...
+[I2C-SCAN] I2C1(PH9/PC1) total=0
+[I2C-SCAN] I2C2(PB10/PB11) scanning 0x08..0x77...
+[I2C-SCAN] I2C2(PB10/PB11) total=0
+[I2C-SCAN] BME280 not on either bus ??? synthetic vectors
+[BME280] init SKIP (no bus) ??? synthetic vectors
+
+=== APP_MODE_IRL  model=anomaly_cnn_int8 ===
+BME280 + 2 dakika live inference. Her 2 saniyede bir okur+inference.
+Clean: sens??r normal. Dirty: kullan??c?? manuel anormal ko??ul (s??cak hava/y??ksek nem/...).
+
+[IRL1] BME280 read FAIL
+[IRL2] BME280 read FAIL
+[IRL3] BME280 read FAIL
+[IRL4] BME280 read FAIL
+[IRL5] BME280 read FAIL
+[IRL6] BME280 read FAIL
+[IRL7] BME280 read FAIL
+[IRL8] BME280 read FAIL
+[IRL9] BME280 read FAIL
+[IRL10] BME280 read FAIL
+[IRL11] BME280 read FAIL
+[IRL12] BME280 read FAIL
+[IRL13] BME280 read FAIL
+[IRL14] BME280 read FAIL
+[IRL15] BME280 read FAIL
+[IRL16] BME280 read FAIL
+[IRL17] BME280 read FAIL
+[IRL18] BME280 read FAIL
+[IRL19] BME280 read FAIL
+[IRL20] BME280 read FAIL
+[IRL21] BME280 read FAIL
+[IRL22] BME280 read FAIL
+[IRL23] BME280 read FAIL
+[IRL24] BME280 read FAIL
+[IRL25] BME280 read FAIL
+[IRL26] BME280 read FAIL
+[IRL27] BME280 read FAIL
+[IRL28] BME280 read FAIL
+[IRL29] BME280 read FAIL
+[IRL30] BME280 read FAIL
+[IRL31] BME280 read FAIL
+[IRL32] BME280 read FAIL
+[IRL33] BME280 read FAIL
+[IRL34] BME280 read FAIL
+[IRL35] BME280 read FAIL
+[IRL36] BME280 read FAIL
+[IRL37] BME280 read FAIL
+[IRL38] BME280 read FAIL
+[IRL39] BME280 read FAIL
+[IRL40] BME280 read FAIL
+[IRL41] BME280 read FAIL
+[IRL42] BME280 read FAIL
+[IRL43] BME280 read FAIL
+[IRL44] BME280 read FAIL
+[IRL45] BME280 read FAIL
+[IRL46] BME280 read FAIL
+[IRL47] BME280 read FAIL
+[IRL48] BME280 read FAIL
+[IRL49] BME280 read FAIL
+[IRL50] BME280 read FAIL
+[IRL51] BME280 read FAIL
+[IRL52] BME280 read FAIL
+[IRL53] BME280 read FAIL
+[IRL54] BME280 read FAIL
+[IRL55] BME280 read FAIL
+[IRL56] BME280 read FAIL
+[IRL57] BME280 read FAIL
+[IRL58] BME280 read FAIL
+[IRL59] BME280 read FAIL
+[IRL60] BME280 read FAIL
+[IRL-DONE] 60 iterations in 120 seconds

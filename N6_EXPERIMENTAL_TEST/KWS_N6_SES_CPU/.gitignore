@@ -1,0 +1,25 @@
+# Build çıktıları (~205 MB)
+**/Debug/
+**/Release/
+
+# Build artefaktları
+*.o
+*.d
+*.elf
+*.bin
+*.hex
+*.list
+*.map
+*.cyclo
+*.su
+*.objdump
+
+# Eclipse/CubeIDE geçici
+.metadata/
+*.launch
+*.bak
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,177 @@
+ST Edge AI Core v4.0.0-20500 359356bb0
+Created date          : 2026-05-30 01:16:35
+Parameters            : generate -m d:\kodlama\Stm32Workplace\N6_EXPERIMENTAL_TEST\KWS_DEPLOY_N6_CPU\models\wisdm_mlp_int8.tflite --target stm32n6 --name network --workspace d:\kodlama\Stm32Workplace\N6_EXPERIMENTAL_TEST\KWS_DEPLOY_N6_CPU\gen_ws_cpu\wisdm_mlp --output d:\kodlama\Stm32Workplace\N6_EXPERIMENTAL_TEST\KWS_DEPLOY_N6_CPU\gen_out_cpu\wisdm_mlp
+
+Exec/report summary (generate)
+-----------------------------------------------------------------------------------------------------------------------------
+model file         :   d:\kodlama\Stm32Workplace\N6_EXPERIMENTAL_TEST\KWS_DEPLOY_N6_CPU\models\wisdm_mlp_int8.tflite         
+type               :   tflite                                                                                                
+c_name             :   network                                                                                               
+compression        :   lossless                                                                                              
+options            :   allocate-inputs, allocate-outputs, use-lite-runtime, use-st-ai                                        
+optimization       :   balanced                                                                                              
+target/series      :   stm32n6                                                                                               
+workspace dir      :   d:\kodlama\Stm32Workplace\N6_EXPERIMENTAL_TEST\KWS_DEPLOY_N6_CPU\gen_ws_cpu\wisdm_mlp                 
+output dir         :   d:\kodlama\Stm32Workplace\N6_EXPERIMENTAL_TEST\KWS_DEPLOY_N6_CPU\gen_out_cpu\wisdm_mlp                
+model_fmt          :   ss/sa per channel                                                                                     
+model_name         :   wisdm_mlp_int8                                                                                        
+model_hash         :   0x8035715e41f9e2f6f4d925c0ea518186                                                                    
+params #           :   195,398 items (192.15 KiB)                                                                            
+-----------------------------------------------------------------------------------------------------------------------------
+input 1/1          :   'serving_default_ke..tensor_280', int8(1x600), 600 Bytes, QLinear(0.093723163,29,int8), activations   
+output 1/1         :   'nl_4', int8(1x6), 6 Bytes, QLinear(0.003906250,-128,int8), activations                               
+macc               :   195,488                                                                                               
+weights (ro)       :   196,760 B (192.15 KiB) (1 segment) / -584,832(-74.8%) vs float model                                  
+activations (rw)   :   3,928 B (3.84 KiB) (1 segment) *                                                                      
+ram (total)        :   3,928 B (3.84 KiB) = 3,928 + 0 + 0                                                                    
+-----------------------------------------------------------------------------------------------------------------------------
+(*) 'input'/'output' buffers are allocated in the activations buffer
+
+Model name - wisdm_mlp_int8
+------ ------------------------------------------ --------------- ----------------- --------- -------------------------------- --- ------------------- ------------------- --------------------- 
+m_id   layer (type,original)                      oshape          param/size             macc                     connected to   | c_size              c_macc              c_type                
+------ ------------------------------------------ --------------- ----------------- --------- -------------------------------- --- ------------------- ------------------- --------------------- 
+0      serving_default_ke..tensor_280 (Input, )   [b:1,c:600]                                                                    | +154,624(+100.0%)   +153,856(+100.0%)   Dense_[0]             
+       tfl_pseudo_qconst7 (Placeholder, )         [b:256,c:600]   153,600/153,600                                                | -153,600(-100.0%)                       
+       tfl_pseudo_qconst6 (Placeholder, )         [b:256]         256/1,024                                                      | -1,024(-100.0%)                         
+       gemm_0 (Gemm, FULLY_CONNECTED)             [b:1,c:256]                         153,856   serving_default_ke..tensor_280   |                     -153,856(-100.0%)   
+                                                                                                            tfl_pseudo_qconst7   | 
+                                                                                                            tfl_pseudo_qconst6   | 
+       nl_0_nl (Nonlinearity, FULLY_CONNECTED)    [b:1,c:256]                             256                           gemm_0   |                     -256(-100.0%)       
+------ ------------------------------------------ --------------- ----------------- --------- -------------------------------- --- ------------------- ------------------- --------------------- 
+1      tfl_pseudo_qconst5 (Placeholder, )         [b:128,c:256]   32,768/32,768                                                  | +512(+1.6%)         +32,896(+100.0%)    Dense_[1]             
+       tfl_pseudo_qconst4 (Placeholder, )         [b:128]         128/512                                                        | -512(-100.0%)                           
+       gemm_1 (Gemm, FULLY_CONNECTED)             [b:1,c:128]                          32,896                          nl_0_nl   |                     -32,896(-100.0%)    
+                                                                                                            tfl_pseudo_qconst5   | 
+                                                                                                            tfl_pseudo_qconst4   | 
+       nl_1_nl (Nonlinearity, FULLY_CONNECTED)    [b:1,c:128]                             128                           gemm_1   |                     -128(-100.0%)       
+------ ------------------------------------------ --------------- ----------------- --------- -------------------------------- --- ------------------- ------------------- --------------------- 
+2      tfl_pseudo_qconst3 (Placeholder, )         [b:64,c:128]    8,192/8,192                                                    | +256(+3.1%)         +8,256(+100.0%)     Dense_[2]             
+       tfl_pseudo_qconst2 (Placeholder, )         [b:64]          64/256                                                         | -256(-100.0%)                           
+       gemm_2 (Gemm, FULLY_CONNECTED)             [b:1,c:64]                            8,256                          nl_1_nl   |                     -8,256(-100.0%)     
+                                                                                                            tfl_pseudo_qconst3   | 
+                                                                                                            tfl_pseudo_qconst2   | 
+       nl_2_nl (Nonlinearity, FULLY_CONNECTED)    [b:1,c:64]                               64                           gemm_2   |                     -64(-100.0%)        
+------ ------------------------------------------ --------------- ----------------- --------- -------------------------------- --- ------------------- ------------------- --------------------- 
+3      tfl_pseudo_qconst1 (Placeholder, )         [b:6,c:64]      384/384                                                        | +24(+6.2%)          +390(+100.0%)       Dense_[3]             
+       tfl_pseudo_qconst (Placeholder, )          [b:6]           6/24                                                           | -24(-100.0%)                            
+       gemm_3 (Gemm, FULLY_CONNECTED)             [b:1,c:6]                               390                          nl_2_nl   |                     -390(-100.0%)       
+                                                                                                            tfl_pseudo_qconst1   | 
+                                                                                                             tfl_pseudo_qconst   | 
+------ ------------------------------------------ --------------- ----------------- --------- -------------------------------- --- ------------------- ------------------- --------------------- 
+4      nl_4 (Nonlinearity, SOFTMAX)               [b:1,c:6]                                90                           gemm_3   |                                         Nonlinearity_[o][4]   
+------ ------------------------------------------ --------------- ----------------- --------- -------------------------------- --- ------------------- ------------------- --------------------- 
+model/c-model: macc=195,936/195,488 -448(-0.2%) weights=196,760/196,760  activations=--/3,928 io=--/0
+
+
+
+Generated C-graph summary
+------------------------------------------------------------------------------------------------------------------------
+model name            : wisdm_mlp_int8
+c-name                : network
+c-node #              : 5
+c-array #             : 19
+activations size      : 3928 (1 segment)
+weights size          : 196760 (1 segment)
+macc                  : 195488
+inputs                : ['serving_default_keras_tensor_280_output']
+outputs               : ['nl_4_output']
+
+C-Arrays (19)
+------ ----------------------------------------- --------------- ------------------------- ----------- --------- 
+c_id   name (*_array)                            item/size       domain/mem-pool           c-type      comment   
+------ ----------------------------------------- --------------- ------------------------- ----------- --------- 
+0      gemm_0_bias                               256/1024        weights/weights           const s32             
+1      gemm_0_output                             256/256         activations/**default**   s8                    
+2      gemm_0_scratch0                           1536/3072       activations/**default**   s16                   
+3      gemm_0_weights                            153600/153600   weights/weights           const s8              
+4      gemm_1_bias                               128/512         weights/weights           const s32             
+5      gemm_1_output                             128/128         activations/**default**   s8                    
+6      gemm_1_scratch0                           768/1536        activations/**default**   s16                   
+7      gemm_1_weights                            32768/32768     weights/weights           const s8              
+8      gemm_2_bias                               64/256          weights/weights           const s32             
+9      gemm_2_output                             64/64           activations/**default**   s8                    
+10     gemm_2_scratch0                           384/768         activations/**default**   s16                   
+11     gemm_2_weights                            8192/8192       weights/weights           const s8              
+12     gemm_3_bias                               6/24            weights/weights           const s32             
+13     gemm_3_output                             6/6             activations/**default**   s8                    
+14     gemm_3_scratch0                           36/72           activations/**default**   s16                   
+15     gemm_3_weights                            384/384         weights/weights           const s8              
+16     nl_4_output                               6/6             activations/**default**   s8          /output   
+17     nl_4_scratch0                             124/496         activations/**default**   s32                   
+18     serving_default_keras_tensor_280_output   600/600         activations/**default**   s8          /input    
+------ ----------------------------------------- --------------- ------------------------- ----------- --------- 
+
+C-Layers (5)
+------ ---------------- ---- --------------- -------- -------- -------------------------------------------- ------------------- 
+c_id   name (*_layer)   id   layer_type      macc     rom      tensors                                      shape (array id)    
+------ ---------------- ---- --------------- -------- -------- -------------------------------------------- ------------------- 
+0      gemm_0           0    Dense           153856   154624   I: serving_default_keras_tensor_280_output   int8(1x600) (18)    
+                                                               S: gemm_0_scratch0                                               
+                                                               W: gemm_0_weights                            int8(256x600) (3)   
+                                                               W: gemm_0_bias                               int32(256) (0)      
+                                                               O: gemm_0_output                             int8(1x256) (1)     
+------ ---------------- ---- --------------- -------- -------- -------------------------------------------- ------------------- 
+1      gemm_1           1    Dense           32896    33280    I: gemm_0_output                             int8(1x256) (1)     
+                                                               S: gemm_1_scratch0                                               
+                                                               W: gemm_1_weights                            int8(128x256) (7)   
+                                                               W: gemm_1_bias                               int32(128) (4)      
+                                                               O: gemm_1_output                             int8(1x128) (5)     
+------ ---------------- ---- --------------- -------- -------- -------------------------------------------- ------------------- 
+2      gemm_2           2    Dense           8256     8448     I: gemm_1_output                             int8(1x128) (5)     
+                                                               S: gemm_2_scratch0                                               
+                                                               W: gemm_2_weights                            int8(64x128) (11)   
+                                                               W: gemm_2_bias                               int32(64) (8)       
+                                                               O: gemm_2_output                             int8(1x64) (9)      
+------ ---------------- ---- --------------- -------- -------- -------------------------------------------- ------------------- 
+3      gemm_3           3    Dense           390      408      I: gemm_2_output                             int8(1x64) (9)      
+                                                               S: gemm_3_scratch0                                               
+                                                               W: gemm_3_weights                            int8(6x64) (15)     
+                                                               W: gemm_3_bias                               int32(6) (12)       
+                                                               O: gemm_3_output                             int8(1x6) (13)      
+------ ---------------- ---- --------------- -------- -------- -------------------------------------------- ------------------- 
+4      nl_4             4    Nonlinearity    90       0        I: gemm_3_output                             int8(1x6) (13)      
+                                                               S: nl_4_scratch0                                                 
+                                                               O: nl_4_output                               int8(1x6) (16)      
+------ ---------------- ---- --------------- -------- -------- -------------------------------------------- ------------------- 
+
+
+
+Number of operations per c-layer
+------- ------ ---------------------- --------- ------------ 
+c_id    m_id   name (type)                  #op         type 
+------- ------ ---------------------- --------- ------------ 
+0       0      gemm_0 (Dense)           153,856   smul_s8_s8 
+1       1      gemm_1 (Dense)            32,896   smul_s8_s8 
+2       2      gemm_2 (Dense)             8,256   smul_s8_s8 
+3       3      gemm_3 (Dense)               390   smul_s8_s8 
+4       4      nl_4 (Nonlinearity)           90     op_s8_s8 
+------- ------ ---------------------- --------- ------------ 
+total                                   195,488 
+
+Number of operation types
+---------------- --------- ----------- 
+operation type           #           % 
+---------------- --------- ----------- 
+smul_s8_s8         195,398      100.0% 
+op_s8_s8                90        0.0% 
+
+Complexity report (model)
+------ ---------------------------------- ------------------------- ------------------------- ------ 
+m_id   name                               c_macc                    c_rom                     c_id   
+------ ---------------------------------- ------------------------- ------------------------- ------ 
+0      serving_default_keras_tensor_280   ||||||||||||||||  78.7%   ||||||||||||||||  78.6%   [0]    
+1      tfl_pseudo_qconst5                 ||||              16.8%   ||||              16.9%   [1]    
+2      tfl_pseudo_qconst3                 |                  4.2%   |                  4.3%   [2]    
+3      tfl_pseudo_qconst1                 |                  0.2%   |                  0.2%   [3]    
+4      nl_4                               |                  0.0%   |                  0.0%   [4]    
+------ ---------------------------------- ------------------------- ------------------------- ------ 
+macc=195,488 weights=196,760 act=3,928 ram_io=0
+
+Generated files (5)
+---------------------------------------------------------------------------------------------------------- 
+d:\kodlama\Stm32Workplace\N6_EXPERIMENTAL_TEST\KWS_DEPLOY_N6_CPU\gen_out_cpu\wisdm_mlp\network_data.h      
+d:\kodlama\Stm32Workplace\N6_EXPERIMENTAL_TEST\KWS_DEPLOY_N6_CPU\gen_out_cpu\wisdm_mlp\network_data.c      
+d:\kodlama\Stm32Workplace\N6_EXPERIMENTAL_TEST\KWS_DEPLOY_N6_CPU\gen_out_cpu\wisdm_mlp\network.h           
+d:\kodlama\Stm32Workplace\N6_EXPERIMENTAL_TEST\KWS_DEPLOY_N6_CPU\gen_out_cpu\wisdm_mlp\network.c           
+d:\kodlama\Stm32Workplace\N6_EXPERIMENTAL_TEST\KWS_DEPLOY_N6_CPU\gen_out_cpu\wisdm_mlp\network_details.h   

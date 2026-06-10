@@ -1,0 +1,73 @@
+[LOGGER START 01:06:06]
+
+[KWS_DEPLOY_N6_NPU] wisdm_cnn1d_int8 | CPU=600MHz NPU=800MHz
+[BUILD] May 30 2026 01:06:00 | ACTIVE_MODEL=0 APP_MODE=1
+[STAI] runtime_init rc=0
+[STAI] network_init rc=0
+[STAI] n_in=1 n_out=1 in_bytes=600 out_bytes=6
+[STAI-default-in]  in_ptr=0x34270000 out_ptr=0x34270200 (NOT USED ??? hardcoded NPU_REAL_IN=0x34270210)
+[I2C-SCAN] I2C1(PH9/PC1) scanning 0x08..0x77...
+[I2C-SCAN] I2C1(PH9/PC1) total=0
+[I2C-SCAN] I2C2(PB10/PB11) scanning 0x08..0x77...
+[I2C-SCAN] I2C2(PB10/PB11) total=0
+[I2C-SCAN] MPU6050 not on either bus ??? IRL fallback aktif (sahte sample)
+
+=== APP_MODE_BENCHMARK  model=wisdm_cnn1d_int8 ===
+[CLK] CPU=600000000 NPU=800000000 HCLK=200000000
+[BENCH] warmup cy=1274166
+[BENCH] i=0 cy=1274253
+[BENCH] i=1 cy=1273323
+[BENCH] i=2 cy=1273413
+[BENCH] i=3 cy=1273410
+[BENCH] i=4 cy=1273305
+[BENCH] i=5 cy=1273388
+[BENCH] i=6 cy=1273311
+[BENCH] i=7 cy=1273287
+[BENCH] i=8 cy=1273446
+[BENCH] i=9 cy=1273290
+[BENCH] i=10 cy=1273331
+[BENCH] i=11 cy=1273332
+[BENCH] i=12 cy=1273395
+[BENCH] i=13 cy=1273419
+[BENCH] i=14 cy=1273404
+[BENCH] i=15 cy=1273353
+[BENCH] i=16 cy=1273395
+[BENCH] i=17 cy=1273242
+[BENCH] i=18 cy=1273653
+[BENCH] i=19 cy=1273392
+[BENCH-SUMMARY] model=wisdm_cnn1d_int8 n=20 infer_mean_cy=1273417 std=214 min=1273242 max=1274253 cpu_mhz=600 wall_ms=4080
+[BENCH-SUMMARY] preproc_per_sample_mean_cy=1 std=0
+CSV: KWS_Deploy_N6,Hareket/IMU,wisdm_cnn1d_int8,WISDM,CNN1D,STM32N657X0,20,2122,0,2122,2123,0,0,YES,PENDING,NPU init+cache overhead dominant for tiny WISDM model; ATONN class permutation bug check rapor
+[PRED] argmax=5 (Yazma   ) out=[-125,-65,-65,-122,-82,-54]
+[BENCH-DONE]
+
+=== APP_MODE_TEST  model=wisdm_cnn1d_int8 ===
+[DIAG] NPU_REAL_IN=0x34270210 NPU_REAL_OUT=0x34270200
+[DIAG] Python TFlite ref:
+[PY0] Py_out=[ -25,  12,-116,-128,-128,-128] arg=1
+[PY1] Py_out=[-128,  62, -63,-128,-128,-128] arg=1
+[PY2] Py_out=[-128,-128, 127,-128,-128,-128] arg=2
+[PY3] Py_out=[-128,-128,-128, 122,-127,-123] arg=3
+[PY4] Py_out=[-128,-128,-128, 118,-125,-121] arg=3
+[PY5] Py_out=[-128,-128,-128,  95,-118,-106] arg=3
+---
+
+[TEST-A] NORMAL input order (channels-last):
+[A-T0] NPU=[-125, -65, -65,-122, -82, -54] arg=5 Py=1 FAIL
+[A-T1] NPU=[-124, -72, -62,-122, -80, -52] arg=5 Py=1 FAIL
+[A-T2] NPU=[-122, -26,-102,-121, -53, -87] arg=1 Py=2 FAIL
+[A-T3] NPU=[-124,-102, -40,-123, -98, -25] arg=5 Py=3 FAIL
+[A-T4] NPU=[-123,-100, -33,-123,-100, -33] arg=2 Py=3 FAIL
+[A-T5] NPU=[-123, -97, -37,-122, -97, -37] arg=2 Py=3 FAIL
+[TEST-A] pass=0/6
+
+[TEST-B] TRANSPOSED input order (channels-first):
+[B-T0] NPU=[-108, -91, -78, -78, -70, -85] arg=4 Py=1 FAIL
+[B-T1] NPU=[ -94, -74, -42, -74,-106,-122] arg=2 Py=1 FAIL
+[B-T2] NPU=[ -99, -94, -83, -94, -66, -75] arg=4 Py=2 FAIL
+[B-T3] NPU=[ -90, -83, -83, -83, -90, -83] arg=1 Py=3 FAIL
+[B-T4] NPU=[ -83, -83, -90, -83, -83, -90] arg=0 Py=3 FAIL
+[B-T5] NPU=[ -86, -79, -79, -86, -92, -92] arg=1 Py=3 FAIL
+[TEST-B] pass=0/6
+
+[SUMMARY] TEST-A pass=0/6  TEST-B pass=0/6

@@ -1,0 +1,4 @@
+model,dataset,arch,board,n,infer_mean_us,infer_std_us,infer_min_us,infer_max_us,preproc_mean_us,preproc_std_us
+kws_dnn_direct_int8,SpeechCommandsV2,DNN,STM32H723ZG,20,885.43,1.72,882,887,35388.92,5.64
+kws_tcresnet_direct_int8,SpeechCommandsV2,TC-ResNet,STM32H723ZG,20,2729.57,4.36,2722,2742,35367.53,8.35
+kws_dscnn_direct_int8,SpeechCommandsV2,DS-CNN,STM32H723ZG,20,61193.28,14.24,61157,61213,35402.02,8.61

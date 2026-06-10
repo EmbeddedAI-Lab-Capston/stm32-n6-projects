@@ -1,0 +1,52 @@
+[LOGGER START 00:15:26]
+
+[KWS_DEPLOY_N6_NPU] wisdm_mlp_int8 | CPU=600MHz NPU=800MHz
+[BUILD] May 30 2026 00:15:20 | ACTIVE_MODEL=1 APP_MODE=1
+[STAI] runtime_init rc=0
+[STAI] network_init rc=0
+[STAI] n_in=1 n_out=1 in_bytes=600 out_bytes=6
+[STAI-default-in]  in_ptr=0x34270000 out_ptr=0x34270200 (NOT USED ??? hardcoded NPU_REAL_IN=0x34270210)
+[I2C-SCAN] I2C1(PH9/PC1) scanning 0x08..0x77...
+[I2C-SCAN] I2C1(PH9/PC1) total=0
+[I2C-SCAN] I2C2(PB10/PB11) scanning 0x08..0x77...
+[I2C-SCAN] I2C2(PB10/PB11) total=0
+[I2C-SCAN] MPU6050 not on either bus ??? IRL fallback aktif (sahte sample)
+
+=== APP_MODE_BENCHMARK  model=wisdm_mlp_int8 ===
+[CLK] CPU=600000000 NPU=800000000 HCLK=200000000
+[BENCH] warmup cy=783139
+[BENCH] i=0 cy=783280
+[BENCH] i=1 cy=783085
+[BENCH] i=2 cy=783278
+[BENCH] i=3 cy=783218
+[BENCH] i=4 cy=783206
+[BENCH] i=5 cy=783136
+[BENCH] i=6 cy=783246
+[BENCH] i=7 cy=783269
+[BENCH] i=8 cy=783303
+[BENCH] i=9 cy=783250
+[BENCH] i=10 cy=783191
+[BENCH] i=11 cy=783325
+[BENCH] i=12 cy=783233
+[BENCH] i=13 cy=783153
+[BENCH] i=14 cy=783226
+[BENCH] i=15 cy=783303
+[BENCH] i=16 cy=783333
+[BENCH] i=17 cy=783365
+[BENCH] i=18 cy=783304
+[BENCH] i=19 cy=783114
+[BENCH-SUMMARY] model=wisdm_mlp_int8 n=20 infer_mean_cy=783240 std=76 min=783085 max=783365 cpu_mhz=600 wall_ms=4060
+[BENCH-SUMMARY] preproc_per_sample_mean_cy=1 std=0
+CSV: KWS_Deploy_N6,Hareket/IMU,wisdm_mlp_int8,WISDM,MLP,STM32N657X0,20,1305,0,1305,1305,0,0,YES,PENDING,NPU init+cache overhead dominant for tiny WISDM model; ATONN class permutation bug check rapor
+[PRED] argmax=5 (Yazma   ) out=[-127,-63,-63,-125,-86,-48]
+[BENCH-DONE]
+
+=== APP_MODE_TEST  model=wisdm_mlp_int8 ===
+[T0] rc=0 NPU=[-127,-63,-63,-125,-86,-48] arg=5 (Yazma   )  Py_arg=1 (Kosma   )  FAIL  cy=783112
+[T1] rc=0 NPU=[-127,-73,-60,-126,-83,-43] arg=5 (Yazma   )  Py_arg=1 (Kosma   )  FAIL  cy=783239
+[T2] rc=0 NPU=[-126,-7,-110,-125,-49,-94] arg=1 (Kosma   )  Py_arg=2 (Merdiven)  FAIL  cy=783160
+[T3] rc=0 NPU=[-127,-111,-32,-126,-107,-9] arg=5 (Yazma   )  Py_arg=3 (Oturma  )  FAIL  cy=783213
+[T4] rc=0 NPU=[-126,-109,-21,-126,-109,-21] arg=2 (Merdiven)  Py_arg=3 (Oturma  )  FAIL  cy=783214
+[T5] rc=0 NPU=[-126,-105,-25,-126,-105,-25] arg=2 (Merdiven)  Py_arg=3 (Oturma  )  FAIL  cy=783208
+[ACC-SUMMARY] model=wisdm_mlp_int8 pass=0/6
+[NOT] ATONN class permutation bug olabilir (STM32N6_ATONN_CLASS_PERMUTATION_BUG.md). Magnitude do??ru, slot pozisyonu yanl???? olabilir.

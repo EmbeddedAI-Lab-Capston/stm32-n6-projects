@@ -1,0 +1,5 @@
+model,dataset,arch,board,n,infer_mean_us,infer_std_us,infer_min_us,infer_max_us,preproc_mean_us,preproc_std_us
+anomaly_cnn_int8,IoTTelemetry,CNN,STM32H723ZG,20,134.00,3.91,133,151,0.00,0.00
+anomaly_mlp_int8,IoTTelemetry,MLP,STM32H723ZG,20,20.00,1.34,20,26,0.00,0.00
+weather_cnn_int8,WeatherType,CNN,STM32H723ZG,20,481.00,5.67,480,506,0.00,0.00
+weather_mlp_int8,WeatherType,MLP,STM32H723ZG,20,54.00,3.14,54,68,0.00,0.00

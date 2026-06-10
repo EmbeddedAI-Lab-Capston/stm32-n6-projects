@@ -1,0 +1,307 @@
+digraph G {
+graph [ fontsize=11 ];
+node [ fontsize=11 ];
+edge [ fontsize=10 ];
+rankdir=BU
+ranksep=1.5
+nodesep=1
+splines=spline
+compound=true
+Graphinfo [ label="" shape=plaintext, style=rounded, color=black, fontname="Arial-Bold" ];
+subgraph cluster_1 { label="epoch 1"; fontsize=14; 
+subgraph cluster_1_nodes { label="nodes "; peripheries=0;
+Reshape_7 ;  }
+
+subgraph cluster_dma_1_in { label=""; peripheries=0;
+dummy_1[ style=invis ];  };
+ }
+subgraph cluster_2 { label="epoch 2"; fontsize=14; 
+subgraph cluster_2_nodes { label="nodes "; peripheries=0;
+Conv2D_8 ; Conv2D_8_off_bias_18 ; Mul_12 ;  }
+
+subgraph cluster_dma_2_in { label="dma inputs "; peripheries=0;
+dma_9i2 ; dma_5i2 ;  };
+
+subgraph cluster_dma_2_out { label="dma outputs "; peripheries=0;
+dma_8i2 ; dma_1i2 ;  }
+ }
+Reshape_7:s -> dma_9i2:n [ltail="cluster_1" lhead=cluster_2 strength=1000 penwidth=5];
+subgraph cluster_3 { label="epoch 3"; fontsize=14; 
+subgraph cluster_3_nodes { label="nodes "; peripheries=0;
+Mul_12_mul_sub1_ ; Mul_12_mul_sub2_ ;  }
+
+subgraph cluster_dma_3_in { label="dma inputs "; peripheries=0;
+dma_0i3 ; dma_7i3 ;  };
+
+subgraph cluster_dma_3_out { label="dma outputs "; peripheries=0;
+dma_3i3 ;  }
+ }
+dma_1i2:s -> dma_0i3:n [ltail="cluster_2" lhead=cluster_3 strength=1000 penwidth=5];
+subgraph cluster_4 { label="epoch 4"; fontsize=14; 
+subgraph cluster_4_nodes { label="nodes "; peripheries=0;
+Add_15 ;  }
+
+subgraph cluster_dma_4_in { label="dma inputs "; peripheries=0;
+dma_6i4 ;  };
+
+subgraph cluster_dma_4_out { label="dma outputs "; peripheries=0;
+dma_0i4 ;  }
+ }
+dma_3i3:s -> dma_6i4:n [ltail="cluster_3" lhead=cluster_4 strength=1000 penwidth=5];
+subgraph cluster_5 { label="epoch 5"; fontsize=14; 
+subgraph cluster_5_nodes { label="nodes "; peripheries=0;
+Conv2D_21 ; Conv2D_21_off_bias_27 ; Mul_25 ; Mul_25_mul_sub1_ ; Mul_25_mul_sub2_ ;  }
+
+subgraph cluster_dma_5_in { label="dma inputs "; peripheries=0;
+dma_0i5 ; dma_1i5 ;  };
+
+subgraph cluster_dma_5_out { label="dma outputs "; peripheries=0;
+dma_9i5 ;  }
+ }
+dma_0i4:s -> dma_0i5:n [ltail="cluster_4" lhead=cluster_5 strength=1000 penwidth=5];
+subgraph cluster_6 { label="epoch 6"; fontsize=14; 
+subgraph cluster_6_nodes { label="nodes "; peripheries=0;
+Add_28 ;  }
+
+subgraph cluster_dma_6_in { label="dma inputs "; peripheries=0;
+dma_1i6 ;  };
+
+subgraph cluster_dma_6_out { label="dma outputs "; peripheries=0;
+dma_7i6 ;  }
+ }
+dma_9i5:s -> dma_1i6:n [ltail="cluster_5" lhead=cluster_6 strength=1000 penwidth=5];
+subgraph cluster_7 { label="epoch 7"; fontsize=14; 
+subgraph cluster_7_nodes { label="nodes "; peripheries=0;
+Reshape_32 ;  }
+
+subgraph cluster_dma_7_in { label="dma inputs "; peripheries=0;
+dma_4i7 ;  };
+
+subgraph cluster_dma_7_out { label="dma outputs "; peripheries=0;
+dma_9i7 ;  }
+ }
+dma_7i6:s -> dma_4i7:n [ltail="cluster_6" lhead=cluster_7 strength=1000 penwidth=5];
+subgraph cluster_8 { label="epoch 8"; fontsize=14; 
+subgraph cluster_8_nodes { label="nodes "; peripheries=0;
+AveragePool_33 ; RequantizeLinear_inserted_id168 ;  }
+
+subgraph cluster_dma_8_in { label="dma inputs "; peripheries=0;
+dma_6i8 ;  };
+
+subgraph cluster_dma_8_out { label="dma outputs "; peripheries=0;
+dma_1i8 ;  }
+ }
+dma_9i7:s -> dma_6i8:n [ltail="cluster_7" lhead=cluster_8 strength=1000 penwidth=5];
+subgraph cluster_9 { label="epoch 9"; fontsize=14; 
+subgraph cluster_9_nodes { label="nodes "; peripheries=0;
+Gemm_36_conv_4 ; Gemm_36_conv_4_off_bias_36 ; Gemm_40_conv_10_suboff_39 ;  }
+
+subgraph cluster_dma_9_in { label="dma inputs "; peripheries=0;
+dma_6i9 ; dma_3i9 ;  };
+
+subgraph cluster_dma_9_out { label="dma outputs "; peripheries=0;
+dma_9i9 ;  }
+ }
+dma_1i8:s -> dma_6i9:n [ltail="cluster_8" lhead=cluster_9 strength=1000 penwidth=5];
+subgraph cluster_10 { label="epoch 10"; fontsize=14; 
+subgraph cluster_10_nodes { label="nodes "; peripheries=0;
+Gemm_40_conv_10 ; Gemm_40_conv_10_off_bias_45 ; Gemm_40_squeeze_y_11 ;  }
+
+subgraph cluster_dma_10_in { label="dma inputs "; peripheries=0;
+dma_7i10 ; dma_1i10 ;  };
+
+subgraph cluster_dma_10_out { label="dma outputs "; peripheries=0;
+dma_9i10 ;  }
+ }
+dma_9i9:s -> dma_7i10:n [ltail="cluster_9" lhead=cluster_10 strength=1000 penwidth=5];
+subgraph cluster_11 { label="epoch 11"; fontsize=14; 
+subgraph cluster_11_nodes { label="nodes "; peripheries=0;
+Softmax_43 ;  }
+
+subgraph cluster_dma_11_in { label=""; peripheries=0;
+dummy_11[ style=invis ];  };
+ }
+dma_9i10:s -> dummy_11:n [ltail="cluster_10" lhead=cluster_11 strength=1000 penwidth=5];
+subgraph cluster_12 { label="epoch 12"; fontsize=14; 
+subgraph cluster_12_nodes { label="nodes "; peripheries=0;
+__NN__RETURN__ ;  }
+
+subgraph cluster_dma_12_in { label=""; peripheries=0;
+dummy_12[ style=invis ];  };
+ }
+Softmax_43:s -> dummy_12:n [ltail="cluster_11" lhead=cluster_12 strength=1000 penwidth=5];
+Mul_25_param1_bc_32_178 [ label="{ { <i0> 0} |  [178]\lMul_25_param1_bc_32_178\l -8243256 15475591 -15020069 1921964 ... | { <o0> 0} }", shape=record, fillcolor="aliceblue", style="rounded,filled"  ] ;
+Gemm_40_conv_10_off_bias_45_A_16_182 [ label="{ { <i0> 0} |  [182]\lGemm_40_conv_10_off_bias_45_A_16_182\l 11494 14545 21719 15192 | { <o0> 0} }", shape=record, fillcolor="aliceblue", style="rounded,filled"  ] ;
+Conv2D_21_off_bias_27_A_16_176 [ label="{ { <i0> 0} |  [176]\lConv2D_21_off_bias_27_A_16_176\l 10979 10041 11164 9390 ... | { <o0> 0} }", shape=record, fillcolor="aliceblue", style="rounded,filled"  ] ;
+Gemm_40_weights_transposed_9 [ label="{ { <i0> 0} |  [114]\lGemm_40_weights_transposed_9\l(bytes=256 , 0.97% of total)\l\l 0.103196 -0.0451482 -0.0870716 0.212842 ... | { <o0> 0} }", shape=record, fillcolor="aliceblue", style="rounded,filled"  ] ;
+Gemm_40_conv_10_zero_off_41 [ label="{ { <i0> 0} |  [110]\lGemm_40_conv_10_zero_off_41\l(bytes=1 , 0.0038% of total)\l\l 0 | { <o0> 0} }", shape=record, fillcolor="aliceblue", style="rounded,filled"  ] ;
+Gemm_40_conv_10_off_bias_47 [ label="{ { <i0> 0} |  [122]\lGemm_40_conv_10_off_bias_47\l(bytes=16 , 0.061% of total)\l\l 26547951 24222187 21940595 26859747 | { <o0> 0} }", shape=record, fillcolor="aliceblue", style="rounded,filled"  ] ;
+Mul_25_param1 [ label="{ { <i0> 0} |  [58]\lMul_25_param1\l(bytes=128 , 0.49% of total)\l\l 0.654122 1.41726 0.436081 0.981183 ... | { <o0> 0} }", shape=record, fillcolor="aliceblue", style="rounded,filled"  ] ;
+Mul_12_param1 [ label="{ { <i0> 0} |  [32]\lMul_12_param1\l(bytes=64 , 0.24% of total)\l\l 8.6904 11.9787 21.4911 5.98933 ... | { <o0> 0} }", shape=record, fillcolor="aliceblue", style="rounded,filled"  ] ;
+Gemm_40_squeeze_y_11_184_atonn_internal_scale [ label="{ { <i0> 0} |  [184]\lGemm_40_squeeze_y_11_184_atonn_internal_scale\l 0.0698777 | { <o0> 0} }", shape=record, fillcolor="aliceblue", style="rounded,filled"  ] ;
+Add_28_param1 [ label="{ { <i0> 0} |  [62]\lAdd_28_param1\l(bytes=512 , 1.9% of total)\l\l -67245 -57441 -48862 -84401 ... | { <o0> 0} }", shape=record, fillcolor="aliceblue", style="rounded,filled"  ] ;
+Add_15_param1 [ label="{ { <i0> 0} |  [36]\lAdd_15_param1\l(bytes=256 , 0.97% of total)\l\l -136344 1485 56393 -202458 ... | { <o0> 0} }", shape=record, fillcolor="aliceblue", style="rounded,filled"  ] ;
+RequantizeLinear_inserted_id168_170_requantize_zero [ label="{ { <i0> 0} |  [170]\lRequantizeLinear_inserted_id168_170_requantize_zero\l 0 | { <o0> 0} }", shape=record, fillcolor="aliceblue", style="rounded,filled"  ] ;
+Gemm_40_squeeze_y_11_184_atonn_internal_offset [ label="{ { <i0> 0} |  [186]\lGemm_40_squeeze_y_11_184_atonn_internal_offset\l 12 | { <o0> 0} }", shape=record, fillcolor="aliceblue", style="rounded,filled"  ] ;
+Conv2D_8_off_bias_20 [ label="{ { <i0> 0} |  [26]\lConv2D_8_off_bias_20\l(bytes=256 , 0.97% of total)\l\l -1071175154 -1075321251 -1080955367 -1064803298 ... | { <o0> 0} }", shape=record, fillcolor="aliceblue", style="rounded,filled"  ] ;
+Gemm_36_conv_4_off_bias_38 [ label="{ { <i0> 0} |  [94]\lGemm_36_conv_4_off_bias_38\l(bytes=256 , 0.97% of total)\l\l -8598673 -8713370 -8760147 -8749059 ... | { <o0> 0} }", shape=record, fillcolor="aliceblue", style="rounded,filled"  ] ;
+Gemm_36_conv_4_off_bias_36_A_16_180 [ label="{ { <i0> 0} |  [180]\lGemm_36_conv_4_off_bias_36_A_16_180\l 11129 9945 10153 9032 ... | { <o0> 0} }", shape=record, fillcolor="aliceblue", style="rounded,filled"  ] ;
+Conv2D_8_weights [ label="{ { <i0> 0} |  [18]\lConv2D_8_weights\l(bytes=128 , 0.49% of total)\l\l 0.110331 0.186827 -0.0493325 -0.130525 ... | { <o0> 0} }", shape=record, fillcolor="aliceblue", style="rounded,filled"  ] ;
+Input_4_out_0 [ label="{ { <i0> 0} |  [0]\lInput_4_out_0 | { <o0> 0} }", shape=record, fillcolor="aliceblue", style="rounded,filled"  ] ;
+Mul_12_param1_bc_32_174 [ label="{ { <i0> 0} |  [174]\lMul_12_param1_bc_32_174\l 243511950 346661655 645059015 158781835 ... | { <o0> 0} }", shape=record, fillcolor="aliceblue", style="rounded,filled"  ] ;
+Conv2D_21_weights [ label="{ { <i0> 0} |  [44]\lConv2D_21_weights\l(bytes=16384 , 62% of total)\l\l -0.0278358 0.0445372 0.0760844 -0.0315472 ... | { <o0> 0} }", shape=record, fillcolor="aliceblue", style="rounded,filled"  ] ;
+Conv2D_21_off_bias_29 [ label="{ { <i0> 0} |  [52]\lConv2D_21_off_bias_29\l(bytes=512 , 1.9% of total)\l\l -33765782 -33883919 -33442794 -33765697 ... | { <o0> 0} }", shape=record, fillcolor="aliceblue", style="rounded,filled"  ] ;
+Softmax_43_188_atonn_internal_scale [ label="{ { <i0> 0} |  [188]\lSoftmax_43_188_atonn_internal_scale\l 0.00390625 | { <o0> 0} }", shape=record, fillcolor="aliceblue", style="rounded,filled"  ] ;
+Softmax_43_188_atonn_internal_offset [ label="{ { <i0> 0} |  [190]\lSoftmax_43_188_atonn_internal_offset\l -128 | { <o0> 0} }", shape=record, fillcolor="aliceblue", style="rounded,filled"  ] ;
+Conv2D_8_off_bias_18_A_16_172 [ label="{ { <i0> 0} |  [172]\lConv2D_8_off_bias_18_A_16_172\l 16998 11875 6278 19732 ... | { <o0> 0} }", shape=record, fillcolor="aliceblue", style="rounded,filled"  ] ;
+Gemm_36_weights_transposed_3 [ label="{ { <i0> 0} |  [86]\lGemm_36_weights_transposed_3\l(bytes=8192 , 31% of total)\l\l 0.00214898 0.0365326 -0.0644693 0.0408306 ... | { <o0> 0} }", shape=record, fillcolor="aliceblue", style="rounded,filled"  ] ;
+Reshape_7 [ label="{ { < i0>  0 M } | id=[12] tid=[25]\lReshape_7\lkind=Reshape\lsched epoch=1.\lhw unit=NULL_UNIT\l | { < o0>  0 M } }", shape=record, fillcolor="aquamarine", style="rounded,filled"  ] ;
+dma_5i2 [ label="Dma in\nepoch=2.\nmem=1-> sw=1
+ axi port=1\nSTREAM_ENG_V2 5", shape=ellipse, width=0.1, fillcolor="burlywood1", style="rounded,filled"  ]
+dma_9i2 [ label="Dma in\nepoch=2.\nmem=1-> sw=1
+ axi port=1\nSTREAM_ENG_V2 9", shape=ellipse, width=0.1, fillcolor="burlywood1", style="rounded,filled"  ]
+Conv2D_8 [ label="{ { < i0>  0 M (no clone)  | < i1>  1 M } | id=[20] tid=[26]\lConv2D_8\lkind=Conv\lNUM_OPS = 768 OPS( 0.58% of total )\llatency = 192 cycles\lOPS/cycle = 4\lsched epoch=2.\lsched unit= CONV_ACC_V2 0\lconv mode=K outer, F inner\lchoked ports=( out )\lshifts: f=0 a=1 o=1\lsimd mode:16x8\lunit max power % 37\ldilations is 1 1\lgroup i 1\lkernel_shape is 1 2\lpads is 0 0 0 1\lstrides is 1 1\lConv_fsub f -26\lpad_constant_value f 0\l | { < o0>  0 S } }", shape=record, fillcolor="burlywood1", style="rounded,filled"  ] ;
+dma_8i2 [ label="Dma out\nepoch=2.\nsw=8-> mem=8
+ axi port=1\nSTREAM_ENG_V2 8", shape=ellipse, width=0.1, fillcolor="burlywood1", style="rounded,filled"  ]
+Conv2D_8_off_bias_18:o0:s->dma_8i2:n [ label="edge id=[254]\ltid=476 461\lbatch: 8(in) 8(out,L) 8(mem,L) \l1x64x1x3\lbits=8\lin: (S8)\lscale=(0.0438143, )\loffset=(0, )\lout: (S8)\lscale=(0.0438143, )\loffset=(-128, )\l\lConv2D_8_off_bias_out_19 FLOAT( 1 64 1 3 )\lConv2D_8_off_bias_out_19 live(2, 3, id=27) edge bs=192\l context[0](1,0)\lout bw=192 B\l" ]; 
+Conv2D_8_off_bias_18 [ label="{ { < i0>  0 S  | < i1>  1 P  | < i2>  2 P } | id=[28] tid=[27]\lConv2D_8_off_bias_18\lkind=Add\lNUM_OPS = 192 OPS\llatency = 192 cycles\lOPS/cycle = 1\lsched epoch=2.\lsched unit= ARITH_ACC_V2 0\lA=0 B=0 C=0 B C combined= 0\lshifts: x=0 y=0 AX_RS=0 BY_RS=0 C_LS=0 o=23\lunit max power % 100\l | { < o0>  0 M } }", shape=record, fillcolor="burlywood1", style="rounded,filled"  ] ;
+dma_1i2 [ label="Dma out\nepoch=2.\nsw=8-> mem=8
+ axi port=0\nSTREAM_ENG_V2 1", shape=ellipse, width=0.1, fillcolor="burlywood1", style="rounded,filled"  ]
+Mul_12:o0:s->dma_1i2:n [ label="edge id=[258]\ltid=464 475\lbatch: 8(in) 8(out,L) 8(mem) \l1x64x1x3\lbits=16\lin: (S16)\lscale=(0.00514545, )\loffset=(-16384, )\lout: (S16)\lscale=(0.00514545, )\loffset=(0, )\l\lMul_12_out_0 FLOAT( 1 64 1 3 )\lMul_12_out_0 live(2, 3, id=28)\lpool=2[16, 400]=384 B\lnpuRAM4 edge bs=384\l context[0](1,0)\lout bw=384 B\l" ]; 
+Mul_12 [ label="{ { < i0>  0 S  | < i1>  1 P } | id=[34] tid=[28]\lMul_12\lkind=Mul\lNUM_OPS = 192 OPS\llatency = 192 cycles\lOPS/cycle = 1\lsched epoch=2.\lsched unit= ARITH_ACC_V2 1\lA=1 B=0 C=0\lshifts: x=0 y=0 AX_RS=0 BY_RS=0 C_LS=0 o=0\lunit max power % 100\l | { < o0>  0 M } }", shape=record, fillcolor="burlywood1", style="rounded,filled"  ] ;
+dma_7i3 [ label="Dma in\nepoch=3.\nmem=8-> sw=8
+ axi port=1\nSTREAM_ENG_V2 7", shape=ellipse, width=0.1, fillcolor="cadetblue1", style="rounded,filled"  ]
+dma_0i3 [ label="Dma in\nepoch=3.\nmem=8-> sw=8
+ axi port=0\nSTREAM_ENG_V2 0", shape=ellipse, width=0.1, fillcolor="cadetblue1", style="rounded,filled"  ]
+Mul_12_mul_sub1_ [ label="{ { < i0>  0 M  | < i1>  1 M } | id=[144] tid=[29]\lMul_12_mul_sub1_\lkind=Add\llatency = 192 cycles\lsched epoch=3.\lsched unit= ARITH_ACC_V2 2\lA=16384 B=16384 C=0\lshifts: x=0 y=0 AX_RS=7 BY_RS=0 C_LS=0 o=7\lunit max power % 35\l | { < o0>  0 S } }", shape=record, fillcolor="cadetblue1", style="rounded,filled"  ] ;
+dma_3i3 [ label="Dma out\nepoch=3.\nsw=8-> mem=8
+ axi port=0\nSTREAM_ENG_V2 3", shape=ellipse, width=0.1, fillcolor="cadetblue1", style="rounded,filled"  ]
+Mul_12_mul_sub2_:o0:s->dma_3i3:n [ label="edge id=[180]\ltid=494 495\lbatch: 8(in) 8(out,L) 8(mem) \l1x64x1x3\lbits=8\lin=out: (S8)\lscale=(0.0468666, )\loffset=(-111, )\lMul_12_out_0 FLOAT( 1 64 1 3 )\lMul_12_out_0_cp_in_15_cp_in_16_cp_in_17 live(3, 4, id=30)\lpool=2[592, 784]=192 B\lnpuRAM4 edge bs=192\l context[0](1,0)\lout bw=192 B\l" ]; 
+Mul_12_mul_sub2_ [ label="{ { < i0>  0 S  | < i1>  1 P } | id=[150] tid=[30]\lMul_12_mul_sub2_\lkind=Add\llatency = 192 cycles\lsched epoch=3.\lsched unit= ARITH_ACC_V2 3\lA=28781 B=0 C=0 B C combined= 0\lshifts: x=0 y=0 AX_RS=0 BY_RS=0 C_LS=0 o=18\lunit max power % 100\l | { < o0>  0 M } }", shape=record, fillcolor="cadetblue1", style="rounded,filled"  ] ;
+dma_0i4 [ label="Dma out\nepoch=4.\nsw=8-> mem=64
+ axi port=0\nSTREAM_ENG_V2 0", shape=ellipse, width=0.1, fillcolor="chartreuse", style="rounded,filled"  ]
+Add_15:o0:s->dma_0i4:n [ label="edge id=[186]\ltid=500 501\lbatch: 16(in,L) 8(out,L) 0(mem,L) \l1x64x1x3\lbits=8\lin=out: (S8)\lscale=(0.0455933, )\loffset=(-111, )\lAdd_15_out_0 FLOAT( 1 64 1 3 )\lAdd_15_out_0 live(4, 5, id=31)\lpool=2[384, 576]=192 B\lnpuRAM4 edge bs=192\l context[0](1,0)\lout bw=192 B\l" ]; 
+dma_6i4 [ label="Dma in\nepoch=4.\nmem=8-> sw=8
+ axi port=1\nSTREAM_ENG_V2 6", shape=ellipse, width=0.1, fillcolor="chartreuse", style="rounded,filled"  ]
+Add_15 [ label="{ { < i0>  0 M  | < i1>  1 P } | id=[38] tid=[31]\lAdd_15\lkind=Add\lNUM_OPS = 192 OPS\llatency = 192 cycles\lOPS/cycle = 1\lsched epoch=4.\lsched unit= ARITH_ACC_V2 0\lA=16842 B=0 C=0 B C combined= 0\lshifts: x=0 y=0 AX_RS=0 BY_RS=0 C_LS=0 o=14\lunit max power % 100\l | { < o0>  0 M } }", shape=record, fillcolor="chartreuse", style="rounded,filled"  ] ;
+dma_1i5 [ label="Dma in\nepoch=5.\nmem=64-> sw=16
+ axi port=0\nSTREAM_ENG_V2 1", shape=ellipse, width=0.1, fillcolor="chocolate1", style="rounded,filled"  ]
+dma_0i5 [ label="Dma in\nepoch=5.\nmem=16-> sw=16
+ axi port=0\nSTREAM_ENG_V2 0", shape=ellipse, width=0.1, fillcolor="chocolate1", style="rounded,filled"  ]
+Conv2D_21 [ label="{ { < i0>  0 M (no clone)  | < i1>  1 M  | < i2>  2 S } | id=[46] tid=[32]\lConv2D_21\lkind=Conv\lNUM_OPS = 98.30 KOPS( 74% of total )\llatency = 16.38 Kcycles\lOPS/cycle = 6\lsched epoch=5.\lsched unit= CONV_ACC_V2 1\lconv mode=K outer, F inner\lchoked ports=( weights  )\lshifts: f=0 a=5 o=5\lsimd mode:16x8\lunit max power % 39\ldilations is 1 1\lgroup i 1\lkernel_shape is 1 2\lpads is 0 0 0 1\lstrides is 1 1\lConv_fsub f -111\lpad_constant_value f 0\l | { < o0>  0 S } }", shape=record, fillcolor="chocolate1", style="rounded,filled"  ] ;
+Conv2D_21_off_bias_27 [ label="{ { < i0>  0 S  | < i1>  1 P  | < i2>  2 P } | id=[54] tid=[33]\lConv2D_21_off_bias_27\lkind=Add\lNUM_OPS = 384 OPS\llatency = 384 cycles\lOPS/cycle = 1\lsched epoch=5.\lsched unit= ARITH_ACC_V2 1\lA=0 B=0 C=0 B C combined= 0\lshifts: x=0 y=0 AX_RS=0 BY_RS=0 C_LS=0 o=18\lunit max power % 100\l | { < o0>  0 S } }", shape=record, fillcolor="chocolate1", style="rounded,filled"  ] ;
+Mul_25 [ label="{ { < i0>  0 S  | < i1>  1 P } | id=[60] tid=[34]\lMul_25\lkind=Mul\lNUM_OPS = 384 OPS\llatency = 384 cycles\lOPS/cycle = 1\lsched epoch=5.\lsched unit= ARITH_ACC_V2 2\lA=1 B=0 C=0\lshifts: x=0 y=0 AX_RS=0 BY_RS=0 C_LS=0 o=0\lunit max power % 100\l | { < o0>  0 S } }", shape=record, fillcolor="chocolate1", style="rounded,filled"  ] ;
+Mul_25_mul_sub1_ [ label="{ { < i0>  0 S  | < i1>  1 S } | id=[158] tid=[35]\lMul_25_mul_sub1_\lkind=Add\llatency = 384 cycles\lsched epoch=5.\lsched unit= ARITH_ACC_V2 3\lA=16384 B=16384 C=0\lshifts: x=0 y=0 AX_RS=7 BY_RS=0 C_LS=0 o=7\lunit max power % 35\l | { < o0>  0 S } }", shape=record, fillcolor="chocolate1", style="rounded,filled"  ] ;
+dma_9i5 [ label="Dma out\nepoch=5.\nsw=8-> mem=8
+ axi port=1\nSTREAM_ENG_V2 9", shape=ellipse, width=0.1, fillcolor="chocolate1", style="rounded,filled"  ]
+Mul_25_mul_sub2_:o0:s->dma_9i5:n [ label="edge id=[218]\ltid=538 539\lbatch: 8(in) 8(out,L) 8(mem) \l1x128x1x3\lbits=8\lin=out: (S8)\lscale=(0.06979, )\loffset=(-109, )\lMul_25_out_0 FLOAT( 1 128 1 3 )\lMul_25_out_0_cp_in_18_cp_in_19_cp_in_20 live(5, 6, id=35)\lpool=2[0, 384]=384 B\lnpuRAM4 edge bs=384\l context[0](1,0)\lout bw=384 B\l" ]; 
+Mul_25_mul_sub2_ [ label="{ { < i0>  0 S  | < i1>  1 P } | id=[164] tid=[36]\lMul_25_mul_sub2_\lkind=Add\llatency = 384 cycles\lsched epoch=5.\lsched unit= ARITH_ACC_V2 0\lA=26472 B=0 C=0 B C combined= 0\lshifts: x=0 y=0 AX_RS=0 BY_RS=0 C_LS=0 o=18\lunit max power % 100\l | { < o0>  0 M } }", shape=record, fillcolor="chocolate1", style="rounded,filled"  ] ;
+dma_7i6 [ label="Dma out\nepoch=6.\nsw=8-> mem=128
+ axi port=1\nSTREAM_ENG_V2 7", shape=ellipse, width=0.1, fillcolor="cyan", style="rounded,filled"  ]
+Add_28:o0:s->dma_7i6:n [ label="edge id=[64]\ltid=217 218\lbatch: 1(in,L) 8(out,L) 0(mem,L) \l1x128x1x3\lbits=8\lin=out: (S8)\lscale=(0.0687926, )\loffset=(-109, )\lAdd_28_out_0 FLOAT( 1 128 1 3 )\lAdd_28_out_0 live(6, 7, id=36)\lpool=2[384, 768]=384 B\lnpuRAM4 edge bs=384\l context[0](1,0)\lout bw=384 B\l" ]; 
+dma_1i6 [ label="Dma in\nepoch=6.\nmem=8-> sw=8
+ axi port=0\nSTREAM_ENG_V2 1", shape=ellipse, width=0.1, fillcolor="cyan", style="rounded,filled"  ]
+Add_28 [ label="{ { < i0>  0 M  | < i1>  1 P } | id=[64] tid=[37]\lAdd_28\lkind=Add\lNUM_OPS = 384 OPS\llatency = 384 cycles\lOPS/cycle = 1\lsched epoch=6.\lsched unit= ARITH_ACC_V2 0\lA=16622 B=0 C=0 B C combined= 0\lshifts: x=0 y=0 AX_RS=0 BY_RS=0 C_LS=0 o=14\lunit max power % 100\l | { < o0>  0 M } }", shape=record, fillcolor="cyan", style="rounded,filled"  ] ;
+dma_9i7 [ label="Dma out\nepoch=7.\nsw=1-> mem=128
+ axi port=1\nSTREAM_ENG_V2 9", shape=ellipse, width=0.1, fillcolor="darkolivegreen1", style="rounded,filled"  ]
+Reshape_32:o0:s->dma_9i7:n [ label="edge id=[68]\ltid=227 228\lbatch: 1(in) 1(out,L) \l1x128x3x1\lbits=8\lin=out: (S8)\lscale=(0.0687926, )\loffset=(-109, )\lReshape_32_out_0 FLOAT( 1 128 3 1 )\lReshape_32_out_0 live(7, 8, id=37)\lpool=2[0, 384]=384 B\lnpuRAM4 edge bs=384\l context[0](1,0)\lout bw=384 B\l" ]; 
+dma_4i7 [ label="Dma in\nepoch=7.\nmem=128-> sw=1
+ axi port=0\nSTREAM_ENG_V2 4", shape=ellipse, width=0.1, fillcolor="darkolivegreen1", style="rounded,filled"  ]
+Reshape_32 [ label="{ { < i0>  0 M } | id=[68] tid=[38]\lReshape_32\lkind=Reshape\lsched epoch=7.\lsched unit= NULL_UNIT 0\l | { < o0>  0 M } }", shape=record, fillcolor="darkolivegreen1", style="rounded,filled"  ] ;
+dma_6i8 [ label="Dma in\nepoch=8.\nmem=128-> sw=1
+ axi port=1\nSTREAM_ENG_V2 6", shape=ellipse, width=0.1, fillcolor="deepskyblue1", style="rounded,filled"  ]
+AveragePool_33 [ label="{ { < i0>  0 M } | id=[70] tid=[39]\lAveragePool_33\lkind=AveragePool\llatency = 384 cycles\lsched epoch=8.\lsched unit= POOL_ACC_V2 0\lunit max power % 100\lkernel_shape is 3 1\lpads is 0 0 0 0\lstrides is 3 1\l | { < o0>  0 S } }", shape=record, fillcolor="deepskyblue1", style="rounded,filled"  ] ;
+dma_1i8 [ label="Dma out\nepoch=8.\nsw=1-> mem=1
+ axi port=0\nSTREAM_ENG_V2 1", shape=ellipse, width=0.1, fillcolor="deepskyblue1", style="rounded,filled"  ]
+RequantizeLinear_inserted_id168:o0:s->dma_1i8:n [ label="edge id=[230]\ltid=557 558\lbatch: 16(in,L) 1(out,L) 0(mem,L) \l1x128x1x1\lbits=8\lin=out: (S8)\lscale=(0.0366584, )\loffset=(-92, )\lAveragePool_33_out_0 FLOAT( 1 128 1 1 )\lAveragePool_33_out_0_cp_in_21 live(8, 9, id=39)\lpool=2[384, 512]=128 B\lnpuRAM4 edge bs=128\l context[0](1,0)\lout bw=128 B\l" ]; 
+RequantizeLinear_inserted_id168 [ label="{ { < i0>  0 S  | < i1>  1 P } | id=[168] tid=[40]\lRequantizeLinear_inserted_id168\lkind=Add\llatency = 128 cycles\lsched epoch=8.\lsched unit= ARITH_ACC_V2 1\lA=30746 B=28 C=8978 B C combined= 1843986\lshifts: x=0 y=0 AX_RS=8 BY_RS=0 C_LS=0 o=14\lunit max power % 35\l | { < o0>  0 M } }", shape=record, fillcolor="deepskyblue1", style="rounded,filled"  ] ;
+dma_3i9 [ label="Dma in\nepoch=9.\nmem=16-> sw=16
+ axi port=0\nSTREAM_ENG_V2 3", shape=ellipse, width=0.1, fillcolor="gold", style="rounded,filled"  ]
+dma_6i9 [ label="Dma in\nepoch=9.\nmem=16-> sw=16
+ axi port=1\nSTREAM_ENG_V2 6", shape=ellipse, width=0.1, fillcolor="gold", style="rounded,filled"  ]
+Gemm_36_conv_4 [ label="{ { < i0>  0 M (no clone)  | < i1>  1 M  | < i2>  2 S } | id=[88] tid=[41]\lGemm_36_conv_4\lkind=Conv\lNUM_OPS = 16.38 KOPS( 12% of total )\llatency = 8.19 Kcycles\lOPS/cycle = 2\lsched epoch=9.\lsched unit= CONV_ACC_V2 2\lconv mode=K outer, F inner\lchoked ports=( weights  )\lshifts: f=0 a=5 o=5\lsimd mode:16x8\lunit max power % 35\lkernel_shape is 1 1\lgroup i 1\lstrides is 1 1\lpads is 0 0 0 0\ldilations is 1 1\lConv_fsub f -92\lpad_constant_value f 0\l | { < o0>  0 S } }", shape=record, fillcolor="gold", style="rounded,filled"  ] ;
+Gemm_36_conv_4_off_bias_36 [ label="{ { < i0>  0 S  | < i1>  1 P  | < i2>  2 P } | id=[96] tid=[42]\lGemm_36_conv_4_off_bias_36\lkind=Add\lNUM_OPS = 64 OPS\llatency = 64 cycles\lOPS/cycle = 1\lsched epoch=9.\lsched unit= ARITH_ACC_V2 2\lA=0 B=0 C=0 B C combined= 0\lshifts: x=0 y=0 AX_RS=0 BY_RS=0 C_LS=0 o=16\lunit max power % 100\l | { < o0>  0 S } }", shape=record, fillcolor="gold", style="rounded,filled"  ] ;
+dma_9i9 [ label="Dma out\nepoch=9.\nsw=16-> mem=16
+ axi port=1\nSTREAM_ENG_V2 9", shape=ellipse, width=0.1, fillcolor="gold", style="rounded,filled"  ]
+Gemm_40_conv_10_suboff_39:o0:s->dma_9i9:n [ label="edge id=[112]\ltid=371 372\lbatch: 64(in,L) 16(out,L) 0(mem,L) \l1x64x1x1\lbits=8\lin=out: (U8)\lscale=(0.0148446, )\loffset=(0, )\lGemm_40_conv_10_zero_off_out_40 FLOAT( 1 64 1 1 )\lGemm_40_conv_10_zero_off_out_40 live(9, 10, id=42)\lpool=2[0, 64]=64 B\lnpuRAM4 edge bs=64\l context[0](1,0)\lout bw=64 B\l" ]; 
+Gemm_40_conv_10_suboff_39 [ label="{ { < i0>  0 S  | < i1>  1 P } | id=[112] tid=[43]\lGemm_40_conv_10_suboff_39\lkind=Sub\lNUM_OPS = 64 OPS\llatency = 64 cycles\lOPS/cycle = 1\lsched epoch=9.\lsched unit= ARITH_ACC_V2 3\lA=16384 B=32 C=0 B C combined= 2097152\lshifts: x=0 y=0 AX_RS=0 BY_RS=0 C_LS=0 o=14\lunit max power % 35\l | { < o0>  0 M } }", shape=record, fillcolor="gold", style="rounded,filled"  ] ;
+dma_1i10 [ label="Dma in\nepoch=10.\nmem=64-> sw=64
+ axi port=0\nSTREAM_ENG_V2 1", shape=ellipse, width=0.1, fillcolor="green", style="rounded,filled"  ]
+dma_7i10 [ label="Dma in\nepoch=10.\nmem=64-> sw=64
+ axi port=1\nSTREAM_ENG_V2 7", shape=ellipse, width=0.1, fillcolor="green", style="rounded,filled"  ]
+Gemm_40_conv_10 [ label="{ { < i0>  0 M  | < i1>  1 M } | id=[116] tid=[44]\lGemm_40_conv_10\lkind=Conv\lNUM_OPS = 512 OPS( 0.39% of total )\llatency = 86 cycles\lOPS/cycle = 6\lsched epoch=10.\lsched unit= CONV_ACC_V2 3\lconv mode=F outer, K inner\lchoked ports=( weights  )\lDeep mode kx3\lshifts: f=0 a=3 o=3\lsimd mode:8x8\lunit max power % 22\lkernel_shape is 1 1\lgroup i 1\lstrides is 1 1\lpads is 0 0 0 0\ldilations is 1 1\l | { < o0>  0 S } }", shape=record, fillcolor="green", style="rounded,filled"  ] ;
+dma_9i10 [ label="Dma out\nepoch=10.\nsw=4-> mem=4
+ axi port=1\nSTREAM_ENG_V2 9", shape=ellipse, width=0.1, fillcolor="green", style="rounded,filled"  ]
+Gemm_40_conv_10_off_bias_45:o0:s->dma_9i10:n [ label="edge id=[124]\ltid=410 411\lbatch: 4(in) 4(out,L) 0(mem,L) \l1x4x1x1\lbits=8\lin=out: (S8)\lscale=(0.0698777, )\loffset=(12, )\lGemm_40_conv_10_off_bias_out_46 FLOAT( 1 4 1 1 )\lGemm_40_conv_10_off_bias_out_46 live(10, 11, id=44)\lpool=2[1024, 1028]=4 B\lnpuRAM4 edge bs=4\l context[0](1,0)\lout bw=4 B\l" ]; 
+Gemm_40_conv_10_off_bias_45 [ label="{ { < i0>  0 S  | < i1>  1 P  | < i2>  2 P } | id=[124] tid=[45]\lGemm_40_conv_10_off_bias_45\lkind=Add\lNUM_OPS = 4 OPS\llatency = 4 cycles\lOPS/cycle = 1\lsched epoch=10.\lsched unit= ARITH_ACC_V2 0\lA=0 B=0 C=0 B C combined= 0\lshifts: x=0 y=0 AX_RS=0 BY_RS=0 C_LS=0 o=21\lunit max power % 100\l | { < o0>  0 M } }", shape=record, fillcolor="green", style="rounded,filled"  ] ;
+Gemm_40_squeeze_y_11 [ label="{ { < i0>  0 M } | id=[128] tid=[46]\lGemm_40_squeeze_y_11\lkind=Reshape\lsched epoch=10.\lhw unit=NULL_UNIT\l | { < o0>  0 M } }", shape=record, fillcolor="green", style="rounded,filled"  ] ;
+Softmax_43 [ label="{ { < i0>  0 M  | < i1>  1 M  | < i2>  2 M  | < i3>  3 M  | < i4>  4 M  | < i5>  5 M } | id=[130] tid=[47]\lSoftmax_43\lkind=Softmax\llatency = 510 cycles\lsched epoch=11.\lsched unit= PROCESSOR 0\laxis i 1\lquantized_multiplier i 1200489472\lleft_shift i 23\ldiff_min i -248\lembednets_axis i 3\l | { < o0>  0 M  | < o1>  1 M } }", shape=record, fillcolor="hotpink", style="rounded,filled"  ] ;
+__NN__RETURN__ [ label="{ { < i0>  0 M } | id=[138] tid=[48]\l__NN__RETURN__\lkind=Return\lsched epoch=12.\lsched unit= PROCESSOR 0\l}", shape=record, fillcolor="khaki1", style="rounded,filled"  ] ;
+Conv2D_8_weights:o0:s->dma_9i2:n [ penwidth=2, style=dashed  ]; 
+dma_9i2:s->Conv2D_8:i1:n [ label="cloned=0\ledge id=[18]\ltid=66 67\lbatch: 1(in,L) 1(out,L) 1(mem,L) \l64(nkern) \l64x1x1x2\lbits=8\lin=out: (S8)\lscale=(0.00147108, 0.00102776, 0.000543341, 0.0017077, 0.00166754, 0.00209879, 0.00159002, 0.00159344, 0.00101569, 0.00174106, \l0.000647615, 0.00168625, 0.00141255, 0.00173893, 0.00166309, 0.00136001, 0.000939278, 0.0011547, 0.00191948, 0.0020701, \l0.00137753, 0.00138323, 0.00131842, 0.00142432, 0.00152184, 0.00113453, 0.00156811, 0.00121942, 0.00200624, 0.00138624, \l0.00135593,  ... )\loffset=(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, \l0, 0, 0, 0, 0, 0, 0, 0, 0, 0, \l0, 0, 0, 0, 0, 0, 0, 0, 0, 0, \l0,  ... )\lConv2D_8_weights FLOAT( 64 1 1 2 )\lConv2D_8_weights live(0, inf, id=17)\lpool=1[28048, 28176]=128 B\lnpuRAM5 edge bs=128\l context[0](1,0)\lin bw=128 B\l"   ]; 
+Conv2D_8_off_bias_20:o0:s->Conv2D_8_off_bias_18:i1:n [ label="edge id=[26]\ltid=92 93\lbatch: 8(in,L) 8(out,L) 8(mem,L) \l64x1x1\lin=out Q[8S.23]\lin=out: (S32) M=8 N=23 sign=true\lConv2D_8_off_bias_20 FLOAT( 64 1 1 )\lConv2D_8_off_bias_20 live(0, inf, id=14)\lpool=1[26384, 26640]=256 B\lnpuRAM5 edge bs=256\l context[0](1,0)\lout bw=?\l" ]; 
+Add_15_param1:o0:s->Add_15:i1:n [ label="edge id=[36]\ltid=124 125\lbatch: 8(in,L) 8(out,L) 8(mem,L) \l1x64x1x1\lin=out Q[17S.14]\lin=out: (S32) M=17 N=14 sign=true\lAdd_15_param1 FLOAT( 1 64 1 1 )\lAdd_15_param1 live(0, inf, id=11)\lpool=1[26640, 26896]=256 B\lnpuRAM5 edge bs=256\l context[0](1,0)\lout bw=?\l" ]; 
+Conv2D_21_weights:o0:s->dma_0i5:n [ penwidth=2, style=dashed  ]; 
+dma_0i5:s->Conv2D_21:i1:n [ label="cloned=0\ledge id=[44]\ltid=150 151\lbatch: 16(in,L) 16(out,L) 16(mem,L) \l8(nkern) \l128x64x1x2\lbits=8\lin=out: (S8)\lscale=(0.00185572, 0.00169722, 0.00188693, 0.00158703, 0.00201948, 0.00149455, 0.00289228, 0.00203128, 0.0015073, 0.00179106, \l0.00157998, 0.00161774, 0.00172239, 0.00224225, 0.00296112, 0.00166366, 0.00178336, 0.0024705, 0.00176291, 0.00163982, \l0.00143157, 0.00160684, 0.00167226, 0.00228092, 0.00203796, 0.00266127, 0.00145033, 0.00243216, 0.00162926, 0.00146672, \l0.00198472,  ... )\loffset=(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, \l0, 0, 0, 0, 0, 0, 0, 0, 0, 0, \l0, 0, 0, 0, 0, 0, 0, 0, 0, 0, \l0,  ... )\lConv2D_21_weights FLOAT( 128 64 1 2 )\lConv2D_21_weights live(0, inf, id=20)\lpool=1[0, 16384]=16.00 KB\lnpuRAM5 edge bs=16384\l context[0](1,0)\lin bw=16.00 KB\l"   ]; 
+Conv2D_21_off_bias_29:o0:s->Conv2D_21_off_bias_27:i1:n [ label="edge id=[52]\ltid=176 177\lbatch: 8(in,L) 8(out,L) 8(mem,L) \l128x1x1\lin=out Q[13S.18]\lin=out: (S32) M=13 N=18 sign=true\lConv2D_21_off_bias_29 FLOAT( 128 1 1 )\lConv2D_21_off_bias_29 live(0, inf, id=21)\lpool=1[24576, 25088]=512 B\lnpuRAM5 edge bs=512\l context[0](1,0)\lout bw=?\l" ]; 
+Add_28_param1:o0:s->Add_28:i1:n [ label="edge id=[62]\ltid=208 209\lbatch: 8(in,L) 8(out,L) 8(mem,L) \l1x128x1x1\lin=out Q[17S.14]\lin=out: (S32) M=17 N=14 sign=true\lAdd_28_param1 FLOAT( 1 128 1 1 )\lAdd_28_param1 live(0, inf, id=10)\lpool=1[25088, 25600]=512 B\lnpuRAM5 edge bs=512\l context[0](1,0)\lout bw=?\l" ]; 
+dma_7i6:s->dma_4i7:n [ penwidth=2, style=dashed  ]; 
+dma_4i7:s->Reshape_32:i0:n [ label="cloned=0\ledge id=[64]\ltid=217 218\lbatch: 1(in,L) 8(out,L) 0(mem,L) \l1x128x1x3\lbits=8\lin=out: (S8)\lscale=(0.0687926, )\loffset=(-109, )\lAdd_28_out_0 FLOAT( 1 128 1 3 )\lAdd_28_out_0 live(6, 7, id=36)\lpool=2[384, 768]=384 B\lnpuRAM4 edge bs=384\l context[0](1,0)\lin bw=384 B\l"   ]; 
+dma_9i7:s->dma_6i8:n [ penwidth=2, style=dashed  ]; 
+dma_6i8:s->AveragePool_33:i0:n [ label="cloned=0\ledge id=[68]\ltid=227 228\lbatch: 1(in) 1(out,L) \l1x128x3x1\lbits=8\lin=out: (S8)\lscale=(0.0687926, )\loffset=(-109, )\lReshape_32_out_0 FLOAT( 1 128 3 1 )\lReshape_32_out_0 live(7, 8, id=37)\lpool=2[0, 384]=384 B\lnpuRAM4 edge bs=384\l context[0](1,0)\lin bw=384 B\l"   ]; 
+Gemm_36_weights_transposed_3:o0:s->dma_6i9:n [ penwidth=2, style=dashed  ]; 
+dma_6i9:s->Gemm_36_conv_4:i1:n [ label="cloned=0\ledge id=[86]\ltid=285 286\lbatch: 16(in,L) 16(out,L) 16(mem,L) \l16(nkern) \l64x128x1x1\lbits=8\lin=out: (S8)\lscale=(0.00214898, 0.00192028, 0.00196049, 0.0017441, 0.00249037, 0.00225297, 0.00248106, 0.00195071, 0.00212505, 0.00267695, \l0.00211183, 0.0019832, 0.00359248, 0.00232164, 0.00223501, 0.00255929, 0.00206946, 0.00264322, 0.00212791, 0.00338631, \l0.00298919, 0.00264718, 0.00369529, 0.00317849, 0.00216893, 0.00219087, 0.00197564, 0.00305239, 0.00176959, 0.00433974, \l0.00263148,  ... )\loffset=(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, \l0, 0, 0, 0, 0, 0, 0, 0, 0, 0, \l0, 0, 0, 0, 0, 0, 0, 0, 0, 0, \l0,  ... )\lGemm_36_weights_transposed_3 FLOAT( 64 128 1 1 )\lGemm_36_weights_transposed_3 live(0, inf, id=25)\lpool=1[16384, 24576]=8.00 KB\lnpuRAM5 edge bs=8192\l context[0](1,0)\lin bw=8.00 KB\l"   ]; 
+Gemm_36_conv_4_off_bias_38:o0:s->Gemm_36_conv_4_off_bias_36:i1:n [ label="edge id=[94]\ltid=311 312\lbatch: 16(in,L) 16(out,L) 16(mem,L) \l64x1x1\lin=out Q[15S.16]\lin=out: (S32) M=15 N=16 sign=true\lGemm_36_conv_4_off_bias_38 FLOAT( 64 1 1 )\lGemm_36_conv_4_off_bias_38 live(0, inf, id=15)\lpool=1[26896, 27152]=256 B\lnpuRAM5 edge bs=256\l context[0](1,0)\lout bw=?\l" ]; 
+Gemm_40_conv_10_zero_off_41:o0:s->Gemm_40_conv_10_suboff_39:i1:n [ label="edge id=[110]\ltid=362 363\l1\lbits=8\lin=out: (S8)\lscale=(0.0148446, )\loffset=(0, )\lGemm_40_conv_10_zero_off_41 FLOAT( 1 )\lGemm_40_conv_10_zero_off_41 live(0, inf, id=5)\lpool=1[28304, 28305]=1 B\lnpuRAM5 edge bs=1\l context[0](1,0)\lout bw=?\l" ]; 
+dma_9i9:s->dma_1i10:n [ penwidth=2, style=dashed  ]; 
+dma_1i10:s->Gemm_40_conv_10:i0:n [ label="cloned=0\ledge id=[112]\ltid=371 372\lbatch: 64(in,L) 16(out,L) 0(mem,L) \l1x64x1x1\lbits=8\lin=out: (U8)\lscale=(0.0148446, )\loffset=(0, )\lGemm_40_conv_10_zero_off_out_40 FLOAT( 1 64 1 1 )\lGemm_40_conv_10_zero_off_out_40 live(9, 10, id=42)\lpool=2[0, 64]=64 B\lnpuRAM4 edge bs=64\l context[0](1,0)\lin bw=64 B\lbatch depth=64\lbatch iter=1\ltotal iter=1\l"   ]; 
+Gemm_40_weights_transposed_9:o0:s->dma_7i10:n [ penwidth=2, style=dashed  ]; 
+dma_7i10:s->Gemm_40_conv_10:i1:n [ label="cloned=0\ledge id=[114]\ltid=375 376\lbatch: 64(in,L) 64(out,L) 64(mem,L) \l4(nkern)  (deep knr=4 nk=8,rem=4) (pad dim val=2 off=256)\l4x64x1x1\lbits=8\lin=out: (S8)\lscale=(0.00322487, 0.0040811, 0.00609374, 0.00426254, )\loffset=(0, 0, 0, 0, )\lGemm_40_weights_transposed_9 FLOAT( 4 64 1 1 )\lGemm_40_weights_transposed_9 live(0, inf, id=4)\lpool=1[26112, 26370]=258 B\lnpuRAM5 edge bs=258\l context[0](1,0)\lin bw=256 B\l"   ]; 
+Gemm_40_conv_10_off_bias_47:o0:s->Gemm_40_conv_10_off_bias_45:i1:n [ label="edge id=[122]\ltid=401 402\lbatch: 4(in,L) 4(out,L) 4(mem,L) \l4x1x1\lin=out Q[10S.21]\lin=out: (S32) M=10 N=21 sign=true\lGemm_40_conv_10_off_bias_47 FLOAT( 4 1 1 )\lGemm_40_conv_10_off_bias_47 live(0, inf, id=6)\lpool=1[28240, 28256]=16 B\lnpuRAM5 edge bs=16\l context[0](1,0)\lout bw=?\l" ]; 
+Gemm_40_conv_10_off_bias_45:o0:s->Gemm_40_squeeze_y_11:i0:n [ label="edge id=[124]\ltid=410 411\lbatch: 4(in) 4(out,L) 0(mem,L) \l1x4x1x1\lbits=8\lin=out: (S8)\lscale=(0.0698777, )\loffset=(12, )\lGemm_40_conv_10_off_bias_out_46 FLOAT( 1 4 1 1 )\lGemm_40_conv_10_off_bias_out_46 live(10, 11, id=44)\lpool=2[1024, 1028]=4 B\lnpuRAM4 edge bs=4\lout bw=4 B\l" ]; 
+Gemm_40_squeeze_y_11:o0:s->Softmax_43:i0:n [ label="edge id=[128]\ltid=420 421\lbatch: 0(in,L) 0(out,L) 0(mem,L) \l1x4\lbits=8\lin=out: (S8)\lscale=(0.0698777, )\loffset=(12, )\lGemm_40_out_0 FLOAT( 1 4 )\lGemm_40_out_0 live(10, 11, id=44)\lpool=2[1024, 1028]=4 B\lnpuRAM4 edge bs=4\l context[0](1,0)\lout bw=?\l" ]; 
+Input_4_out_0:o0:s->Reshape_7:i0:n [ label="edge id=[148]\ltid=456 457\lbatch: 1(in) 1(out,L) 1(mem,L) \l1x3x1\lbits=8\lin=out: (S8)\lscale=(0.0301753, )\loffset=(-26, )\lInput_4_out_0 INT8( 1 3 1 )\lInput_4_out_0 live(0, 2, id=18)\lpool=2[0, 3]=3 B\lnpuRAM4 edge bs=3\lout bw=?\l" ]; 
+Reshape_7:o0:s->dma_5i2:n [ penwidth=2, style=dashed  ]; 
+dma_5i2:s->Conv2D_8:i0:n [ label="cloned=0\ledge id=[150]\ltid=458 459\lbatch: 1(in,L) 0(out,L) 0(mem,L) \l1x1x1x3\lbits=8\lin=out: (S8)\lscale=(0.0301753, )\loffset=(-26, )\lReshape_7_out_0 FLOAT( 1 1 1 3 )\lReshape_7_out_0 live(0, 2, id=18)\lpool=2[0, 3]=3 B\lnpuRAM4 edge bs=3\l context[0](1,0)\lin bw=3 B\lbatch depth=1\lbatch iter=1\ltotal iter=8\l"   ]; 
+Mul_12_mul_sub1_:o0:s->Mul_12_mul_sub2_:i0:n [ label="edge id=[176]\ltid=490 491\lbatch: 8(in) 8(out,L) 8(mem) \l1x64x1x3\lbits=16\lin=out: (S16)\lscale=(0.00514545, )\loffset=(-16384, )\lMul_12_out_0 FLOAT( 1 64 1 3 )\lMul_12_out_0_cp_in_15_cp_in_16 live(3, 3, id=29) edge bs=384\l context[0](1,0)\lout bw=?\l" ]; 
+dma_3i3:s->dma_6i4:n [ penwidth=2, style=dashed  ]; 
+dma_6i4:s->Add_15:i0:n [ label="cloned=0\ledge id=[180]\ltid=494 495\lbatch: 8(in) 8(out,L) 8(mem) \l1x64x1x3\lbits=8\lin=out: (S8)\lscale=(0.0468666, )\loffset=(-111, )\lMul_12_out_0 FLOAT( 1 64 1 3 )\lMul_12_out_0_cp_in_15_cp_in_16_cp_in_17 live(3, 4, id=30)\lpool=2[592, 784]=192 B\lnpuRAM4 edge bs=192\l context[0](1,0)\lin bw=192 B\l"   ]; 
+dma_0i4:s->dma_1i5:n [ penwidth=2, style=dashed  ]; 
+dma_1i5:s->Conv2D_21:i0:n [ label="cloned=0\ledge id=[186]\ltid=500 501\lbatch: 16(in,L) 8(out,L) 0(mem,L) \l1x64x1x3\lbits=8\lin=out: (S8)\lscale=(0.0455933, )\loffset=(-111, )\lAdd_15_out_0 FLOAT( 1 64 1 3 )\lAdd_15_out_0 live(4, 5, id=31)\lpool=2[384, 576]=192 B\lnpuRAM4 edge bs=192\l context[0](1,0)\lin bw=192 B\lbatch depth=16\lbatch iter=1\ltotal iter=64\l"   ]; 
+Conv2D_21:o0:s->Conv2D_21:i2:n [ label="edge id=[188]\ltid=502 503\lbatch: 8(in) 8(out,L) 8(mem,L) \l1x128x1x3\lin=out Q[20S.-5]\lin=out: (S16) M=20 N=-5 sign=true\lAcc input\lConv2D_21_out_0 live(5, 6, id=32) edge bs=48\l context[0](1,0)\lout bw=48 B\l", color=red, penwidth=2  ]; 
+Mul_25_mul_sub1_:o0:s->Mul_25_mul_sub2_:i0:n [ label="edge id=[214]\ltid=534 535\lbatch: 8(in) 8(out,L) 8(mem) \l1x128x1x3\lbits=16\lin=out: (S16)\lscale=(0.00704756, )\loffset=(-16384, )\lMul_25_out_0 FLOAT( 1 128 1 3 )\lMul_25_out_0_cp_in_18_cp_in_19 live(5, 5, id=34) edge bs=768\l context[0](1,0)\lout bw=?\l" ]; 
+dma_9i5:s->dma_1i6:n [ penwidth=2, style=dashed  ]; 
+dma_1i6:s->Add_28:i0:n [ label="cloned=0\ledge id=[218]\ltid=538 539\lbatch: 8(in) 8(out,L) 8(mem) \l1x128x1x3\lbits=8\lin=out: (S8)\lscale=(0.06979, )\loffset=(-109, )\lMul_25_out_0 FLOAT( 1 128 1 3 )\lMul_25_out_0_cp_in_18_cp_in_19_cp_in_20 live(5, 6, id=35)\lpool=2[0, 384]=384 B\lnpuRAM4 edge bs=384\l context[0](1,0)\lin bw=384 B\l"   ]; 
+AveragePool_33:o0:s->RequantizeLinear_inserted_id168:i0:n [ label="edge id=[224]\ltid=546 547\lbatch: 1(in) 1(out,L) \l1x128x1x1\lbits=16\lin=out: (S7.8)\lscale=(0.0687926, )\loffset=(-109, )\lAveragePool_33_out_0 FLOAT( 1 128 1 1 )\lAveragePool_33_out_0 live(8, 8, id=38) edge bs=256\l context[0](1,0)\lout bw=?\l" ]; 
+RequantizeLinear_inserted_id168_170_requantize_zero:o0:s->RequantizeLinear_inserted_id168:i1:n [ label="edge id=[228]\ltid=555 556\lbatch: 1(in,L) 1(out,L) 1(mem,L) \l1x1x1x1\lin=out Q[7S.0]\lin=out: (S8) M=7 N=0 sign=true\lRequantizeLinear_inserted_id168_170_requantize_zero\lRequantizeLinear_inserted_id168_170_requantize_zero live(0, inf, id=12)\lpool=1[28320, 28321]=1 B\lnpuRAM5 edge bs=1\l context[0](1,0)\lout bw=?\l" ]; 
+dma_1i8:s->dma_3i9:n [ penwidth=2, style=dashed  ]; 
+dma_3i9:s->Gemm_36_conv_4:i0:n [ label="cloned=0\ledge id=[230]\ltid=557 558\lbatch: 16(in,L) 1(out,L) 0(mem,L) \l1x128x1x1\lbits=8\lin=out: (S8)\lscale=(0.0366584, )\loffset=(-92, )\lAveragePool_33_out_0 FLOAT( 1 128 1 1 )\lAveragePool_33_out_0_cp_in_21 live(8, 9, id=39)\lpool=2[384, 512]=128 B\lnpuRAM4 edge bs=128\l context[0](1,0)\lin bw=128 B\lbatch depth=16\lbatch iter=1\ltotal iter=32\l"   ]; 
+Gemm_36_conv_4:o0:s->Gemm_36_conv_4:i2:n [ label="edge id=[232]\ltid=559 560\lbatch: 16(in) 16(out,L) 0(mem,L) \l1x64x1x1\lin=out Q[20S.-5]\lin=out: (S16) M=20 N=-5 sign=true\lAcc input\lGemm_36_conv_4 live(9, 10, id=40) edge bs=32\l context[0](1,0)\lout bw=32 B\l", color=red, penwidth=2  ]; 
+Gemm_36_conv_4_off_bias_36:o0:s->Gemm_40_conv_10_suboff_39:i0:n [ label="edge id=[238]\ltid=565 566\lbatch: 16(in) 16(out,L) \l1x64x1x1\lbits=8\lin=out: (S8)\lscale=(0.0148446, )\loffset=(-128, )\lGemm_36_conv_4_off_bias_out_37 FLOAT( 1 64 1 1 )\lGemm_36_conv_4_off_bias_out_37 live(9, 9, id=41) edge bs=64\l context[0](1,0)\lout bw=?\l" ]; 
+Softmax_43:o0:s->__NN__RETURN__:i0:n [ label="edge id=[240]\ltid=432 447\lbatch: 0(out,L) 0(mem,L) \l1x4\lbits=8\lin=out: (S8)\lscale=(0.00390625, )\loffset=(-128, )\lQuantize_44_out_0 INT8( 1 4 )\lQuantize_44_out_0 live(11, 12, id=45)\lpool=2[1008, 1012]=4 B\lnpuRAM4 edge bs=4\l context[0](1,0)\lout bw=4 B\l" ]; 
+Mul_25_param1:o0:s->Mul_25:i1:n [ label="edge id=[244]\ltid=536 196\lbatch: 8(in) 8(out) 8(mem) \l1x128x1x1\lbits=8\lin: (S8)\lscale=(0.10902, )\loffset=(0, )\lout: (S8)\lscale=(0.10902, )\loffset=(-128, )\l\lMul_25_param1 FLOAT( 1 128 1 1 )\lMul_25_param1 live(0, inf, id=7)\lpool=1[27664, 27792]=128 B\lnpuRAM5 edge bs=128\l context[0](1,0)\lout bw=?\l" ]; 
+Mul_12_param1:o0:s->Mul_12:i1:n [ label="edge id=[248]\ltid=492 112\lbatch: 8(in) 8(out) 8(mem) \l1x64x1x1\lbits=8\lin: (S8)\lscale=(0.117438, )\loffset=(0, )\lout: (S8)\lscale=(0.117438, )\loffset=(-128, )\l\lMul_12_param1 FLOAT( 1 64 1 1 )\lMul_12_param1 live(0, inf, id=8)\lpool=1[28176, 28240]=64 B\lnpuRAM5 edge bs=64\l context[0](1,0)\lout bw=?\l" ]; 
+Conv2D_8:o0:s->Conv2D_8_off_bias_18:i0:n [ label="edge id=[250]\ltid=75 89\lbatch: 8(in) 8(out,L) 8(mem) \l1x64x1x3\lin=out Q[16S.-1]\lin: (S16.-1)\lscale=(4.43904e-05, 3.1013e-05, 1.63955e-05, 5.15304e-05, 5.03187e-05, 6.33318e-05, 4.79794e-05, 4.80827e-05, 3.06487e-05, 5.25369e-05, \l1.9542e-05, 5.0883e-05, 4.26242e-05, 5.24727e-05, 5.01843e-05, 4.10389e-05, 2.8343e-05, 3.48434e-05, 5.7921e-05, 6.24658e-05, \l4.15674e-05, 4.17395e-05, 3.97839e-05, 4.29794e-05, 4.59221e-05, 3.42349e-05, 4.73182e-05, 3.67965e-05, 6.05389e-05, 4.18301e-05, \l4.09156e-05,  ... )\loffset=(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, \l0, 0, 0, 0, 0, 0, 0, 0, 0, 0, \l0, 0, 0, 0, 0, 0, 0, 0, 0, 0, \l0,  ... )\lout: (S16) M=16 N=-1 sign=true\l\lConv2D_8_mul_scale_out_17 FLOAT( 1 64 1 3 )\lConv2D_8_out_0 live(2, 2, id=26) edge bs=384\l context[0](1,0)\lout bw=?\l" ]; 
+Conv2D_8_off_bias_18_A_16_172:o0:s->Conv2D_8_off_bias_18:i2:n [ label="edge id=[252]\ltid=572 573\l64x1x1\lin=out Q[-8S.23]\lin=out: (S16) M=-8 N=23 sign=true\lConv2D_8_off_bias_18_A_16_172\lConv2D_8_off_bias_18_A_16_172 live(0, inf, id=24)\lpool=1[27792, 27920]=128 B\lnpuRAM5 edge bs=128\l context[0](1,0)\lout bw=?\l" ]; 
+Conv2D_8_off_bias_18:o0:s->Mul_12:i0:n [ label="edge id=[254]\ltid=476 461\lbatch: 8(in) 8(out,L) 8(mem,L) \l1x64x1x3\lbits=8\lin: (S8)\lscale=(0.0438143, )\loffset=(0, )\lout: (S8)\lscale=(0.0438143, )\loffset=(-128, )\l\lConv2D_8_off_bias_out_19 FLOAT( 1 64 1 3 )\lConv2D_8_off_bias_out_19 live(2, 3, id=27) edge bs=192\l context[0](1,0)\lout bw=192 B\l" ]; 
+dma_8i2:s->dma_0i3:n [ penwidth=2, style=dashed  ]; 
+dma_0i3:s->Mul_12_mul_sub1_:i1:n [ label="cloned=0\ledge id=[256]\ltid=476 477\lbatch: 8(in) 8(out,L) 8(mem,L) \l1x64x1x3\lbits=8\lin: (S8)\lscale=(0.658618, )\loffset=(0, )\lout: (S8)\lscale=(0.0438143, )\loffset=(-128, )\l\lConv2D_8_off_bias_out_19 FLOAT( 1 64 1 3 )\lConv2D_8_off_bias_out_19 live(2, 3, id=27)\lpool=2[400, 592]=192 B\lnpuRAM4 edge bs=192\l context[0](1,0)\lin bw=192 B\l"   ]; 
+dma_1i2:s->dma_7i3:n [ penwidth=2, style=dashed  ]; 
+dma_7i3:s->Mul_12_mul_sub1_:i0:n [ label="cloned=0\ledge id=[258]\ltid=464 475\lbatch: 8(in) 8(out,L) 8(mem) \l1x64x1x3\lbits=16\lin: (S16)\lscale=(0.00514545, )\loffset=(-16384, )\lout: (S16)\lscale=(0.00514545, )\loffset=(0, )\l\lMul_12_out_0 FLOAT( 1 64 1 3 )\lMul_12_out_0 live(2, 3, id=28)\lpool=2[16, 400]=384 B\lnpuRAM4 edge bs=384\l context[0](1,0)\lin bw=384 B\l"   ]; 
+Mul_12_param1_bc_32_174:o0:s->Mul_12_mul_sub2_:i1:n [ label="edge id=[260]\ltid=580 581\l1x64x1x1\lin=out Q[13S.18]\lin=out: (S32) M=13 N=18 sign=true\lMul_12_param1_inserted_in142_copy_in_17\lMul_12_param1_bc_32_174 live(0, inf, id=19)\lpool=1[27152, 27408]=256 B\lnpuRAM5 edge bs=256\l context[0](1,0)\lout bw=?\l" ]; 
+Conv2D_21:o0:s->Conv2D_21_off_bias_27:i0:n [ label="edge id=[262]\ltid=502 173\lbatch: 8(in) 8(out,L) 8(mem,L) \l1x128x1x3\lin=out Q[20S.-5]\lin: (S20.-5)\lscale=(8.46082e-05, 7.7382e-05, 8.60315e-05, 7.2358e-05, 9.20749e-05, 6.81416e-05, 0.000131869, 9.26126e-05, 6.87228e-05, 8.16605e-05, \l7.20367e-05, 7.37579e-05, 7.85294e-05, 0.000102232, 0.000135007, 7.58518e-05, 8.1309e-05, 0.000112638, 8.03766e-05, 7.47646e-05, \l6.52699e-05, 7.32609e-05, 7.6244e-05, 0.000103995, 9.29174e-05, 0.000121336, 6.61253e-05, 0.00011089, 7.42834e-05, 6.68724e-05, \l9.049e-05,  ... )\loffset=(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, \l0, 0, 0, 0, 0, 0, 0, 0, 0, 0, \l0, 0, 0, 0, 0, 0, 0, 0, 0, 0, \l0,  ... )\lout: (S16) M=20 N=-5 sign=true\l\lConv2D_21_mul_scale_out_26 FLOAT( 1 128 1 3 )\lConv2D_21_out_0 live(5, 6, id=32) edge bs=768\l context[0](0,3)\l context[1](1,1)\lout bw=?\l" ]; 
+Conv2D_21_off_bias_27_A_16_176:o0:s->Conv2D_21_off_bias_27:i2:n [ label="edge id=[264]\ltid=588 589\l128x1x1\lin=out Q[-3S.18]\lin=out: (S16) M=-3 N=18 sign=true\lConv2D_21_off_bias_27_A_16_176\lConv2D_21_off_bias_27_A_16_176 live(0, inf, id=3)\lpool=1[27408, 27664]=256 B\lnpuRAM5 edge bs=256\l context[0](1,0)\lout bw=?\l" ]; 
+Conv2D_21_off_bias_27:o0:s->Mul_25:i0:n [ label="edge id=[266]\ltid=520 505\lbatch: 8(in) 8(out,L) 8(mem,L) \l1x128x1x3\lbits=8\lin: (S8)\lscale=(0.0646445, )\loffset=(0, )\lout: (S8)\lscale=(0.0646445, )\loffset=(-128, )\l\lConv2D_21_off_bias_out_28 FLOAT( 1 128 1 3 )\lConv2D_21_off_bias_out_28 live(5, 5, id=33) edge bs=384\l context[0](1,0)\lout bw=?\l" ]; 
+Conv2D_21_off_bias_27:o0:s->Mul_25_mul_sub1_:i1:n [ label="edge id=[268]\ltid=520 521\lbatch: 8(in) 8(out,L) 8(mem,L) \l1x128x1x3\lbits=8\lin: (S8)\lscale=(0.902088, )\loffset=(0, )\lout: (S8)\lscale=(0.0646445, )\loffset=(-128, )\l\lConv2D_21_off_bias_out_28 FLOAT( 1 128 1 3 )\lConv2D_21_off_bias_out_28 live(5, 5, id=33) edge bs=384\l context[0](1,0)\lout bw=384 B\l" ]; 
+Mul_25:o0:s->Mul_25_mul_sub1_:i0:n [ label="edge id=[270]\ltid=508 519\lbatch: 8(in) 8(out,L) 8(mem) \l1x128x1x3\lbits=16\lin: (S16)\lscale=(0.00704756, )\loffset=(-16384, )\lout: (S16)\lscale=(0.00704756, )\loffset=(0, )\l\lMul_25_out_0 FLOAT( 1 128 1 3 )\lMul_25_out_0 live(5, 5, id=34) edge bs=768\l context[0](1,0)\lout bw=?\l" ]; 
+Mul_25_param1_bc_32_178:o0:s->Mul_25_mul_sub2_:i1:n [ label="edge id=[272]\ltid=596 597\l1x128x1x1\lin=out Q[13S.18]\lin=out: (S32) M=13 N=18 sign=true\lMul_25_param1_inserted_in156_copy_in_20\lMul_25_param1_bc_32_178 live(0, inf, id=1)\lpool=1[25600, 26112]=512 B\lnpuRAM5 edge bs=512\l context[0](1,0)\lout bw=?\l" ]; 
+Gemm_36_conv_4:o0:s->Gemm_36_conv_4_off_bias_36:i0:n [ label="edge id=[274]\ltid=559 308\lbatch: 16(in) 16(out,L) 0(mem,L) \l1x64x1x1\lin=out Q[20S.-5]\lin: (S20.-5)\lscale=(7.8778e-05, 7.03944e-05, 7.18682e-05, 6.39357e-05, 9.1293e-05, 8.25902e-05, 9.09516e-05, 7.15099e-05, 7.79008e-05, 9.81326e-05, \l7.74162e-05, 7.27008e-05, 0.000131694, 8.51077e-05, 8.19318e-05, 9.38194e-05, 7.5863e-05, 9.68962e-05, 7.80059e-05, 0.000124137, \l0.000109579, 9.70413e-05, 0.000135463, 0.000116518, 7.95093e-05, 8.03136e-05, 7.24239e-05, 0.000111896, 6.48703e-05, 0.000159088, \l9.64656e-05,  ... )\loffset=(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, \l0, 0, 0, 0, 0, 0, 0, 0, 0, 0, \l0, 0, 0, 0, 0, 0, 0, 0, 0, 0, \l0,  ... )\lout: (S16) M=20 N=-5 sign=true\l\lGemm_36_conv_4_mul_scale_out_35 FLOAT( 1 64 1 1 )\lGemm_36_conv_4 live(9, 10, id=40) edge bs=128\l context[0](0,7)\l context[1](1,1)\lout bw=?\l" ]; 
+Gemm_36_conv_4_off_bias_36_A_16_180:o0:s->Gemm_36_conv_4_off_bias_36:i2:n [ label="edge id=[276]\ltid=604 605\l64x1x1\lin=out Q[-1S.16]\lin=out: (S16) M=-1 N=16 sign=true\lGemm_36_conv_4_off_bias_36_A_16_180\lGemm_36_conv_4_off_bias_36_A_16_180 live(0, inf, id=16)\lpool=1[27920, 28048]=128 B\lnpuRAM5 edge bs=128\l context[0](1,0)\lout bw=?\l" ]; 
+Gemm_40_conv_10:o0:s->Gemm_40_conv_10_off_bias_45:i0:n [ label="edge id=[278]\ltid=384 398\lbatch: 4(in) 4(out,L) \l1x4x1x1\lin=out Q[18S.-3]\lin: (S18.-3)\lscale=(4.7872e-05, 6.05823e-05, 9.04592e-05, 6.32758e-05, )\loffset=(0, 0, 0, 0, )\lout: (S16) M=18 N=-3 sign=true\l\lGemm_40_conv_10_mul_scale_out_44 FLOAT( 1 4 1 1 )\lGemm_40_conv_10 live(10, 10, id=43) edge bs=8\l context[0](1,0)\lout bw=?\l" ]; 
+Gemm_40_conv_10_off_bias_45_A_16_182:o0:s->Gemm_40_conv_10_off_bias_45:i2:n [ label="edge id=[280]\ltid=612 613\l4x1x1\lin=out Q[-6S.21]\lin=out: (S16) M=-6 N=21 sign=true\lGemm_40_conv_10_off_bias_45_A_16_182\lGemm_40_conv_10_off_bias_45_A_16_182 live(0, inf, id=2)\lpool=1[28256, 28264]=8 B\lnpuRAM5 edge bs=8\l context[0](1,0)\lout bw=?\l" ]; 
+Gemm_40_squeeze_y_11_184_atonn_internal_scale:o0:s->Softmax_43:i1:n [ label="edge id=[282]\ltid=620 621\l1\lbits=32\lin=out: Float\lGemm_40_squeeze_y_11_184_atonn_internal_scale\lGemm_40_squeeze_y_11_184_atonn_internal_scale live(0, inf, id=9)\lpool=1[28272, 28276]=4 B\lnpuRAM5 edge bs=4\l context[0](1,0)\lout bw=?\l" ]; 
+Gemm_40_squeeze_y_11_184_atonn_internal_offset:o0:s->Softmax_43:i2:n [ label="edge id=[284]\ltid=627 628\l1\lin=out Q[7S.0]\lin=out: (S8) M=7 N=0 sign=true\lGemm_40_squeeze_y_11_184_atonn_internal_offset\lGemm_40_squeeze_y_11_184_atonn_internal_offset live(0, inf, id=13)\lpool=1[28336, 28337]=1 B\lnpuRAM5 edge bs=1\l context[0](1,0)\lout bw=?\l" ]; 
+Softmax_43_188_atonn_internal_scale:o0:s->Softmax_43:i3:n [ label="edge id=[286]\ltid=634 635\l1\lbits=32\lin=out: Float\lSoftmax_43_188_atonn_internal_scale\lSoftmax_43_188_atonn_internal_scale live(0, inf, id=22)\lpool=1[28288, 28292]=4 B\lnpuRAM5 edge bs=4\l context[0](1,0)\lout bw=?\l" ]; 
+Softmax_43_188_atonn_internal_offset:o0:s->Softmax_43:i4:n [ label="edge id=[288]\ltid=641 642\l1\lin=out Q[7S.0]\lin=out: (S8) M=7 N=0 sign=true\lSoftmax_43_188_atonn_internal_offset\lSoftmax_43_188_atonn_internal_offset live(0, inf, id=23)\lpool=1[28352, 28353]=1 B\lnpuRAM5 edge bs=1\l context[0](1,0)\lout bw=?\l" ]; 
+Softmax_43:o1:s->Softmax_43:i5:n [ label="edge id=[290]\ltid=644 645\l1x1x1x249\lin=out Q[31S.0]\lin=out: (S32) M=31 N=0 sign=true\lSCRATCH_TENSOR_EDGE\lSCRATCH_Softmax_43_PORT_OUT live(11, 12, id=46)\lpool=2[0, 996]=996 B\lnpuRAM4 edge bs=996\l context[0](1,0)\lout bw=996 B\l", color=red, penwidth=2  ]; 
+}
